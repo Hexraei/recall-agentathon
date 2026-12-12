@@ -9,6 +9,8 @@ human instead of deciding alone.
 **Team Mavericks** — Navin V, Barathkumar M P, Jasper (`404jaspernotfound`) ·
 CEG ASTRA Agent-a-thon, Sept 2026
 
+**Winner: 1st prize (₹1,00,000)**, CEG ASTRA Agent-a-thon 2026.
+
 ---
 
 ## What this actually is
