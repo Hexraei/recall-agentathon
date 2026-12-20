@@ -45,13 +45,21 @@ Stack: Python, FastAPI, SQLite, Groq-hosted models for the full system; plain HT
 
 ## Evaluation
 
-**What is real.** {{N_STUDENTS}} students ({{N_ROBOTICS}} robotics, {{N_CS}} computer science) sat the quiz once at the CEG ASTRA Agent-a-thon in September 2026. Their answer counts are on the demo page. The most common wrong answer in robotics was {{TOP_WRONG_RB}}.
+**What is real.** 31 students (17 robotics, 14 computer science) sat the quiz once at the CEG ASTRA Agent-a-thon in September 2026. Their answer counts are on the demo page. They got 81% (robotics) and 75% (computer science) of answers right. The most common wrong answer in robotics, chosen by 7 of 17, was that working out joint angles from a hand position is "the same calculation, run backwards". In computer science, 6 of 14 thought `b = a` makes a copy of a list.
 
 **What is not yet tested.** Recall's main claim is about following one student over several sittings. None of these students sat it twice, so that claim has not been tested on real repeat students.
 
 **What we simulated, and how.** We took each student's real first sitting and simulated two more, three weeks apart. For each real wrong answer, the simulation decides whether it was a held misunderstanding or a slip. Held ones come back as the same wrong answer 90% of the time unless the student fixes them; slips happen at random at each student's own rate. Nobody knows how many of these students' mistakes were held, so we swept that share from 25% to 75%, with and without students fixing mistakes between sittings. We compared Recall's rule with a normal quiz report that flags every wrong answer.
 
-{{SIM_SUMMARY}}
+With half of the real wrong answers treated as held, and 30% of mistakes fixed between sittings, at the third sitting:
+
+| | Normal quiz report | Recall's rule |
+|---|---|---|
+| Slips wrongly flagged, per student | 2.0 | 0.3 |
+| Flags that were still-held mistakes | 34% | 74% |
+| Still-held mistakes found | 100% | 91% |
+
+Across all six settings, Recall's flags were right 45% to 97% of the time, against 15% to 80% for the quiz report. Recall missed about 9% of held mistakes, mostly where a student gave a different wrong answer for the same idea. That is the cost of refusing to call something a pattern without the same answer twice. (200 random runs per setting.)
 
 **Why this is a best case, not proof.** The simulation assumes a held misunderstanding gives the same wrong answer again, which is close to the rule Recall uses. It doesn't model students picking up new misunderstandings, and it reuses the same questions. It shows the rule does what it is meant to do under those assumptions. It can't show the assumptions are true.
 
