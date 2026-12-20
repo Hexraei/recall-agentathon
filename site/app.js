@@ -14,13 +14,16 @@ const h = (tag, attrs = {}, ...kids) => {
   for (const kid of kids.flat()) if (kid != null) el.append(kid.nodeType ? kid : document.createTextNode(kid));
   return el;
 };
+const one = (x) => Number(x).toFixed(1);
 const pct = (x) => (x == null ? "n/a" : Math.round(x * 100) + "%");
 const getJSON = (p) => fetch(p).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
 let BANK = null;
 const STORE = "recall-demo-v1";
-const state = JSON.parse(localStorage.getItem(STORE) || "null") || { dept: null, size: "short", sittings: [], current: null };
-const save = () => localStorage.setItem(STORE, JSON.stringify(state));
+const load = () => { try { return JSON.parse(localStorage.getItem(STORE) || "null"); } catch { return null; } };
+const state = load() || { dept: null, size: "short", sittings: [], current: null };
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { /* no storage: keep going in memory */ } };
+const forget = () => { try { localStorage.removeItem(STORE); } catch { /* ignore */ } };
 
 function questionsFor(dept, size) {
   const all = BANK[dept].questions;
@@ -96,7 +99,7 @@ function againButton() {
     resetButton());
 }
 function resetButton() {
-  return h("button", { class: "btn", onclick: () => { localStorage.removeItem(STORE); Object.assign(state, { dept: null, sittings: [], current: null }); renderQuiz(); } }, "Start over");
+  return h("button", { class: "btn", onclick: () => { forget(); Object.assign(state, { dept: null, sittings: [], current: null }); renderQuiz(); } }, "Start over");
 }
 
 function finding(kind, tag, text, cite, review) {
@@ -204,7 +207,7 @@ function renderSim(sim) {
       h("li", {}, h("strong", {}, "Normal quiz report: "), "every wrong answer is a weak spot."),
       h("li", {}, h("strong", {}, "Recall's rule: "), "only the same wrong answer in an earlier, separate sitting counts, with the earlier answer cited.")),
     h("h3", {}, "Result when half the real wrong answers are held misunderstandings"),
-    h("p", {}, `A normal quiz report wrongly calls ${mid.quiz_report.false_alarms_per_student} slips per student a weakness. Recall's rule wrongly flags ${mid.recall_rule.false_alarms_per_student}, and still finds ${pct(mid.recall_rule.recall)} of the misunderstandings students actually hold.`));
+    h("p", {}, `A normal quiz report wrongly calls ${one(mid.quiz_report.false_alarms_per_student)} slips per student a weakness. Recall's rule wrongly flags ${one(mid.recall_rule.false_alarms_per_student)}, and still finds ${pct(mid.recall_rule.recall)} of the misunderstandings students actually hold.`));
 
   const table = h("table", {}, h("tr", {},
     h("th", {}, "Share of real wrong answers that are held"),
@@ -220,7 +223,7 @@ function renderSim(sim) {
       h("td", { class: "num" }, pct(r.quiz_report.precision)),
       h("td", { class: "num" }, pct(r.recall_rule.precision)),
       h("td", { class: "num" }, pct(r.recall_rule.recall)),
-      h("td", { class: "num" }, `${r.quiz_report.false_alarms_per_student} vs ${r.recall_rule.false_alarms_per_student}`)));
+      h("td", { class: "num" }, `${one(r.quiz_report.false_alarms_per_student)} vs ${one(r.recall_rule.false_alarms_per_student)}`)));
   }
   root.append(h("h3", {}, "Every setting we tried"), table,
     h("p", { class: "note" }, `${sim.students} real students, ${sim.seeds} random runs per setting. Nobody knows the true share of held misunderstandings for these students, so we report a range instead of one number.`));
