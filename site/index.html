@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recall: a quiz that remembers your last mistake</title>
+<meta name="description" content="Recall tells a one-off slip apart from a mistake a student keeps making, by comparing each answer with the student's own earlier answers.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap row">
+    <a class="brand" href="#">Recall</a>
+    <nav>
+      <a href="#try">Try it</a>
+      <a href="#class">Real class data</a>
+      <a href="#sim">Simulation</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <h1>A quiz that remembers your last mistake</h1>
+  <p class="lead">A quiz marks an answer wrong and forgets it. So a student who slipped once and a student who has misunderstood the idea get the same red mark, and the same advice.</p>
+  <p class="lead">Recall keeps every answer a student gives. When the same wrong answer comes back weeks later, it says so and points to the earlier answer that proves it. When it can't point to one, it says there isn't enough evidence yet.</p>
+  <div class="cta">
+    <a class="btn primary" href="#try">Take the quiz twice (5 minutes)</a>
+    <a class="btn" href="#sim">See the simulation</a>
+  </div>
+  <p class="note">This page runs in your browser with no account and no API key. Nothing you answer leaves this page.</p>
+</section>
+
+<section id="try" class="band">
+  <div class="wrap">
+    <h2>Try it as a student</h2>
+    <p>Answer a short quiz, then answer it again as if three weeks have passed. Get a few wrong on purpose the first time, then repeat some of those mistakes and fix others the second time.</p>
+    <div id="quiz-app" class="card"></div>
+  </div>
+</section>
+
+<section id="class" class="wrap">
+  <h2>What <span data-students>31</span> real students answered</h2>
+  <p>At the CEG ASTRA Agent-a-thon in September 2026, <span data-students>31</span> robotics and computer science students sat this quiz once. These are their real answers, counted. Names are not stored here.</p>
+  <div id="class-view"></div>
+</section>
+
+<section id="sim" class="band">
+  <div class="wrap">
+    <h2>Simulated later sittings</h2>
+    <p class="warn"><strong>This section is a simulation.</strong> Each of the 31 students sat the quiz once. Sitting 1 below is their real answers. Sittings 2 and 3 are simulated, three weeks apart, so we can measure what a real retest would test.</p>
+    <div id="sim-view"></div>
+  </div>
+</section>
+
+<section id="how" class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>Fixed questions with known wrong answers.</strong> Each of the 20 questions has one right answer and three wrong ones, and each wrong one is written up as the misunderstanding it shows. The diagnosis is fixed in advance, so a wrong report can be checked against the question.</li>
+    <li><strong>Every answer is kept.</strong> Each sitting is stored as its own record and never edited, so a later sitting can read every earlier one.</li>
+    <li><strong>A pattern needs two sittings.</strong> One wrong answer is a first signal. Only the same wrong answer in two separate sittings counts as recurring, and the report must cite the earlier answer.</li>
+    <li><strong>The teacher decides.</strong> Before Recall tells a student "you keep making this mistake", it pauses and asks the teacher to confirm or reject.</li>
+    <li><strong>The full system writes the report with a language model.</strong> Code checks every claim against the stored answers and sends a draft back if a citation is wrong. This page uses only the code rules, so it runs without a model.</li>
+  </ol>
+  <p>Source, tests and the full write-up: <a id="repo-link" href="https://github.com/Hexraei/recall-agentathon">github.com/Hexraei/recall-agentathon</a></p>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <p>Built by Team Mavericks (Navin V, Barathkumar M P, Jasper) at the CEG ASTRA Agent-a-thon 2026, and extended for ConstructEd 2026.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

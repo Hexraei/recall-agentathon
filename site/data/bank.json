@@ -1,0 +1,1332 @@
+{
+ "robotics": {
+  "label": "Robotics",
+  "questions": [
+   {
+    "id": "rb_t1_q1",
+    "department": "robotics",
+    "topic": "How It Moves",
+    "concept": "working out where the robot ends up",
+    "prompt": "You know every joint angle of a robot arm. Can you work out where the hand ends up?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Yes — the angles and link lengths give exactly one answer",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "B",
+      "text": "Only if the arm has two joints",
+      "correct": false,
+      "misconception": "imposed a limit on joint count that does not exist"
+     },
+     {
+      "key": "C",
+      "text": "Only by measuring it with a camera",
+      "correct": false,
+      "misconception": "required a sensor for something the geometry already answers"
+     },
+     {
+      "key": "D",
+      "text": "No, that is impossible to calculate",
+      "correct": false,
+      "misconception": "treated a direct calculation as impossible; the angles and link lengths fully determine the position"
+     }
+    ]
+   },
+   {
+    "id": "rb_t1_q2",
+    "department": "robotics",
+    "topic": "How It Moves",
+    "concept": "working out where the robot ends up",
+    "prompt": "You know where you WANT the hand to be, and need the joint angles. This is usually:",
+    "options": [
+     {
+      "key": "A",
+      "text": "Impossible",
+      "correct": false,
+      "misconception": "treated a solvable problem as having no answer"
+     },
+     {
+      "key": "B",
+      "text": "The same calculation, run backwards",
+      "correct": false,
+      "misconception": "assumed the forward calculation simply reverses; it does not"
+     },
+     {
+      "key": "C",
+      "text": "Easier than the other direction",
+      "correct": false,
+      "misconception": "reversed the difficulty; going backwards from a position is the harder problem"
+     },
+     {
+      "key": "D",
+      "text": "Harder — there can be several ways to reach the same spot",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   },
+   {
+    "id": "rb_t1_q3",
+    "department": "robotics",
+    "topic": "How It Moves",
+    "concept": "combining movements in the right order",
+    "prompt": "Turn 90° then walk forward 1m, versus walk forward 1m then turn 90°. Same end position?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Only for wheeled robots",
+      "correct": false,
+      "misconception": "restricted to one robot type a rule that applies generally"
+     },
+     {
+      "key": "B",
+      "text": "Yes, always the same",
+      "correct": false,
+      "misconception": "assumed order does not matter; turning first points the walk in a different direction"
+     },
+     {
+      "key": "C",
+      "text": "No — the order changes where you end up",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "D",
+      "text": "Only if the robot is small",
+      "correct": false,
+      "misconception": "made the outcome depend on size, which is irrelevant"
+     }
+    ]
+   },
+   {
+    "id": "rb_t1_q4",
+    "department": "robotics",
+    "topic": "How It Moves",
+    "concept": "combining movements in the right order",
+    "prompt": "A robot's position is given in the map's frame. To use it in the robot's own frame you need:",
+    "options": [
+     {
+      "key": "A",
+      "text": "Nothing, they are the same thing",
+      "correct": false,
+      "misconception": "treated two different frames as interchangeable"
+     },
+     {
+      "key": "B",
+      "text": "To convert between the two frames",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "C",
+      "text": "To restart the robot",
+      "correct": false,
+      "misconception": "proposed an action unrelated to the coordinate question"
+     },
+     {
+      "key": "D",
+      "text": "A bigger map",
+      "correct": false,
+      "misconception": "changed the map size rather than converting between frames"
+     }
+    ]
+   },
+   {
+    "id": "rb_t2_q1",
+    "department": "robotics",
+    "topic": "Keeping Steady",
+    "concept": "matching a fix to what went wrong",
+    "prompt": "A robot arm keeps stopping just short of where you told it to go. This means:",
+    "options": [
+     {
+      "key": "A",
+      "text": "The target is wrong",
+      "correct": false,
+      "misconception": "blamed the goal rather than the response falling short of it"
+     },
+     {
+      "key": "B",
+      "text": "The battery is flat",
+      "correct": false,
+      "misconception": "named a power fault where the arm is moving, just not far enough"
+     },
+     {
+      "key": "C",
+      "text": "It is moving too fast",
+      "correct": false,
+      "misconception": "named speed, which does not explain a consistent shortfall at rest"
+     },
+     {
+      "key": "D",
+      "text": "There is a small leftover error the controller is not correcting",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   },
+   {
+    "id": "rb_t2_q2",
+    "department": "robotics",
+    "topic": "Keeping Steady",
+    "concept": "matching a fix to what went wrong",
+    "prompt": "A robot overshoots its target, comes back, overshoots again, and wobbles. Most likely:",
+    "options": [
+     {
+      "key": "A",
+      "text": "The sensors are too accurate",
+      "correct": false,
+      "misconception": "treated good measurement as a cause of wobble"
+     },
+     {
+      "key": "B",
+      "text": "It is not trying hard enough",
+      "correct": false,
+      "misconception": "read overshoot as too little effort; it is a sign of too much"
+     },
+     {
+      "key": "C",
+      "text": "It is correcting too strongly",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "D",
+      "text": "The target moved",
+      "correct": false,
+      "misconception": "blamed the goal for a pattern caused by the response"
+     }
+    ]
+   },
+   {
+    "id": "rb_t2_q3",
+    "department": "robotics",
+    "topic": "Keeping Steady",
+    "concept": "backing a claim with a measurement",
+    "prompt": "A robot reacts slowly because its sensor readings arrive late. This delay makes control:",
+    "options": [
+     {
+      "key": "A",
+      "text": "Easier — it has more time to think",
+      "correct": false,
+      "misconception": "treated delay as helpful; corrections based on old information arrive too late to fit the situation"
+     },
+     {
+      "key": "B",
+      "text": "Harder — it is correcting based on out-of-date information",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "C",
+      "text": "Unaffected",
+      "correct": false,
+      "misconception": "assumed timing does not matter to a feedback loop"
+     },
+     {
+      "key": "D",
+      "text": "Perfect",
+      "correct": false,
+      "misconception": "treated a known problem as an improvement"
+     }
+    ]
+   },
+   {
+    "id": "rb_t2_q4",
+    "department": "robotics",
+    "topic": "Keeping Steady",
+    "concept": "backing a claim with a measurement",
+    "prompt": "'The robot is well tuned.' What would actually show that?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Measured overshoot and settling time against a target",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "B",
+      "text": "The settings match a textbook",
+      "correct": false,
+      "misconception": "cited values chosen for a different machine instead of this one's measured behaviour"
+     },
+     {
+      "key": "C",
+      "text": "It has not broken yet",
+      "correct": false,
+      "misconception": "offered absence of failure as evidence of good performance"
+     },
+     {
+      "key": "D",
+      "text": "It looked smooth once",
+      "correct": false,
+      "misconception": "offered a single impression where a tuning claim needs numbers"
+     }
+    ]
+   },
+   {
+    "id": "rb_t3_q1",
+    "department": "robotics",
+    "topic": "Knowing Where It Is",
+    "concept": "choosing a method for the job",
+    "prompt": "Wheel counters say the robot travelled 10m; GPS says 9m. The best approach is:",
+    "options": [
+     {
+      "key": "A",
+      "text": "Ignore both and guess",
+      "correct": false,
+      "misconception": "discarded two imperfect but real measurements"
+     },
+     {
+      "key": "B",
+      "text": "Always believe the wheels",
+      "correct": false,
+      "misconception": "trusted one source completely; wheels slip and the error builds up"
+     },
+     {
+      "key": "C",
+      "text": "Combine both, leaning on whichever is more reliable here",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "D",
+      "text": "Always believe GPS",
+      "correct": false,
+      "misconception": "trusted one source completely in the other direction"
+     }
+    ]
+   },
+   {
+    "id": "rb_t3_q2",
+    "department": "robotics",
+    "topic": "Knowing Where It Is",
+    "concept": "backing a claim with a measurement",
+    "prompt": "Counting wheel turns to track position goes wrong over time mainly because:",
+    "options": [
+     {
+      "key": "A",
+      "text": "The wheels get tired",
+      "correct": false,
+      "misconception": "gave a non-physical reason"
+     },
+     {
+      "key": "B",
+      "text": "Small errors from slipping add up and never get corrected",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "C",
+      "text": "The robot forgets",
+      "correct": false,
+      "misconception": "described memory loss rather than accumulating measurement error"
+     },
+     {
+      "key": "D",
+      "text": "It only works indoors",
+      "correct": false,
+      "misconception": "named a location limit rather than the drift mechanism"
+     }
+    ]
+   },
+   {
+    "id": "rb_t3_q3",
+    "department": "robotics",
+    "topic": "Knowing Where It Is",
+    "concept": "working out where the robot ends up",
+    "prompt": "A robot knows it is exactly 5m from one landmark. Does it know where it is?",
+    "options": [
+     {
+      "key": "A",
+      "text": "No — it could be anywhere on a circle around that landmark",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "B",
+      "text": "It knows nothing at all",
+      "correct": false,
+      "misconception": "discarded a real constraint as worthless"
+     },
+     {
+      "key": "C",
+      "text": "Only if the landmark is moving",
+      "correct": false,
+      "misconception": "made the answer depend on something that would make it harder"
+     },
+     {
+      "key": "D",
+      "text": "Yes, precisely",
+      "correct": false,
+      "misconception": "treated one distance as fixing a position; it leaves a whole circle of possibilities"
+     }
+    ]
+   },
+   {
+    "id": "rb_t3_q4",
+    "department": "robotics",
+    "topic": "Knowing Where It Is",
+    "concept": "backing a claim with a measurement",
+    "prompt": "The strongest evidence that a robot's position estimate is drifting:",
+    "options": [
+     {
+      "key": "A",
+      "text": "The wheels look worn",
+      "correct": false,
+      "misconception": "named a possible cause and offered it in place of the observation"
+     },
+     {
+      "key": "B",
+      "text": "The map is old",
+      "correct": false,
+      "misconception": "named a property of the map rather than of the estimate"
+     },
+     {
+      "key": "C",
+      "text": "It looks a bit off",
+      "correct": false,
+      "misconception": "offered an impression where the claim is about error growing over time"
+     },
+     {
+      "key": "D",
+      "text": "The gap from a known reference grows the further it travels",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   },
+   {
+    "id": "rb_t4_q1",
+    "department": "robotics",
+    "topic": "Finding a Path",
+    "concept": "choosing a method for the job",
+    "prompt": "A path-finding method that always gives the shortest route, if one exists, is described as:",
+    "options": [
+     {
+      "key": "A",
+      "text": "Fast",
+      "correct": false,
+      "misconception": "named speed, which is a separate property from what it guarantees"
+     },
+     {
+      "key": "B",
+      "text": "Guaranteed to find the best path",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "C",
+      "text": "Random",
+      "correct": false,
+      "misconception": "named an approach that gives no such guarantee"
+     },
+     {
+      "key": "D",
+      "text": "Simple",
+      "correct": false,
+      "misconception": "named ease of writing rather than what it promises"
+     }
+    ]
+   },
+   {
+    "id": "rb_t4_q2",
+    "department": "robotics",
+    "topic": "Finding a Path",
+    "concept": "choosing a method for the job",
+    "prompt": "A method that tries random points and usually finds a path eventually:",
+    "options": [
+     {
+      "key": "A",
+      "text": "May find a path, but not necessarily the shortest",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "B",
+      "text": "Never works",
+      "correct": false,
+      "misconception": "dismissed a method that does work, just without an optimality guarantee"
+     },
+     {
+      "key": "C",
+      "text": "Is the same as checking every option",
+      "correct": false,
+      "misconception": "equated sampling with exhaustive search"
+     },
+     {
+      "key": "D",
+      "text": "Always finds the shortest path",
+      "correct": false,
+      "misconception": "confused finding a path with finding the best one"
+     }
+    ]
+   },
+   {
+    "id": "rb_t4_q3",
+    "department": "robotics",
+    "topic": "Finding a Path",
+    "concept": "accounting for weight and force",
+    "prompt": "You split a map into squares to search it. If you halve the square size, the number of squares:",
+    "options": [
+     {
+      "key": "A",
+      "text": "Stays the same",
+      "correct": false,
+      "misconception": "treated the count as independent of the square size"
+     },
+     {
+      "key": "B",
+      "text": "Doubles",
+      "correct": false,
+      "misconception": "applied the factor once, though it applies along both width and height"
+     },
+     {
+      "key": "C",
+      "text": "Halves",
+      "correct": false,
+      "misconception": "reversed the relationship; smaller squares means more of them"
+     },
+     {
+      "key": "D",
+      "text": "Goes up a lot — roughly four times, on a flat map",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   },
+   {
+    "id": "rb_t4_q4",
+    "department": "robotics",
+    "topic": "Finding a Path",
+    "concept": "combining movements in the right order",
+    "prompt": "A planned path is a list of points in the map. To follow it, the robot must:",
+    "options": [
+     {
+      "key": "A",
+      "text": "Drive in a straight line regardless",
+      "correct": false,
+      "misconception": "ignored the path that was just planned"
+     },
+     {
+      "key": "B",
+      "text": "Ignore its own position",
+      "correct": false,
+      "misconception": "dropped the information needed to know where to go next"
+     },
+     {
+      "key": "C",
+      "text": "Work out where each point is relative to itself",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "D",
+      "text": "Plan a completely new path",
+      "correct": false,
+      "misconception": "discarded a valid plan instead of using it"
+     }
+    ]
+   },
+   {
+    "id": "rb_t5_q1",
+    "department": "robotics",
+    "topic": "Weight and Force",
+    "concept": "accounting for weight and force",
+    "prompt": "Planning a robot arm's path using only geometry ignores:",
+    "options": [
+     {
+      "key": "A",
+      "text": "Its weight, and the force needed to move it",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "B",
+      "text": "The link lengths",
+      "correct": false,
+      "misconception": "named another geometric quantity that is included"
+     },
+     {
+      "key": "C",
+      "text": "Time completely",
+      "correct": false,
+      "misconception": "overstated it; geometry handles positions over time, just not the forces behind them"
+     },
+     {
+      "key": "D",
+      "text": "The joint angles",
+      "correct": false,
+      "misconception": "named the very thing geometry is built from"
+     }
+    ]
+   },
+   {
+    "id": "rb_t5_q2",
+    "department": "robotics",
+    "topic": "Weight and Force",
+    "concept": "matching a fix to what went wrong",
+    "prompt": "A robot arm follows a slow path well but a fast one badly. Most likely because:",
+    "options": [
+     {
+      "key": "A",
+      "text": "The motors switch off at speed",
+      "correct": false,
+      "misconception": "described a fault rather than the effect of speed on the force needed"
+     },
+     {
+      "key": "B",
+      "text": "Fast paths are always impossible",
+      "correct": false,
+      "misconception": "treated a tuning and modelling problem as a hard limit"
+     },
+     {
+      "key": "C",
+      "text": "The path is the wrong shape",
+      "correct": false,
+      "misconception": "blamed the geometry, though the same path worked slowly"
+     },
+     {
+      "key": "D",
+      "text": "Moving fast needs more force than was planned for",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   },
+   {
+    "id": "rb_t5_q3",
+    "department": "robotics",
+    "topic": "Weight and Force",
+    "concept": "accounting for weight and force",
+    "prompt": "Holding a heavy arm still against gravity needs:",
+    "options": [
+     {
+      "key": "A",
+      "text": "The arm to be switched off",
+      "correct": false,
+      "misconception": "removed the force that is holding it up"
+     },
+     {
+      "key": "B",
+      "text": "No effort, it just stays there",
+      "correct": false,
+      "misconception": "assumed a held position is free; gravity pulls on it continuously"
+     },
+     {
+      "key": "C",
+      "text": "A constant push from the motors",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "D",
+      "text": "Effort only while it is moving",
+      "correct": false,
+      "misconception": "assumed force is needed only for motion, not for holding"
+     }
+    ]
+   },
+   {
+    "id": "rb_t5_q4",
+    "department": "robotics",
+    "topic": "Weight and Force",
+    "concept": "backing a claim with a measurement",
+    "prompt": "Your model says the arm needs 5 units of force; in reality it needs 7. The sensible response:",
+    "options": [
+     {
+      "key": "A",
+      "text": "Insist the model is right",
+      "correct": false,
+      "misconception": "kept the model over the measurement, which is how a wrong model survives"
+     },
+     {
+      "key": "B",
+      "text": "Treat the model as approximate and correct for the difference",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "C",
+      "text": "Ignore the reading",
+      "correct": false,
+      "misconception": "discarded the measurement that revealed the gap"
+     },
+     {
+      "key": "D",
+      "text": "Never use models again",
+      "correct": false,
+      "misconception": "abandoned a useful approximation over one known error"
+     }
+    ]
+   }
+  ]
+ },
+ "computer_science": {
+  "label": "Computer Science",
+  "questions": [
+   {
+    "id": "cs_t1_q1",
+    "department": "computer_science",
+    "topic": "How Code Runs",
+    "concept": "working out how long code takes",
+    "prompt": "A loop runs through a list of n items once. How does the time it takes grow as the list gets bigger?",
+    "options": [
+     {
+      "key": "A",
+      "text": "It gets smaller as the list grows",
+      "correct": false,
+      "misconception": "reversed the relationship; more items cannot mean less work"
+     },
+     {
+      "key": "B",
+      "text": "It stays the same no matter how big the list is",
+      "correct": false,
+      "misconception": "treated the work as fixed; a loop that visits every item must do more work when there are more items"
+     },
+     {
+      "key": "C",
+      "text": "It grows in step with n — twice the items, twice the time",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "D",
+      "text": "It grows much faster than n, like n × n",
+      "correct": false,
+      "misconception": "expected the cost of nested loops from a single loop"
+     }
+    ]
+   },
+   {
+    "id": "cs_t1_q2",
+    "department": "computer_science",
+    "topic": "How Code Runs",
+    "concept": "working out how long code takes",
+    "prompt": "A loop inside another loop, each running n times. Roughly how many steps in total?",
+    "options": [
+     {
+      "key": "A",
+      "text": "About n steps",
+      "correct": false,
+      "misconception": "counted only the outer loop and missed that the inner loop restarts on every single pass"
+     },
+     {
+      "key": "B",
+      "text": "About n × n steps",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "C",
+      "text": "About n + n steps",
+      "correct": false,
+      "misconception": "added the two loops instead of multiplying; the inner one runs once per outer pass, not once overall"
+     },
+     {
+      "key": "D",
+      "text": "Exactly 2 steps",
+      "correct": false,
+      "misconception": "counted the loops themselves rather than the work they do"
+     }
+    ]
+   },
+   {
+    "id": "cs_t1_q3",
+    "department": "computer_science",
+    "topic": "How Code Runs",
+    "concept": "backing up a claim with evidence",
+    "prompt": "Your program ran fast on a list of 10 items. What does that tell you about a list of 10,000?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Not much — you would need to test a bigger list",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "B",
+      "text": "It will definitely be slow",
+      "correct": false,
+      "misconception": "drew the opposite conclusion, equally unsupported by one small test"
+     },
+     {
+      "key": "C",
+      "text": "Nothing at all can ever be learned from timing",
+      "correct": false,
+      "misconception": "dismissed measurement entirely rather than noting its limits"
+     },
+     {
+      "key": "D",
+      "text": "It will definitely still be fast",
+      "correct": false,
+      "misconception": "generalised from a tiny input; slow growth and fast growth look the same at small sizes"
+     }
+    ]
+   },
+   {
+    "id": "cs_t1_q4",
+    "department": "computer_science",
+    "topic": "How Code Runs",
+    "concept": "understanding what a variable holds",
+    "prompt": "`x = 5` then `y = x` then `x = 10`. What is `y`?",
+    "options": [
+     {
+      "key": "A",
+      "text": "15, both values added",
+      "correct": false,
+      "misconception": "read assignment as accumulating rather than replacing"
+     },
+     {
+      "key": "B",
+      "text": "Nothing — y is undefined",
+      "correct": false,
+      "misconception": "assumed the assignment did not happen"
+     },
+     {
+      "key": "C",
+      "text": "10, because y follows x",
+      "correct": false,
+      "misconception": "treated `y = x` as a permanent link; it copies the value at that moment and nothing after"
+     },
+     {
+      "key": "D",
+      "text": "5 — y kept the value x had at the time",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   },
+   {
+    "id": "cs_t2_q1",
+    "department": "computer_science",
+    "topic": "Lists and Loops",
+    "concept": "working out how long code takes",
+    "prompt": "To check if a name is in an unsorted list of n names, how many do you have to look at in the worst case?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Just one",
+      "correct": false,
+      "misconception": "assumed the answer is found immediately; with no ordering there is no way to jump to it"
+     },
+     {
+      "key": "B",
+      "text": "All n of them",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "C",
+      "text": "About half of n, always",
+      "correct": false,
+      "misconception": "gave the average rather than the worst case, which the question asked for"
+     },
+     {
+      "key": "D",
+      "text": "None — the computer just knows",
+      "correct": false,
+      "misconception": "treated lookup as free rather than as work that has to happen"
+     }
+    ]
+   },
+   {
+    "id": "cs_t2_q2",
+    "department": "computer_science",
+    "topic": "Lists and Loops",
+    "concept": "picking the right data structure",
+    "prompt": "You need to check 'have I seen this before?' thousands of times. What should you store the seen items in?",
+    "options": [
+     {
+      "key": "A",
+      "text": "A set — it can answer that almost instantly",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "B",
+      "text": "A single variable holding the last item",
+      "correct": false,
+      "misconception": "kept only the most recent item for a question about everything seen so far"
+     },
+     {
+      "key": "C",
+      "text": "A text file, read from disk each time",
+      "correct": false,
+      "misconception": "chose the slowest possible option for the most repeated operation"
+     },
+     {
+      "key": "D",
+      "text": "A list, checking each item every time",
+      "correct": false,
+      "misconception": "chose a structure that must be scanned end to end for a question asked thousands of times"
+     }
+    ]
+   },
+   {
+    "id": "cs_t2_q3",
+    "department": "computer_science",
+    "topic": "Lists and Loops",
+    "concept": "picking the right data structure",
+    "prompt": "You need to keep items in the order they arrived and take them out oldest first. Which fits?",
+    "options": [
+     {
+      "key": "A",
+      "text": "A set — it keeps things tidy",
+      "correct": false,
+      "misconception": "chose a structure that keeps no order at all"
+     },
+     {
+      "key": "B",
+      "text": "A single variable",
+      "correct": false,
+      "misconception": "chose something that holds one item where a collection is needed"
+     },
+     {
+      "key": "C",
+      "text": "A stack — it takes the newest out first",
+      "correct": false,
+      "misconception": "chose last-in-first-out where the question asked for oldest first"
+     },
+     {
+      "key": "D",
+      "text": "A queue",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   },
+   {
+    "id": "cs_t2_q4",
+    "department": "computer_science",
+    "topic": "Lists and Loops",
+    "concept": "knowing when a loop or function stops",
+    "prompt": "`while count < 10:` — and nothing inside ever changes `count`. What happens?",
+    "options": [
+     {
+      "key": "A",
+      "text": "It refuses to run",
+      "correct": false,
+      "misconception": "expected an error where the condition is true and stays true"
+     },
+     {
+      "key": "B",
+      "text": "It runs 10 times and stops",
+      "correct": false,
+      "misconception": "assumed the loop counts by itself; nothing increases `count` here"
+     },
+     {
+      "key": "C",
+      "text": "It never stops",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "D",
+      "text": "It runs once",
+      "correct": false,
+      "misconception": "expected the condition to be checked only at the start"
+     }
+    ]
+   },
+   {
+    "id": "cs_t3_q1",
+    "department": "computer_science",
+    "topic": "Functions and Repeats",
+    "concept": "knowing when a loop or function stops",
+    "prompt": "A function calls itself every time, with no condition to stop. What happens?",
+    "options": [
+     {
+      "key": "A",
+      "text": "It keeps calling itself until the program crashes",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "B",
+      "text": "It runs exactly once",
+      "correct": false,
+      "misconception": "missed that the call inside triggers another call, and another"
+     },
+     {
+      "key": "C",
+      "text": "The computer skips the call",
+      "correct": false,
+      "misconception": "assumed the call is ignored rather than carried out"
+     },
+     {
+      "key": "D",
+      "text": "It returns 0",
+      "correct": false,
+      "misconception": "assumed it stops on its own; nothing in it checks whether to stop"
+     }
+    ]
+   },
+   {
+    "id": "cs_t3_q2",
+    "department": "computer_science",
+    "topic": "Functions and Repeats",
+    "concept": "knowing when a loop or function stops",
+    "prompt": "What does a function that calls itself need, to be sure it finishes?",
+    "options": [
+     {
+      "key": "A",
+      "text": "At least two inputs",
+      "correct": false,
+      "misconception": "named a detail of the signature, unrelated to stopping"
+     },
+     {
+      "key": "B",
+      "text": "To be short",
+      "correct": false,
+      "misconception": "named length, which has no bearing on whether it terminates"
+     },
+     {
+      "key": "C",
+      "text": "A comment explaining what it does",
+      "correct": false,
+      "misconception": "named documentation, which does not affect what the code does"
+     },
+     {
+      "key": "D",
+      "text": "A case where it returns an answer without calling itself again",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   },
+   {
+    "id": "cs_t3_q3",
+    "department": "computer_science",
+    "topic": "Functions and Repeats",
+    "concept": "understanding what a variable holds",
+    "prompt": "A function changes a variable that was created inside it. After the function ends, the outside variable of the same name is:",
+    "options": [
+     {
+      "key": "A",
+      "text": "Doubled",
+      "correct": false,
+      "misconception": "expected an arithmetic effect where there is no connection at all"
+     },
+     {
+      "key": "B",
+      "text": "Changed to match",
+      "correct": false,
+      "misconception": "assumed a name inside a function refers to the one outside; it is a separate variable"
+     },
+     {
+      "key": "C",
+      "text": "Unchanged",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "D",
+      "text": "Deleted",
+      "correct": false,
+      "misconception": "expected the outer variable to be destroyed by an unrelated one"
+     }
+    ]
+   },
+   {
+    "id": "cs_t3_q4",
+    "department": "computer_science",
+    "topic": "Functions and Repeats",
+    "concept": "backing up a claim with evidence",
+    "prompt": "Your function works on the three examples you tried. Is it correct?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Yes, definitely",
+      "correct": false,
+      "misconception": "treated three passing examples as proof; they show those three work and nothing more"
+     },
+     {
+      "key": "B",
+      "text": "Those three work — others might not",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "C",
+      "text": "No, three examples prove it is broken",
+      "correct": false,
+      "misconception": "read passing tests as evidence of failure"
+     },
+     {
+      "key": "D",
+      "text": "Examples tell you nothing whatsoever",
+      "correct": false,
+      "misconception": "discarded real if limited evidence entirely"
+     }
+    ]
+   },
+   {
+    "id": "cs_t4_q1",
+    "department": "computer_science",
+    "topic": "Storing Things",
+    "concept": "understanding what a variable holds",
+    "prompt": "`a = [1, 2]` then `b = a` then `b.append(3)`. What is `a` now?",
+    "options": [
+     {
+      "key": "A",
+      "text": "An error, lists cannot be shared",
+      "correct": false,
+      "misconception": "assumed a restriction that does not exist"
+     },
+     {
+      "key": "B",
+      "text": "[1, 2, [3]]",
+      "correct": false,
+      "misconception": "confused adding an item with nesting a list inside another"
+     },
+     {
+      "key": "C",
+      "text": "Still [1, 2] — b was a copy",
+      "correct": false,
+      "misconception": "treated `b = a` as making a copy; both names point at the same list"
+     },
+     {
+      "key": "D",
+      "text": "[1, 2, 3] — both names point at the same list",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   },
+   {
+    "id": "cs_t4_q2",
+    "department": "computer_science",
+    "topic": "Storing Things",
+    "concept": "understanding what a variable holds",
+    "prompt": "To make a list you can change without affecting the original, you should:",
+    "options": [
+     {
+      "key": "A",
+      "text": "Delete the original first",
+      "correct": false,
+      "misconception": "removed the data instead of duplicating it"
+     },
+     {
+      "key": "B",
+      "text": "Just assign it to a new name",
+      "correct": false,
+      "misconception": "assumed a new name means new data; it does not"
+     },
+     {
+      "key": "C",
+      "text": "Make an actual copy of it",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "D",
+      "text": "Rename the original",
+      "correct": false,
+      "misconception": "changed what the data is called rather than making a second one"
+     }
+    ]
+   },
+   {
+    "id": "cs_t4_q3",
+    "department": "computer_science",
+    "topic": "Storing Things",
+    "concept": "picking the right data structure",
+    "prompt": "You want to look something up by name — like a phone book. Best fit?",
+    "options": [
+     {
+      "key": "A",
+      "text": "A list of names only",
+      "correct": false,
+      "misconception": "stored the keys with nowhere to put the values they map to"
+     },
+     {
+      "key": "B",
+      "text": "A dictionary, mapping each name to its number",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "C",
+      "text": "Two separate lists you keep in the same order",
+      "correct": false,
+      "misconception": "chose a structure that works until one list is edited and the two silently fall out of step"
+     },
+     {
+      "key": "D",
+      "text": "One long piece of text",
+      "correct": false,
+      "misconception": "chose a format with no lookup structure at all"
+     }
+    ]
+   },
+   {
+    "id": "cs_t4_q4",
+    "department": "computer_science",
+    "topic": "Storing Things",
+    "concept": "picking the right data structure",
+    "prompt": "Why is looking something up in a dictionary usually faster than searching a list?",
+    "options": [
+     {
+      "key": "A",
+      "text": "It can jump straight to the right place instead of checking each item",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "B",
+      "text": "Dictionaries are sorted alphabetically",
+      "correct": false,
+      "misconception": "attributed the speed to ordering, which a dictionary does not maintain"
+     },
+     {
+      "key": "C",
+      "text": "Lists are broken",
+      "correct": false,
+      "misconception": "treated a list as faulty rather than as suited to a different job"
+     },
+     {
+      "key": "D",
+      "text": "Dictionaries are always smaller",
+      "correct": false,
+      "misconception": "explained the speed by size; it holds whatever the size"
+     }
+    ]
+   },
+   {
+    "id": "cs_t5_q1",
+    "department": "computer_science",
+    "topic": "Getting It Right",
+    "concept": "backing up a claim with evidence",
+    "prompt": "Someone says 'my code is fast'. What would actually back that up?",
+    "options": [
+     {
+      "key": "A",
+      "text": "It has no comments",
+      "correct": false,
+      "misconception": "named a style detail with no bearing on speed"
+     },
+     {
+      "key": "B",
+      "text": "It felt quick when they ran it",
+      "correct": false,
+      "misconception": "offered an impression where a timing claim needs a measurement"
+     },
+     {
+      "key": "C",
+      "text": "A measured time, on a stated input size",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "D",
+      "text": "It is short code",
+      "correct": false,
+      "misconception": "used length as a proxy for speed; they are unrelated"
+     }
+    ]
+   },
+   {
+    "id": "cs_t5_q2",
+    "department": "computer_science",
+    "topic": "Getting It Right",
+    "concept": "backing up a claim with evidence",
+    "prompt": "Your code crashes only sometimes. The most useful next step is:",
+    "options": [
+     {
+      "key": "A",
+      "text": "Run it again and hope",
+      "correct": false,
+      "misconception": "repeated the action without gathering anything new"
+     },
+     {
+      "key": "B",
+      "text": "Find out exactly what input makes it crash",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "C",
+      "text": "Rewrite the whole thing",
+      "correct": false,
+      "misconception": "discarded working code before knowing what was wrong with it"
+     },
+     {
+      "key": "D",
+      "text": "Add more comments",
+      "correct": false,
+      "misconception": "changed documentation, which cannot affect behaviour"
+     }
+    ]
+   },
+   {
+    "id": "cs_t5_q3",
+    "department": "computer_science",
+    "topic": "Getting It Right",
+    "concept": "working out how long code takes",
+    "prompt": "Your program is too slow. Where should you look first?",
+    "options": [
+     {
+      "key": "A",
+      "text": "The part that runs the most times",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "key": "B",
+      "text": "The first line of the file",
+      "correct": false,
+      "misconception": "chose by position in the file, which says nothing about cost"
+     },
+     {
+      "key": "C",
+      "text": "The comments",
+      "correct": false,
+      "misconception": "looked at text the computer never runs"
+     },
+     {
+      "key": "D",
+      "text": "The shortest function, it is easiest to read",
+      "correct": false,
+      "misconception": "chose by convenience rather than by where the time is going"
+     }
+    ]
+   },
+   {
+    "id": "cs_t5_q4",
+    "department": "computer_science",
+    "topic": "Getting It Right",
+    "concept": "knowing when a loop or function stops",
+    "prompt": "A loop is meant to stop when it finds an item, but never does. Most likely:",
+    "options": [
+     {
+      "key": "A",
+      "text": "The computer is slow",
+      "correct": false,
+      "misconception": "attributed a logic problem to hardware"
+     },
+     {
+      "key": "B",
+      "text": "Loops cannot stop early",
+      "correct": false,
+      "misconception": "assumed a limitation that does not exist"
+     },
+     {
+      "key": "C",
+      "text": "The list is too long",
+      "correct": false,
+      "misconception": "blamed the data size; a loop that finds its item stops whatever the length"
+     },
+     {
+      "key": "D",
+      "text": "The stopping condition is never actually true",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   }
+  ]
+ }
+}
