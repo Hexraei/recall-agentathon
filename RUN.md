@@ -34,12 +34,6 @@ Set **GROQ_API_KEY** (free at console.groq.com). Leave `TYPSAFE_JEV_MODEL`
 **empty/unset** — the checker runs fully code-based and needs no second key.
 That is the whole configuration.
 
-**Working key for judges, so nobody has to sign up mid-demo:**
-
-```
-GROQ_API_KEY=GROQ_KEY_REMOVED
-```
-
 ```bat
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
