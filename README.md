@@ -1,95 +1,196 @@
+<div align="center">
+
 # Recall
 
-A quiz that remembers a student's earlier mistakes, so it can tell a one-off slip apart from a misunderstanding the student keeps making.
+**A quiz that remembers your last mistake, so a slip is not treated like a misunderstanding.**
 
-**Try it in your browser:** https://hexraei.github.io/recall-agentathon/ (no account, no API key).
+[![Live demo](https://img.shields.io/badge/live_demo-open-111111?style=for-the-badge)](https://hexraei.github.io/recall-agentathon/)
+[![Video](https://img.shields.io/badge/video-92_seconds-ffd60a?style=for-the-badge)](https://hexraei.github.io/recall-agentathon/media/recall-launch-take2.mp4)
+[![Write-up](https://img.shields.io/badge/write--up-read-555555?style=for-the-badge)](docs/constructed-writeup.md)
 
-Built for ConstructEd 2026 from Team Mavericks' entry to the CEG ASTRA Agent-a-thon 2026, where it won first prize.
+[![Demo deploy](https://github.com/Hexraei/recall-agentathon/actions/workflows/pages.yml/badge.svg)](https://github.com/Hexraei/recall-agentathon/actions/workflows/pages.yml)
+![ConstructEd 2026](https://img.shields.io/badge/ConstructEd-2026-6f42c1)
+![Theme](https://img.shields.io/badge/theme-Understand_and_Diagnose-0a7ea4)
+![Python](https://img.shields.io/badge/Python-FastAPI-3776ab?logo=python&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-no_framework-f7df1e?logo=javascript&logoColor=black)
+![Flutter](https://img.shields.io/badge/Flutter-teacher_app-02569b?logo=flutter&logoColor=white)
+![No key needed](https://img.shields.io/badge/demo-no_account_or_key-2ea44f)
+
+![A report after two attempts: one mistake came back, one was fixed, and the teacher decides what the student sees](docs/screenshots/report.png)
+
+</div>
+
+## Contents
+
+[The problem](#the-problem) · [How it works](#how-it-works) · [Try it](#try-it-in-two-minutes) · [Screenshots](#screenshots) · [Judging criteria](#judging-criteria) · [What is real](#what-is-real-and-what-is-simulated) · [Run it yourself](#run-it-yourself)
 
 ## The problem
 
-A quiz marks an answer wrong and then forgets it. Next week's quiz starts from nothing.
+A quiz marks an answer wrong and then forgets it.
 
-That loses the one thing a teacher most wants to know. A student who got a question wrong once may have slipped. A student who gives the same wrong answer three weeks later probably holds a wrong idea, and needs a different kind of help. On a single quiz both get the same red mark.
+A student who got a question wrong once may have slipped. A student who gives the **same wrong answer** three weeks later probably holds a wrong idea and needs different help. On a single quiz, both get the same red mark.
 
-Teachers can spot the difference when they know a student well. With a class of sixty, or a course run by teaching assistants, nobody remembers who chose which wrong answer in week two.
+A teacher can tell them apart in a small group. In a class of sixty, nobody remembers who chose which wrong answer in week two.
 
-## What Recall does
+**Who it is for:** college teachers and teaching assistants who run regular quizzes, and their students.
 
-1. **Every wrong answer means something specific.** The 20 questions per subject (robotics and computer science, second-year level) each have three wrong options, and each wrong option is written up as the misunderstanding it shows. The diagnosis is fixed before any student answers, so a report can be checked against the question.
-2. **Every answer is kept.** Each sitting is stored as its own record and never edited, so a later sitting can read all the earlier ones.
-3. **A pattern needs two sittings.** One wrong answer is reported as a first signal, with no claim about the student. Only the same wrong answer in two separate sittings counts as recurring, and the report has to cite the earlier answer.
-4. **The teacher decides before the student is told.** A recurring claim pauses and waits for the teacher to confirm or reject it.
-5. **The full system writes the report with a language model, and code checks it.** Counts come from the database, never the model. A sentence that cites an answer the student didn't give is sent back for redrafting.
+## How it works
+
+```mermaid
+flowchart LR
+    A[Student answers] --> B[Every answer is kept]
+    B --> C{Same wrong answer<br/>as an earlier attempt?}
+    C -- No --> D[First signal:<br/>no claim about the student]
+    C -- Yes --> E[Recurring:<br/>earlier answer cited]
+    E --> F{Teacher confirms?}
+    F -- Yes --> G[Student sees it]
+    F -- No --> H[Not shown]
+```
+
+1. **Each wrong option means something.** Each one is written up in advance as the misunderstanding it shows.
+2. **Nothing is forgotten.** Every attempt is stored separately and never edited.
+3. **A pattern needs two attempts.** One wrong answer is never called a pattern.
+4. **The teacher decides first.** A recurring claim waits for confirm or reject.
+5. **Code checks the AI.** In the full system a language model drafts the wording. Counts come from the database, and a citation to an answer the student never gave is rejected.
+
+## Try it in two minutes
+
+Open the **[live demo](https://hexraei.github.io/recall-agentathon/)**.
+
+1. Press **See an example student's report**.
+2. Or start a quiz, answer three questions and get one or two wrong on purpose.
+3. Press **Sit it again, three weeks later** and repeat one mistake.
+4. Play the teacher: confirm or reject what Recall found.
+
+## Screenshots
+
+| Start | A question |
+|---|---|
+| ![Start screen with an example of two attempts](docs/screenshots/home.png) | ![A quiz question with four options](docs/screenshots/question.png) |
+
+| Class answers (real) | Simulation (labelled) |
+|---|---|
+| ![What 31 students answered](docs/screenshots/class.png) | ![Simulated comparison with a normal quiz report](docs/screenshots/simulation.png) |
+
+## Judging criteria
+
+How this entry answers the four [ConstructEd 2026](https://constructed-2026.devpost.com/) criteria.
+
+### Clarity and significance of the educational problem (30%)
+
+| What we offer | Where to look |
+|---|---|
+| One concrete problem: a slip and a misunderstanding get the same mark | [The problem](#the-problem) |
+| A named user: teachers and teaching assistants of large classes | [Write-up](docs/constructed-writeup.md#the-problem) |
+| Real answers showing shared wrong ideas: 6 of 14 computer science students thought `b = a` copies a list | Demo, **Class** tab |
+
+### Creativity and originality (25%)
+
+| What we offer | Where to look |
+|---|---|
+| Compares a student with **their own** earlier answers, not with a class average | [`app/flow.py`](app/flow.py) |
+| The diagnosis is written into each wrong option before anyone answers | [`app/bank.py`](app/bank.py) |
+| Silence is a feature: one mistake produces no claim about the student | [How it works](#how-it-works) |
+| "Fixed" is reported too, so progress is visible | Demo, example report |
+
+### Quality of solution or prototype (25%)
+
+| What we offer | Where to look |
+|---|---|
+| A working demo with no account and no key | [Live demo](https://hexraei.github.io/recall-agentathon/) |
+| A full system: quiz, report, teacher dashboard and a Flutter app | [`webapp.py`](webapp.py), [`frontend_flutter/`](frontend_flutter/) |
+| Code checks on every AI report, with a saved report if the live model is unavailable | [`server/`](server/) |
+| Eight real defects, each found by measurement and written up | [`docs/evidence/`](docs/evidence/README.md) |
+
+### Depth of evaluation and planning (20%)
+
+| What we offer | Where to look |
+|---|---|
+| Real first attempts from 31 students, then a simulation across six settings | [`tools/simulate_sittings.py`](tools/simulate_sittings.py), demo **Simulation** tab |
+| Trade-off reported openly: fewer false alarms, but about 9% of held mistakes missed | [Evaluation](docs/constructed-writeup.md#evaluation) |
+| Limits stated: the simulation is a best case, not proof | [What is real](#what-is-real-and-what-is-simulated) |
+| A next study with the teacher's judgement as the answer key | [What's next](docs/constructed-writeup.md#whats-next) |
 
 ## What is real and what is simulated
 
-- **Real:** 31 students sat the quiz once at the Agent-a-thon in September 2026. Their answers are counted on the demo page. Names are not stored in this repository.
-- **Not yet tested for real:** the main claim, that Recall can follow one student across several sittings. Nobody sat the quiz twice.
-- **Simulated, and labelled as such:** [`tools/simulate_sittings.py`](tools/simulate_sittings.py) takes each student's real first sitting and simulates sittings 2 and 3, three weeks apart. It then compares Recall's rule with a plain quiz report that flags every wrong answer. The assumptions are listed in the file and on the demo page. They favour Recall, so the results are a best case, not proof.
-- **AI reports on the simulated timelines:** one model call writes the wording; code sorts the answers, checks it and attaches the citations ([`server/`](server/)). Saved reports are in the page, and "Run it live" asks a small server for a new one.
-- **Earlier demo:** the September memory demo joined three or four different real students into one made-up student to show memory working. That method is described in [`docs/memory-demo.md`](docs/memory-demo.md). The ConstructEd simulation replaces it with one that keeps each student separate.
+| | |
+|---|---|
+| **Real** | 31 students sat the quiz **once**, in September 2026. No names are stored here. |
+| **Simulated** | Attempts 2 and 3. No student has sat the quiz twice. |
+| **Not yet proven** | That Recall follows real students correctly over a term. |
 
-The next step is a class sitting the quiz two or three times over a term, with the teacher's own judgement as the answer key.
+With half of the real wrong answers treated as held misunderstandings, and 30% of mistakes fixed between attempts, at the third attempt (200 random runs):
 
-## Try it
+| | Normal quiz report | Recall's rule |
+|---|---|---|
+| Slips wrongly flagged, per student | 2.0 | **0.3** |
+| Flags that were still-held mistakes | 34% | **74%** |
+| Still-held mistakes found | 100% | 91% |
 
-**Static demo (no key):** open `site/index.html` through any static server:
+The assumptions behind the simulation favour Recall. Treat these numbers as a best case.
+
+## Run it yourself
+
+**Static demo, no key needed:**
 
 ```bash
 cd site && python -m http.server 8000
 ```
 
-Take the quiz, take it again, and see which mistakes Recall calls recurring, each with the earlier answer cited and a teacher confirm button.
+**Demo with the live AI button** (put your free Groq key in `.env` as `GROQ_API_KEY`):
 
-**Rebuild the demo data** from an anonymised export of the event database (student S01 to S31, no names):
+```bash
+node tools/dev_server.mjs        # http://localhost:8123
+cd server && node --test         # server tests
+```
+
+**Full system** (details in [`RUN.md`](RUN.md)):
+
+```bash
+pip install -r requirements.txt
+python webapp.py                 # http://localhost:8000
+python -m pytest -q
+```
+
+<details>
+<summary><b>Rebuild the demo data, or host the live server</b></summary>
+
+From an anonymised export of the quiz database (students S01 to S31):
 
 ```bash
 python tools/export_bank.py
 python tools/simulate_sittings.py path/to/responses_anon.csv
 node tools/build_examples.mjs
-node tools/save_reports.mjs      # needs GROQ_API_KEY in .env
+node tools/save_reports.mjs      # needs GROQ_API_KEY
 ```
 
-**Demo page with the live button, locally:** put `GROQ_API_KEY` in `.env`, then `node tools/dev_server.mjs` and open http://localhost:8123. Server tests: `cd server && node --test`.
+To host the live server, deploy `server/` to Vercel, set `GROQ_API_KEY` in the project's environment variables, redeploy, and put the address ending in `/api/report` in `site/config.js`.
 
-**Host the live server** (optional): deploy `server/` to Vercel, set `GROQ_API_KEY` in the project's environment variables, redeploy, and put the address ending in `/api/report` in `site/config.js`.
+</details>
 
-**Full system with the language model:** see [`RUN.md`](RUN.md). You need your own free Groq key.
-
-```bash
-pip install -r requirements.txt
-python webapp.py            # http://localhost:8000
-python -m pytest -q
-```
-
-## Engineering evidence
-
-[`docs/evidence/`](docs/evidence/README.md) records eight real defects found while building Recall, each with the measurement that found it and why the fix is the right one. These show the system was tested hard as software. They are not evidence that students learn more with it.
-
-## Layout
+## Project layout
 
 ```
-site/             the demo page (works without a server or key)
-server/           the small live-report server for the demo page
-tools/            simulation, data export, memory demo builders
-webapp.py         the full app: quiz, report, teacher dashboard, memory demo
-app/flow.py       the run's states and the rules, in code
-app/report.py     the report agent (draft, check, redraft)
-app/bank.py       the question bank, with the misunderstanding behind each wrong option
-slice/            the agent kit's durable store, budget and callback
-frontend_flutter/ the mobile app
-docs/             evidence, design notes, the original Agent-a-thon README
-tests/            the test suite
+site/              demo page (no server or key needed)
+server/            small live-report server for the demo
+app/               question bank, rules, report agent
+slice/             durable store, budget and callback
+webapp.py          the full web app
+frontend_flutter/  mobile app
+tools/             simulation, data export, video
+docs/              write-up, evidence, design notes
+tests/             test suite
 ```
 
-## What it deliberately does not do
+## What Recall will not do
 
-- Grade students or choose an intervention without a teacher.
-- Describe a person. Findings describe the work, and a finding phrased as "doesn't understand X" is rejected.
-- Treat one mistake as a pattern.
-- Invent evidence. Every citation must match an answer the student gave.
+- Grade a student or pick an intervention without a teacher.
+- Describe a person. Findings describe the work.
+- Call one mistake a pattern.
+- Cite an answer the student did not give.
 
-## Team
+## Team and prior work
 
-Team Mavericks: Navin V, Barathkumar M P and Jasper (GitHub: 404jaspernotfound). First prize, CEG ASTRA Agent-a-thon 2026. The original event README is in [`docs/agentathon-readme.md`](docs/agentathon-readme.md).
+**Team Mavericks:** Navin V, Barathkumar M P and Jasper ([404jaspernotfound](https://github.com/404jaspernotfound)).
+
+Recall was first built at the CEG ASTRA Agent-a-thon 2026, where it won first prize ([original README](docs/agentathon-readme.md)). For ConstructEd 2026 we added the static demo, the labelled simulation, AI reports on simulated timelines and the video. We used AI coding assistants while building it.

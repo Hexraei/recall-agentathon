@@ -211,7 +211,7 @@ Beyond the live quiz, Recall extends into three additional touchpoints, each rea
 ## 16. Slide-by-slide content, as finalized for the official template
 
 **S1 — Cover**
-Team Name: MAVERICKS · Chosen Track: Persistent Student State · Lead Name: Navin · Team Lead Contact: 9363129869 · Mail: vnavin7714@gmail.com
+Team Name: MAVERICKS · Chosen Track: Persistent Student State · Lead Name: Navin · Team Lead Contact: (removed) · Mail: vnavin7714@gmail.com
 
 **S2 — Team Details**
 Columns: **Name | Register No. | Year | Department** (confirmed final column set, supersedes an earlier draft that used Name/Role/Contact/Focus Area and another that used Name/Department & Year/College/Contact). Register numbers not yet filled in — user to complete.
