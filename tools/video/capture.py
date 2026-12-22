@@ -51,7 +51,8 @@ with sync_playwright() as p:
     sit({"rb_t1_q2": "B"}, "two")
     pg.mouse.move(0, 0)
     rec = app.locator(".finding.recurring").first
-    shot("report2", rects={"finding": rec, "cite": rec.locator(".cite"), "confirm": rec.get_by_role("button", name="Teacher: confirm")})
+    shot("report2", rects={"finding": rec, "cite": rec.locator(".cite"), "confirm": rec.get_by_role("button", name="Teacher: confirm"),
+                  "fixed": app.locator(".finding.fixed").first})
     rec.get_by_role("button", name="Teacher: confirm").click()
     pg.mouse.move(0, 0)
     shot("confirmed", rects={"finding": rec, "status": rec.locator(".review .note")})
@@ -64,7 +65,8 @@ with sync_playwright() as p:
     btn.click()
     pg.wait_for_function("document.querySelector('#ai0 .ai-source').textContent.startsWith('Live')", timeout=40000)
     pg.mouse.move(0, 0)
-    shot("live_after", "#ai0", 30, {"source": ai.locator(".ai-source"), "finding": ai.locator(".finding").first})
+    shot("live_after", "#ai0", 30, {"source": ai.locator(".ai-source"), "finding": ai.locator(".finding").first,
+                                "claim": ai.locator(".finding .claim").first, "cite": ai.locator(".finding .cite").first})
 
     pg.goto(URL + "#class")
     shot("class", rects={"row": pg.locator("#class-view table").first.locator("tr").nth(1)})

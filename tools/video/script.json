@@ -1,14 +1,15 @@
 [
- {"id":"hook",    "say":"A quiz marks your answer wrong. Then it forgets."},
- {"id":"two",     "say":"So the student who slipped, and the student who truly believes it, get exactly the same red mark."},
- {"id":"reveal",  "say":"This is Recall. The quiz that remembers your last mistake."},
- {"id":"first",   "say":"Every wrong option is written up in advance, as the misunderstanding it shows. After one sitting, Recall calls it a first signal, and makes no claim."},
- {"id":"again",   "say":"Three weeks later, the student sits it again."},
- {"id":"recur",   "say":"Same wrong answer, a second time. Now Recall says so, and shows the earlier answer that proves it."},
- {"id":"teacher", "say":"And the teacher decides, before the student is ever told."},
- {"id":"live",    "say":"Then a language model writes the report. Here it is running live, on a simulated timeline."},
- {"id":"checks",  "say":"The model writes the words. Code checks them. A claim the answers don't support is sent back."},
- {"id":"real",    "say":"Thirty one real students have taken this quiz once. Seven of seventeen in robotics chose the very same wrong idea."},
- {"id":"sim",     "say":"We then simulated later sittings. Slips wrongly flagged fell from two per student, to point three. That is a simulation, and a best case. It is not proof."},
- {"id":"cta",     "say":"Next, a real class, over a real term. Try Recall today. No account, and no key."}
+ {"id":"hook",    "say":"Two students get the same question wrong."},
+ {"id":"two",     "say":"One just slipped. The other really believes the wrong answer."},
+ {"id":"problem", "say":"A quiz can't tell them apart. Both get the same mark. Both are told to revise. And by next week, the quiz has forgotten."},
+ {"id":"reveal",  "say":"Recall is a quiz with a memory. It keeps every answer, and watches for the same wrong answer coming back."},
+ {"id":"question","say":"Take this robotics question. Each wrong option is written to reveal one particular misunderstanding."},
+ {"id":"once",    "say":"Choose it once, and Recall makes no claim. It could easily be a slip."},
+ {"id":"again",   "say":"Three weeks later, the student answers again."},
+ {"id":"recur",   "say":"Same wrong answer. Now Recall flags it, with both attempts as proof. And a mistake that got fixed is left alone."},
+ {"id":"teacher", "say":"Before the student hears anything, a teacher decides."},
+ {"id":"ai",      "say":"An AI then writes the report in plain words, and code checks its claims against the stored answers."},
+ {"id":"real",    "say":"Thirty one students have taken this quiz once. In robotics, seven of seventeen picked the very same wrong idea."},
+ {"id":"sim",     "say":"We simulated their later attempts. Slips wrongly flagged fell from two per student, to zero point three. Recall also missed about one in ten real misunderstandings. It is a simulation, and a best case. It is not proof."},
+ {"id":"close",   "say":"Don't just mark it wrong. Remember it. This is Recall, built for ConstructEd."}
 ]
