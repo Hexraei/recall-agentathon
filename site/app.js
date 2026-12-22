@@ -128,7 +128,7 @@ function headline(rows) {
 
 function advice(rows, example) {
   if (rows.recurring.length) {
-    return example ? "the teacher decides whether the student is told. Try it below."
+    return example ? "the teacher decides whether the student is told. Use the teacher box in this report."
       : "play the teacher, and decide whether to show the repeated mistake.";
   }
   if (rows.changed.length || rows.first.length) return "look again at the questions you got wrong, then try once more.";
