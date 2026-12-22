@@ -9,14 +9,13 @@ bank = json.loads((pathlib.Path(__file__).parents[2] / "site/data/bank.json").re
 qs = {q["prompt"]: q for q in bank["robotics"]["questions"]}
 right = lambda q: next(o["key"] for o in q["options"] if o["correct"])
 meta = {}
-changed = [o["key"] for q in bank["robotics"]["questions"] if q["id"] == "rb_t3_q1" for o in q["options"] if not o["correct"]]
 W, H = 1280, 800
 URL = "http://localhost:8123/"
 
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=2)
-    pg.goto(URL); pg.wait_for_selector("#example .entry"); pg.wait_for_selector(".ai-report", state="attached")
+    pg.goto(URL); pg.wait_for_selector("#preview .entry"); pg.wait_for_selector(".ai-report", state="attached")
     # room to scroll any element to the top, and no footer (it names the team)
     pg.add_style_tag(content=".foot{display:none!important} main{padding-bottom:100vh!important} html{scroll-behavior:auto!important}")
     pg.evaluate("document.fonts.ready")
@@ -29,11 +28,11 @@ with sync_playwright() as p:
         meta[name] = {k: v.bounding_box() for k, v in (rects or {}).items()}
 
     app = pg.locator("#quiz-app")
-    shot("choose", rects={"btn": pg.get_by_role("button", name="Robotics")})
-    pg.get_by_role("button", name="Robotics").click()
+    shot("choose", rects={"btn": pg.get_by_role("button", name="Start Robotics quiz")})
+    pg.get_by_role("button", name="Start Robotics quiz").click()
 
     def sit(wrong, tag):
-        for i in range(8):
+        for i in range(3):
             prompt = app.locator(".q-prompt").inner_text()
             q = qs[prompt]; key = wrong.get(q["id"], right(q))
             opt = app.locator("button.opt", has=pg.locator(f"span.k:text-is('{key}')"))
@@ -44,11 +43,12 @@ with sync_playwright() as p:
                 shot(f"q_{tag}_picked", rects={"opt": opt, "card": app})
             opt.click()
 
-    sit({"rb_t1_q2": "B", "rb_t3_q1": changed[0], "rb_t2_q2": "A"}, "one")
+    # attempt 2 repeats one mistake and fixes the other
+    sit({"rb_t1_q2": "B", "rb_t4_q3": "B"}, "one")
     pg.mouse.move(0, 0)
-    shot("report1", rects={"finding": app.locator(".finding").first, "again": app.get_by_role("button", name="Sit it again, three weeks later")})
-    app.get_by_role("button", name="Sit it again, three weeks later").click()
-    sit({"rb_t1_q2": "B", "rb_t3_q1": changed[1]}, "two")
+    shot("report1", rects={"finding": app.locator(".finding").first, "again": app.get_by_role("button", name="Sit it again, three weeks later").first})
+    app.get_by_role("button", name="Sit it again, three weeks later").first.click()
+    sit({"rb_t1_q2": "B"}, "two")
     pg.mouse.move(0, 0)
     rec = app.locator(".finding.recurring").first
     shot("report2", rects={"finding": rec, "cite": rec.locator(".cite"), "confirm": rec.get_by_role("button", name="Teacher: confirm")})

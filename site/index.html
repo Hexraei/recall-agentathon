@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recall: a quiz that remembers your last mistake</title>
-<meta name="claude:search" content="A demo of Recall, a quiz that compares a student's new answers with their own earlier ones to tell slips from recurring misunderstandings. You take a short robotics or computer science quiz twice and see which mistakes are flagged, with a teacher confirm step. It also shows real class answer counts and a labelled simulation table.">
+<meta name="claude:search" content="A demo of Recall, a quiz that compares a student's new answers with their own earlier ones to tell slips from repeated misunderstandings. You take a short robotics or computer science quiz twice and see which mistakes are flagged, with a teacher confirm step. It also shows real class answer counts and a labelled simulation table.">
 <meta name="description" content="Recall tells a one-off slip apart from a mistake a student keeps making, by comparing each answer with the student's own earlier answers.">
 <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -24,22 +24,25 @@
 <section id="try" class="view" data-view="try">
   <div class="intro">
     <h1>A quiz marks an answer wrong, then forgets it.</h1>
-    <p>So a student who slipped once and a student who holds a wrong idea get the same mark.</p>
-    <p>Recall keeps every answer. If the same wrong answer comes back in a separate sitting, it says so and shows the earlier one. A teacher confirms before the student is told.</p>
-    <p class="jump"><button type="button" class="btn small" onclick="document.getElementById('quiz-app').scrollIntoView()">Try it yourself, below</button></p>
+    <p>Recall remembers. If the same wrong answer comes back on a later attempt, a teacher sees both and decides whether to tell the student.</p>
+    <p><button type="button" class="btn primary lead" onclick="location.hash = 'example'">See an example student's report</button></p>
   </div>
-  <div id="example"></div>
   <div id="quiz-app">Loading the questions.</div>
+  <div id="preview"></div>
+</section>
+
+<section id="example" class="view" data-view="example" hidden>
+  <div id="example-report"></div>
 </section>
 
 <section id="class" class="view" data-view="class" hidden>
   <h2>What <span data-students>31</span> students answered</h2>
-  <p class="say">Real answers, counted. <span data-students>31</span> robotics and computer science students each sat this quiz once, in September 2026. Names are not stored here.</p>
+  <p class="say">Real answers from September 2026, without names. Everyone answered once, so this cannot show who repeats a mistake.</p>
   <div id="class-view"></div>
 </section>
 
 <section id="sim" class="view" data-view="sim" hidden>
-  <h2>Simulated later sittings</h2>
+  <h2>Does waiting for a repeat help? (simulated)</h2>
   <div id="sim-view"></div>
 </section>
 
@@ -49,15 +52,15 @@
     <dt>The questions</dt>
     <dd>There are 20 per subject. Each has one right answer and three wrong ones, and each wrong one is written up in advance as the misunderstanding it shows, so a report can be checked against the question.</dd>
     <dt>The record</dt>
-    <dd>Each sitting is stored on its own and never edited, so a later sitting can read every earlier one.</dd>
+    <dd>Each attempt is stored on its own and never edited, so a later one can read every earlier one.</dd>
     <dt>The rule</dt>
-    <dd>One wrong answer is a first signal. Only the same wrong answer in two separate sittings counts as recurring, and the report must cite the earlier answer. A mistake that has been fixed is dropped.</dd>
+    <dd>Wrong once could be a slip. Only the same wrong answer on two separate attempts is reported as a repeated mistake, and the report must cite the earlier answer. A mistake that has been fixed is dropped.</dd>
     <dt>The teacher</dt>
     <dd>Before a student is told they keep making a mistake, the teacher confirms or rejects the claim. On this page you can play that part.</dd>
     <dt>The language model</dt>
-    <dd>In the full system a model writes the report, and code checks every claim against the stored answers and sends a draft back if a citation is wrong. Your own quiz on this page uses only the code rules, with no model. The reports on the simulated timelines come from a smaller one-call version: code sorts the answers, a model writes the wording, code checks it and attaches the citations.</dd>
+    <dd>In the full system a model writes the report, and code checks every claim against the stored answers and sends a draft back if a citation is wrong. Your own quiz on this page uses only the code rules, with no model. The reports on the simulated students come from a smaller one-call version: code sorts the answers, a model writes the wording, code checks it and attaches the citations.</dd>
     <dt>Your data</dt>
-    <dd>This page runs in your browser with no account and no API key. Nothing you answer leaves it. The "Run it live" button asks a small server for a fresh AI report and sends only the timeline number.</dd>
+    <dd>This page runs in your browser with no account and no API key. Nothing you answer leaves it. The "Run it live" button asks a small server for a fresh AI report and sends only the number of the example student.</dd>
     <dt>Source</dt>
     <dd><a id="repo-link" href="https://github.com/Hexraei/recall-agentathon">github.com/Hexraei/recall-agentathon</a></dd>
     <dt>History</dt>
