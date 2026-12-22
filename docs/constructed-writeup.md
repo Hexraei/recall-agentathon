@@ -28,10 +28,10 @@ Recall is a quiz that keeps every answer a student gives and compares each new a
 
 ## Try it in two minutes
 
-1. Open the demo and pick robotics or computer science.
-2. Answer the 8 short questions. Get two or three wrong on purpose.
-3. Press "Sit it again, three weeks later". Repeat one of your mistakes exactly, give a different wrong answer on another, and fix a third.
-4. The report sorts them: recurring (with the earlier answer cited and a teacher confirm button), wrong twice for different reasons (no claim), first signal, and fixed.
+1. Open the demo and press "See an example student's report". It shows a mistake that came back and one that was fixed, with the teacher's confirm step. The example's second attempt is simulated and labelled.
+2. Or take it yourself: pick robotics or computer science and answer 3 questions, getting one or two wrong on purpose.
+3. Press "Sit it again, three weeks later". Repeat one of your mistakes exactly.
+4. The report leads with what came back, what was fixed, and what was only wrong once.
 
 ## How we built it
 

@@ -8,31 +8,31 @@
     "recurring": [
      {
       "question_id": "rb_t4_q3",
-      "text": "You chose 'Doubles' in all three sittings. The mistaken idea is applying the size change to only one dimension, when it affects both width and height."
+      "text": "You chose the same wrong answer in all three attempts. The mistaken idea is that halving the square size doubles the count, when it actually quadruples it because the change applies to both width and height."
      },
      {
       "question_id": "rb_t5_q1",
-      "text": "You chose 'Time completely' in all three sittings. The mistaken idea is that geometry ignores time, when it actually handles positions over time but not the forces."
+      "text": "You selected the same incorrect option every time. The error is thinking geometry ignores time completely, whereas it handles positions over time but not the forces behind them."
      }
     ],
     "changed": [
      {
       "question_id": "rb_t1_q1",
-      "text": "You answered 'No' in the first sitting and 'Only if the arm has two joints' in the latest sitting. The latest answer imposes a limit on joint count that does not exist."
+      "text": "Your answer changed from claiming the calculation is impossible to imposing a limit on joint count. The correct answer is that the angles and link lengths give exactly one position."
      }
     ],
     "first": [],
     "fixed": [
      {
       "question_id": "rb_t1_q2",
-      "text": "This is fixed. You now correctly identify that finding joint angles from a target position is harder because there can be several ways to reach the same spot."
+      "text": "This question is fixed. You now correctly identify that finding joint angles from a target position is harder because there can be several ways to reach the same spot."
      },
      {
       "question_id": "rb_t2_q1",
-      "text": "This is fixed. You now correctly identify that a robot stopping short indicates a small leftover error the controller is not correcting."
+      "text": "This question is fixed. You now correctly identify that a robot stopping short indicates a small leftover error the controller is not correcting, rather than a wrong target."
      }
     ],
-    "next_step": "Draw a grid and count the squares when you halve the side length to see how the total changes.",
+    "next_step": "Re-derive the grid scaling formula by calculating the number of squares for a 1x1 map and a 0.5x0.5 map to see the factor of four.",
     "uncertainty": "A short multiple-choice quiz cannot tell if you understand the underlying physics or just recognize the correct option."
    },
    "model": "qwen/qwen3.8-27b",
@@ -40,12 +40,12 @@
   },
   {
    "report": {
-    "headline": "Reviewing data structure choices",
+    "headline": "Reviewing your recent quiz attempts",
     "recurring": [],
     "changed": [
      {
       "question_id": "cs_t2_q2",
-      "text": "The answer changed across the three sittings. The latest choice was a single variable holding the last item."
+      "text": "You chose different wrong answers across the three attempts. The latest choice was a single variable holding the last item."
      }
     ],
     "first": [],
@@ -56,15 +56,15 @@
      },
      {
       "question_id": "cs_t1_q4",
-      "text": "This is fixed. You now correctly understand that assigning a variable copies the value at that moment."
+      "text": "This is fixed. You now understand that assigning a variable copies the value at that moment."
      },
      {
       "question_id": "cs_t4_q4",
-      "text": "This is fixed. You now correctly explain that dictionaries allow direct lookup rather than sequential search."
+      "text": "This is fixed. You now correctly explain that dictionaries allow direct lookup rather than scanning."
      }
     ],
-    "next_step": "Practice choosing between lists, sets, and dictionaries for lookup tasks.",
-    "uncertainty": "A short multiple-choice quiz cannot reveal the specific reasoning process behind each selection."
+    "next_step": "Practice choosing between lists, sets, and dictionaries for 'have I seen this before?' problems.",
+    "uncertainty": "A short multiple-choice quiz cannot reveal your thought process or why you selected specific wrong answers."
    },
    "model": "qwen/qwen3.8-27b",
    "drafts": 1
@@ -75,7 +75,7 @@
     "recurring": [
      {
       "question_id": "rb_t2_q3",
-      "text": "You selected the same incorrect option in two separate sittings. The mistaken idea is that sensor delay makes control easier because the robot has more time to think."
+      "text": "You selected the same incorrect option in separate attempts. The mistaken idea is that sensor delay helps the robot by giving it more time to think, when in fact old information makes control harder."
      }
     ],
     "changed": [],
@@ -86,46 +86,50 @@
       "text": "This question is fixed. You now correctly identify that measured overshoot and settling time are needed to back a tuning claim."
      }
     ],
-    "next_step": "Re-read the section on feedback loops and how latency affects correction timing.",
-    "uncertainty": "A short multiple-choice quiz cannot tell if you understand the underlying physics or just recognize the right answer."
+    "next_step": "Re-read the section on feedback loops and how sensor latency affects control stability.",
+    "uncertainty": "A short multiple-choice quiz cannot tell if you understand the underlying physics or just recognize the correct answer format."
    },
    "model": "qwen/qwen3.8-27b",
    "drafts": 1
   },
   {
    "report": {
-    "headline": "Review of recent quiz work",
+    "headline": "Reviewing your recent quiz attempts",
     "recurring": [],
     "changed": [
      {
       "question_id": "cs_t1_q1",
-      "text": "The answer changed from saying the time stays the same to saying it grows faster than n. The earlier idea treated the loop as fixed work, but the new answer still misinterprets the loop as nested."
+      "text": "You previously thought the time stayed the same. Now you think it grows like n squared. The correct answer is that it grows linearly with n."
      }
     ],
     "first": [
      {
+      "question_id": "cs_t1_q2",
+      "text": "You answered that nested loops take about n steps. The correct answer is about n squared steps."
+     },
+     {
       "question_id": "cs_t1_q3",
-      "text": "The answer now says the program will definitely still be fast. The earlier answer correctly noted that a small test does not reveal much."
+      "text": "You answered that a fast run on 10 items means it will be fast on 10,000. The correct answer is that you need to test a bigger list."
      }
     ],
     "fixed": [
      {
       "question_id": "cs_t2_q2",
-      "text": "The answer is now a set, which is correct."
+      "text": "You now correctly choose a set for checking if an item has been seen before. This is fixed."
      },
      {
       "question_id": "cs_t2_q3",
-      "text": "The answer is now a queue, which is correct."
+      "text": "You now correctly choose a queue for keeping items in order. This is fixed."
      },
      {
-      "question_id": "cs_t2_q4",
-      "text": "The answer is now that it never stops, which is correct."
+      "question_id": "cs_t3_q4",
+      "text": "You now correctly state that working examples do not prove correctness for all cases. This is fixed."
      }
     ],
-    "next_step": "Review the concept of loop complexity and practice calculating steps for nested loops.",
-    "uncertainty": "A short quiz cannot show how the student applies these ideas to new, more complex problems."
+    "next_step": "Re-read the section on Big O notation to distinguish between linear and quadratic growth.",
+    "uncertainty": "A short multiple-choice quiz cannot tell if you understand the underlying logic or just recognize the right answer."
    },
-   "model": "openai/gpt-oss-20b",
+   "model": "qwen/qwen3.8-27b",
    "drafts": 1
   }
  ]

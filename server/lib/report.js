@@ -8,10 +8,10 @@ export const MODELS = [
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 export const KINDS = ["recurring", "changed", "first", "fixed"];
 // words that claim something about every sitting
-const EVERY_SITTING = /\b(consistently|always|(each|every) (sitting|time|attempt)|all (three )?sittings)\b/i;
+const EVERY_SITTING = /\b(consistently|always|(each|every) (sitting|time|attempt)|all (three )?(sittings|attempts))\b/i;
 const MAX_DRAFTS = 2;
 
-const SYSTEM = `You write a short report for a student who has sat the same quiz several times.
+const SYSTEM = `You write a short report for a student who has sat the same quiz several times. Call each time an "attempt". Never use the word "sitting".
 Code has already sorted every question into one of four lists. Never move one.
 - recurring: the same wrong answer came back in a separate sitting. Say plainly what the mistaken idea is.
 - changed: wrong before and wrong now, with different wrong answers. Make no claim of a pattern.
@@ -19,7 +19,7 @@ Code has already sorted every question into one of four lists. Never move one.
 - fixed: wrong before, right now. Say it is fixed.
 Write plain English, short sentences, addressed to "you". Describe the work, never the person.
 Do not compare with other students. Do not use numbers in the headline.
-Read each history carefully. Do not say "consistently", "always", "each time" or "every sitting" unless all sittings in that history have the same key. In a changed entry, earlier answers may match each other: only the latest one is new.
+Read each history carefully. Do not say "consistently", "always", "each time" or "every sitting" unless all attempts in that history have the same key. In a changed entry, earlier answers may match each other: only the latest one is new.
 In changed, first and fixed entries, do not use the words pattern, recurring, repeated or keeps.
 Reply with one JSON object of exactly this shape:
 {"headline": str, "recurring": [{"question_id": str, "text": str}], "changed": [...], "first": [...], "fixed": [...], "next_step": str, "uncertainty": str}
