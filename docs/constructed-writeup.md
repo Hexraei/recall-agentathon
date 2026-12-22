@@ -66,6 +66,13 @@ Across all six settings, Recall's flags were right 45% to 97% of the time, again
 
 **Engineering testing.** While building the full system we measured and fixed eight real defects, each written up with the measurement that found it. One example: the step that compares a new answer with old ones was wrong 9 times in 10 on a fixed input, because of a bias in a prompt we wrote. These are in the repository's docs/evidence folder.
 
+## Challenges
+
+- **The comparison step was wrong far more often than it was right.** On a fixed input it failed 9 times in 10. We had assumed the model was just inconsistent; measuring the same input ten times showed the bias was in a prompt we wrote.
+- **Reports that passed every check could still overclaim.** The model wrote that a student answered "differently in each sitting" when two of the three answers matched. We added a check for that kind of phrase.
+- **Saying only what one mistake can support.** Refusing to call a single wrong answer a pattern costs something: in simulation Recall misses some held misunderstandings. We kept the rule and report the cost.
+- **No repeat data.** Our real answers come from one sitting each, so the main claim can only be simulated for now.
+
 ## What's next
 
 1. **A real retest.** One class sits the quiz three times over a term. Their teacher marks, without seeing Recall's output, which mistakes they believe are held. We compare Recall's calls and a normal report against the teacher's judgement.
