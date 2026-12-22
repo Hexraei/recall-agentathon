@@ -144,7 +144,7 @@ function reportTwo() {
   }
   const score = ids.filter((id) => second[id] === correctKey(qById(id))).length;
   const box = h("div", {}, h("h3", {}, `Sitting 2: ${score} of ${ids.length} right`));
-  box.append(h("p", {}, `A normal quiz report would list ${ids.length - score} weak spots. Recall sorts them by what your earlier answers show.`));
+  box.append(h("p", {}, `A normal quiz report would list ${ids.length - score} weak spot${ids.length - score === 1 ? "" : "s"}. Recall sorts them by what your earlier answers show.`));
 
   for (const id of rows.recurring) {
     const q = qById(id), o = optionOf(q, second[id]);

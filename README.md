@@ -2,7 +2,7 @@
 
 A quiz that remembers a student's earlier mistakes, so it can tell a one-off slip apart from a misunderstanding the student keeps making.
 
-**Try it in your browser:** the demo page in [`site/`](site/) (no account, no API key). Hosted link: to be added.
+**Try it in your browser:** https://hexraei.github.io/recall-agentathon/ (no account, no API key).
 
 Built for ConstructEd 2026 from Team Mavericks' entry to the CEG ASTRA Agent-a-thon 2026, where it won first prize.
 
@@ -27,6 +27,7 @@ Teachers can spot the difference when they know a student well. With a class of 
 - **Real:** 31 students sat the quiz once at the Agent-a-thon in September 2026. Their answers are counted on the demo page. Names are not stored in this repository.
 - **Not yet tested for real:** the main claim, that Recall can follow one student across several sittings. Nobody sat the quiz twice.
 - **Simulated, and labelled as such:** [`tools/simulate_sittings.py`](tools/simulate_sittings.py) takes each student's real first sitting and simulates sittings 2 and 3, three weeks apart. It then compares Recall's rule with a plain quiz report that flags every wrong answer. The assumptions are listed in the file and on the demo page. They favour Recall, so the results are a best case, not proof.
+- **AI reports on the simulated timelines:** one model call writes the wording; code sorts the answers, checks it and attaches the citations ([`server/`](server/)). Saved reports are in the page, and "Run it live" asks a small server for a new one.
 - **Earlier demo:** the September memory demo joined three or four different real students into one made-up student to show memory working. That method is described in [`docs/memory-demo.md`](docs/memory-demo.md). The ConstructEd simulation replaces it with one that keeps each student separate.
 
 The next step is a class sitting the quiz two or three times over a term, with the teacher's own judgement as the answer key.
@@ -46,7 +47,13 @@ Take the quiz, take it again, and see which mistakes Recall calls recurring, eac
 ```bash
 python tools/export_bank.py
 python tools/simulate_sittings.py path/to/responses_anon.csv
+node tools/build_examples.mjs
+node tools/save_reports.mjs      # needs GROQ_API_KEY in .env
 ```
+
+**Demo page with the live button, locally:** put `GROQ_API_KEY` in `.env`, then `node tools/dev_server.mjs` and open http://localhost:8123. Server tests: `cd server && node --test`.
+
+**Host the live server** (optional): deploy `server/` to Vercel, set `GROQ_API_KEY` in the project's environment variables, redeploy, and put the address ending in `/api/report` in `site/config.js`.
 
 **Full system with the language model:** see [`RUN.md`](RUN.md). You need your own free Groq key.
 
@@ -63,7 +70,8 @@ python -m pytest -q
 ## Layout
 
 ```
-site/             the static demo page (no server, no key)
+site/             the demo page (works without a server or key)
+server/           the small live-report server for the demo page
 tools/            simulation, data export, memory demo builders
 webapp.py         the full app: quiz, report, teacher dashboard, memory demo
 app/flow.py       the run's states and the rules, in code

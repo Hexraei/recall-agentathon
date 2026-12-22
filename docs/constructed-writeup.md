@@ -2,7 +2,7 @@
 
 ConstructEd 2026 project write-up. Tracks: App/Software Development, Machine Learning/AI Workflow. Theme: Understand and Diagnose.
 
-Demo: {{DEMO_LINK}} (no account, no API key)
+Demo: https://hexraei.github.io/recall-agentathon/ (no account, no API key)
 Code: https://github.com/Hexraei/recall-agentathon
 Video: {{VIDEO_LINK}}
 
@@ -39,7 +39,8 @@ Recall is a quiz that keeps every answer a student gives and compares each new a
 - **Append-only storage.** Each sitting is a separate record in SQLite that is never edited, enforced by database triggers. A later sitting reads all earlier ones.
 - **Rules in code, wording by a model.** The full system uses a language model to draft the report a student reads. Counts, the two-sitting rule and every citation are checked in code. A draft that cites an answer the student didn't give is sent back.
 - **Teacher in the loop.** A recurring claim pauses the run until the teacher decides. The process can stop and resume later.
-- **Static demo.** The ConstructEd demo page runs the same rules in the browser with no model and no key, so anyone can try it.
+- **Static demo.** On the ConstructEd demo page, your own quiz runs the same two-sitting rule in the browser with no model and no key, so anyone can try it.
+- **Reports on simulated timelines.** A smaller, one-call version of the report step: code sorts the answers, a model writes the wording, and code checks it and attaches the citations. The page shows saved reports, and a "Run it live" button asks a small server for a fresh one. If the server is asleep or over its limit, the saved report stays. Testing it turned up two overclaims ("consistently", "in each sitting") that our checks had let through; both are now blocked.
 
 Stack: Python, FastAPI, SQLite, Groq-hosted models for the full system; plain HTML and JavaScript for the demo; a Flutter app for teachers.
 
@@ -73,6 +74,6 @@ Across all six settings, Recall's flags were right 45% to 97% of the time, again
 
 ## Team and credit
 
-Team Mavericks: Navin V, Barathkumar M P and Jasper. Recall was built at the CEG ASTRA Agent-a-thon 2026 (first prize). For ConstructEd we added the static demo, the labelled simulation, and removed student names from the repository.
+Team Mavericks: Navin V, Barathkumar M P and Jasper. Recall was built at the CEG ASTRA Agent-a-thon 2026 (first prize). For ConstructEd we added the static demo, the labelled simulation, the reports on simulated timelines, and removed student names from the current files of the repository.
 
 AI use: we used AI coding assistants while building Recall and this entry, and the full system uses a language model to draft reports.

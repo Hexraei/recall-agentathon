@@ -1,0 +1,14 @@
+[
+ {"id":"hook",    "say":"A quiz marks your answer wrong. Then it forgets."},
+ {"id":"two",     "say":"So the student who slipped, and the student who truly believes it, get exactly the same red mark."},
+ {"id":"reveal",  "say":"This is Recall. The quiz that remembers your last mistake."},
+ {"id":"first",   "say":"Every wrong option is written up in advance, as the misunderstanding it shows. After one sitting, Recall calls it a first signal, and makes no claim."},
+ {"id":"again",   "say":"Three weeks later, the student sits it again."},
+ {"id":"recur",   "say":"Same wrong answer, a second time. Now Recall says so, and shows the earlier answer that proves it."},
+ {"id":"teacher", "say":"And the teacher decides, before the student is ever told."},
+ {"id":"live",    "say":"Then a language model writes the report. Here it is running live, on a simulated timeline."},
+ {"id":"checks",  "say":"The model writes the words. Code checks them. A claim the answers don't support is sent back."},
+ {"id":"real",    "say":"Thirty one real students have taken this quiz once. Seven of seventeen in robotics chose the very same wrong idea."},
+ {"id":"sim",     "say":"We then simulated later sittings. Slips wrongly flagged fell from two per student, to point three. That is a simulation, and a best case. It is not proof."},
+ {"id":"cta",     "say":"Next, a real class, over a real term. Try Recall today. No account, and no key."}
+]
