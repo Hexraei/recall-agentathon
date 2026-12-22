@@ -76,3 +76,10 @@ th { font-weight: 600; color: var(--muted); }
   nav a { margin-left: 10px; }
   .timeline { grid-template-columns: 1fr; }
 }
+.ai-report { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; }
+.ai-report h4 { font-size: 17px; margin: 8px 0; }
+.ai-source { color: var(--muted); font-size: 14px; margin: 6px 0; }
+.pill.sim { background: var(--warn-soft); color: var(--warn); font-weight: 700; }
+@media (max-width: 640px) {
+  table { display: block; overflow-x: auto; }
+}

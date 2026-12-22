@@ -106,6 +106,14 @@ function finding(kind, tag, text, cite, review) {
   return h("div", { class: `finding ${kind}` }, h("div", { class: "tag" }, tag), h("div", {}, text), cite ? h("div", { class: "cite" }, cite) : null, review || null);
 }
 
+function reviewRow() {
+  const status = h("span", { class: "note" }, "Waiting for the teacher. The student does not see this claim until it is confirmed.");
+  return h("div", { class: "review" },
+    h("button", { class: "btn small", onclick: () => { status.textContent = "Confirmed by the teacher. The student now sees this as a pattern."; } }, "Teacher: confirm"),
+    h("button", { class: "btn small", onclick: () => { status.textContent = "Rejected by the teacher. Recall drops the claim."; } }, "Teacher: reject"),
+    status);
+}
+
 function reportOne() {
   const answers = state.sittings[0];
   const ids = Object.keys(answers);
@@ -140,11 +148,7 @@ function reportTwo() {
 
   for (const id of rows.recurring) {
     const q = qById(id), o = optionOf(q, second[id]);
-    const status = h("span", { class: "note" }, "Waiting for the teacher. The student does not see this claim until it is confirmed.");
-    const review = h("div", { class: "review" },
-      h("button", { class: "btn small", onclick: () => { status.textContent = "Confirmed by the teacher. The student now sees this as a pattern."; } }, "Teacher: confirm"),
-      h("button", { class: "btn small", onclick: () => { status.textContent = "Rejected by the teacher. Recall drops the claim."; } }, "Teacher: reject"),
-      status);
+    const review = reviewRow();
     box.append(finding("recurring", "Recurring, same wrong answer twice",
       `On "${q.concept}", you ${o.misconception}. You did the same three weeks ago.`,
       `Evidence: sitting 1 and sitting 2, question "${q.prompt}", both times answer ${o.key}: ${o.text}`, review));
@@ -194,6 +198,73 @@ function renderClass(data) {
   }
 }
 
+// ------------------------------------------------------------- AI reports
+let FACTS = null;
+let SAVED = null;
+const LIVE_API = window.RECALL_LIVE_API || "";
+const LIVE_WAIT_MS = 20000;
+const TAGS = { recurring: "Recurring, same wrong answer twice", changed: "Wrong twice, for different reasons", first: "First signal", fixed: "Fixed" };
+
+function reportBody(entry, facts) {
+  const r = entry.report;
+  const box = h("div", {}, h("h4", {}, r.headline));
+  for (const kind of Object.keys(TAGS)) {
+    for (const row of r[kind] || []) {
+      const item = facts[kind].find((x) => x.question_id === row.question_id);
+      if (!item) continue;
+      // the citation comes from the stored answers, never from the model
+      const trail = item.history.map((a) => `sitting ${a.sitting}: ${a.key}${a.correct ? " (right)" : ""}`).join(", ");
+      box.append(finding(kind, TAGS[kind], row.text, `"${item.prompt}" Simulated timeline, ${trail}.`, kind === "recurring" ? reviewRow() : null));
+    }
+  }
+  box.append(h("p", {}, h("strong", {}, "Next step: "), r.next_step),
+    h("p", { class: "note" }, `What this can't tell: ${r.uncertainty}`));
+  return box;
+}
+
+function aiReport(i) {
+  const facts = FACTS?.[i];
+  const saved = SAVED?.reports?.[i];
+  if (!facts || (!saved && !LIVE_API)) return null;
+  const source = h("p", { class: "ai-source" });
+  const body = h("div", { "aria-live": "polite" });
+  const show = (entry, label) => {
+    source.textContent = `${label} Model: ${entry.model}. Written about a simulated timeline; checked by code.`;
+    body.innerHTML = "";
+    body.append(reportBody(entry, facts));
+  };
+  if (saved) show(saved, `Saved AI report, made ${SAVED.generated}.`);
+
+  const box = h("div", { class: "ai-report" }, h("div", {}, h("span", { class: "pill sim" }, "Simulated"), h("strong", {}, "AI report on this timeline")), source, body);
+  if (LIVE_API) {
+    const note = h("span", { class: "note" });
+    const button = h("button", {
+      class: "btn small primary",
+      onclick: async () => {
+        button.disabled = true;
+        note.textContent = "Asking the live model...";
+        try {
+          const res = await fetch(LIVE_API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ example: i }),
+            signal: AbortSignal.timeout(LIVE_WAIT_MS),
+          });
+          if (!res.ok) throw new Error(res.status === 429 ? "limit" : "down");
+          show(await res.json(), "Live AI report, made just now.");
+          note.textContent = "";
+        } catch (e) {
+          const why = e.message === "limit" ? "The live button has reached its limit for now." : "The live server is asleep or unavailable.";
+          note.textContent = saved ? `${why} The saved report is shown instead.` : `${why} Try again later.`;
+        }
+        button.disabled = false;
+      },
+    }, "Run it live");
+    box.append(h("div", { class: "review" }, button, note));
+  }
+  return box;
+}
+
 // ------------------------------------------------------------- simulation
 function renderSim(sim) {
   const root = $("#sim-view");
@@ -238,7 +309,12 @@ function renderSim(sim) {
   if (sim.examples?.length) {
     root.append(h("h3", {}, "Example simulated timelines"),
       h("p", { class: "note" }, "Each one starts from one anonymous real student's answers. Sittings 2 and 3 are simulated. Red cells are wrong answers."));
-    for (const ex of sim.examples) root.append(timeline(ex));
+    sim.examples.forEach((ex, i) => {
+      const card = timeline(ex);
+      const report = aiReport(i);
+      if (report) card.append(report);
+      root.append(card);
+    });
   }
 }
 
@@ -272,5 +348,6 @@ function timeline(ex) {
   if (!BANK) { $("#quiz-app").textContent = "Could not load the questions."; return; }
   renderQuiz();
   renderClass(await getJSON("data/class.json"));
+  [FACTS, SAVED] = await Promise.all([getJSON("data/examples.json"), getJSON("data/reports.json")]);
   renderSim(await getJSON("data/sim.json"));
 })();

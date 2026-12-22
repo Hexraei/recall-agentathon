@@ -1,0 +1,647 @@
+[
+ {
+  "subject": "Robotics",
+  "sittings": 3,
+  "simulated": true,
+  "recurring": [
+   {
+    "question_id": "rb_t4_q3",
+    "concept": "accounting for weight and force",
+    "prompt": "You split a map into squares to search it. If you halve the square size, the number of squares:",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "B",
+      "text": "Doubles",
+      "correct": false,
+      "misconception": "applied the factor once, though it applies along both width and height"
+     },
+     {
+      "sitting": 2,
+      "key": "B",
+      "text": "Doubles",
+      "correct": false,
+      "misconception": "applied the factor once, though it applies along both width and height"
+     },
+     {
+      "sitting": 3,
+      "key": "B",
+      "text": "Doubles",
+      "correct": false,
+      "misconception": "applied the factor once, though it applies along both width and height"
+     }
+    ],
+    "cites": [
+     1,
+     2
+    ]
+   },
+   {
+    "question_id": "rb_t5_q1",
+    "concept": "accounting for weight and force",
+    "prompt": "Planning a robot arm's path using only geometry ignores:",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "C",
+      "text": "Time completely",
+      "correct": false,
+      "misconception": "overstated it; geometry handles positions over time, just not the forces behind them"
+     },
+     {
+      "sitting": 2,
+      "key": "C",
+      "text": "Time completely",
+      "correct": false,
+      "misconception": "overstated it; geometry handles positions over time, just not the forces behind them"
+     },
+     {
+      "sitting": 3,
+      "key": "C",
+      "text": "Time completely",
+      "correct": false,
+      "misconception": "overstated it; geometry handles positions over time, just not the forces behind them"
+     }
+    ],
+    "cites": [
+     1,
+     2
+    ]
+   }
+  ],
+  "changed": [
+   {
+    "question_id": "rb_t1_q1",
+    "concept": "working out where the robot ends up",
+    "prompt": "You know every joint angle of a robot arm. Can you work out where the hand ends up?",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "D",
+      "text": "No, that is impossible to calculate",
+      "correct": false,
+      "misconception": "treated a direct calculation as impossible; the angles and link lengths fully determine the position"
+     },
+     {
+      "sitting": 2,
+      "key": "A",
+      "text": "Yes — the angles and link lengths give exactly one answer",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "sitting": 3,
+      "key": "B",
+      "text": "Only if the arm has two joints",
+      "correct": false,
+      "misconception": "imposed a limit on joint count that does not exist"
+     }
+    ]
+   }
+  ],
+  "first": [],
+  "fixed": [
+   {
+    "question_id": "rb_t1_q2",
+    "concept": "working out where the robot ends up",
+    "prompt": "You know where you WANT the hand to be, and need the joint angles. This is usually:",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "B",
+      "text": "The same calculation, run backwards",
+      "correct": false,
+      "misconception": "assumed the forward calculation simply reverses; it does not"
+     },
+     {
+      "sitting": 2,
+      "key": "D",
+      "text": "Harder — there can be several ways to reach the same spot",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "sitting": 3,
+      "key": "D",
+      "text": "Harder — there can be several ways to reach the same spot",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   },
+   {
+    "question_id": "rb_t2_q1",
+    "concept": "matching a fix to what went wrong",
+    "prompt": "A robot arm keeps stopping just short of where you told it to go. This means:",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "A",
+      "text": "The target is wrong",
+      "correct": false,
+      "misconception": "blamed the goal rather than the response falling short of it"
+     },
+     {
+      "sitting": 2,
+      "key": "A",
+      "text": "The target is wrong",
+      "correct": false,
+      "misconception": "blamed the goal rather than the response falling short of it"
+     },
+     {
+      "sitting": 3,
+      "key": "D",
+      "text": "There is a small leftover error the controller is not correcting",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "subject": "Computer Science",
+  "sittings": 3,
+  "simulated": true,
+  "recurring": [],
+  "changed": [
+   {
+    "question_id": "cs_t2_q2",
+    "concept": "picking the right data structure",
+    "prompt": "You need to check 'have I seen this before?' thousands of times. What should you store the seen items in?",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "D",
+      "text": "A list, checking each item every time",
+      "correct": false,
+      "misconception": "chose a structure that must be scanned end to end for a question asked thousands of times"
+     },
+     {
+      "sitting": 2,
+      "key": "C",
+      "text": "A text file, read from disk each time",
+      "correct": false,
+      "misconception": "chose the slowest possible option for the most repeated operation"
+     },
+     {
+      "sitting": 3,
+      "key": "B",
+      "text": "A single variable holding the last item",
+      "correct": false,
+      "misconception": "kept only the most recent item for a question about everything seen so far"
+     }
+    ]
+   }
+  ],
+  "first": [],
+  "fixed": [
+   {
+    "question_id": "cs_t1_q3",
+    "concept": "backing up a claim with evidence",
+    "prompt": "Your program ran fast on a list of 10 items. What does that tell you about a list of 10,000?",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "B",
+      "text": "It will definitely be slow",
+      "correct": false,
+      "misconception": "drew the opposite conclusion, equally unsupported by one small test"
+     },
+     {
+      "sitting": 2,
+      "key": "A",
+      "text": "Not much — you would need to test a bigger list",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "sitting": 3,
+      "key": "A",
+      "text": "Not much — you would need to test a bigger list",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   },
+   {
+    "question_id": "cs_t1_q4",
+    "concept": "understanding what a variable holds",
+    "prompt": "`x = 5` then `y = x` then `x = 10`. What is `y`?",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "C",
+      "text": "10, because y follows x",
+      "correct": false,
+      "misconception": "treated `y = x` as a permanent link; it copies the value at that moment and nothing after"
+     },
+     {
+      "sitting": 2,
+      "key": "D",
+      "text": "5 — y kept the value x had at the time",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "sitting": 3,
+      "key": "D",
+      "text": "5 — y kept the value x had at the time",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   },
+   {
+    "question_id": "cs_t4_q4",
+    "concept": "picking the right data structure",
+    "prompt": "Why is looking something up in a dictionary usually faster than searching a list?",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "B",
+      "text": "Dictionaries are sorted alphabetically",
+      "correct": false,
+      "misconception": "attributed the speed to ordering, which a dictionary does not maintain"
+     },
+     {
+      "sitting": 2,
+      "key": "A",
+      "text": "It can jump straight to the right place instead of checking each item",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "sitting": 3,
+      "key": "A",
+      "text": "It can jump straight to the right place instead of checking each item",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "subject": "Robotics",
+  "sittings": 3,
+  "simulated": true,
+  "recurring": [
+   {
+    "question_id": "rb_t2_q3",
+    "concept": "backing a claim with a measurement",
+    "prompt": "A robot reacts slowly because its sensor readings arrive late. This delay makes control:",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "A",
+      "text": "Easier — it has more time to think",
+      "correct": false,
+      "misconception": "treated delay as helpful; corrections based on old information arrive too late to fit the situation"
+     },
+     {
+      "sitting": 2,
+      "key": "C",
+      "text": "Unaffected",
+      "correct": false,
+      "misconception": "assumed timing does not matter to a feedback loop"
+     },
+     {
+      "sitting": 3,
+      "key": "A",
+      "text": "Easier — it has more time to think",
+      "correct": false,
+      "misconception": "treated delay as helpful; corrections based on old information arrive too late to fit the situation"
+     }
+    ],
+    "cites": [
+     1
+    ]
+   }
+  ],
+  "changed": [],
+  "first": [],
+  "fixed": [
+   {
+    "question_id": "rb_t2_q4",
+    "concept": "backing a claim with a measurement",
+    "prompt": "'The robot is well tuned.' What would actually show that?",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "D",
+      "text": "It looked smooth once",
+      "correct": false,
+      "misconception": "offered a single impression where a tuning claim needs numbers"
+     },
+     {
+      "sitting": 2,
+      "key": "A",
+      "text": "Measured overshoot and settling time against a target",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "sitting": 3,
+      "key": "A",
+      "text": "Measured overshoot and settling time against a target",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "subject": "Computer Science",
+  "sittings": 3,
+  "simulated": true,
+  "recurring": [],
+  "changed": [
+   {
+    "question_id": "cs_t1_q1",
+    "concept": "working out how long code takes",
+    "prompt": "A loop runs through a list of n items once. How does the time it takes grow as the list gets bigger?",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "B",
+      "text": "It stays the same no matter how big the list is",
+      "correct": false,
+      "misconception": "treated the work as fixed; a loop that visits every item must do more work when there are more items"
+     },
+     {
+      "sitting": 2,
+      "key": "B",
+      "text": "It stays the same no matter how big the list is",
+      "correct": false,
+      "misconception": "treated the work as fixed; a loop that visits every item must do more work when there are more items"
+     },
+     {
+      "sitting": 3,
+      "key": "D",
+      "text": "It grows much faster than n, like n × n",
+      "correct": false,
+      "misconception": "expected the cost of nested loops from a single loop"
+     }
+    ]
+   }
+  ],
+  "first": [
+   {
+    "question_id": "cs_t1_q2",
+    "concept": "working out how long code takes",
+    "prompt": "A loop inside another loop, each running n times. Roughly how many steps in total?",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "B",
+      "text": "About n × n steps",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "sitting": 2,
+      "key": "B",
+      "text": "About n × n steps",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "sitting": 3,
+      "key": "A",
+      "text": "About n steps",
+      "correct": false,
+      "misconception": "counted only the outer loop and missed that the inner loop restarts on every single pass"
+     }
+    ]
+   },
+   {
+    "question_id": "cs_t1_q3",
+    "concept": "backing up a claim with evidence",
+    "prompt": "Your program ran fast on a list of 10 items. What does that tell you about a list of 10,000?",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "A",
+      "text": "Not much — you would need to test a bigger list",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "sitting": 2,
+      "key": "A",
+      "text": "Not much — you would need to test a bigger list",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "sitting": 3,
+      "key": "D",
+      "text": "It will definitely still be fast",
+      "correct": false,
+      "misconception": "generalised from a tiny input; slow growth and fast growth look the same at small sizes"
+     }
+    ]
+   }
+  ],
+  "fixed": [
+   {
+    "question_id": "cs_t2_q2",
+    "concept": "picking the right data structure",
+    "prompt": "You need to check 'have I seen this before?' thousands of times. What should you store the seen items in?",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "D",
+      "text": "A list, checking each item every time",
+      "correct": false,
+      "misconception": "chose a structure that must be scanned end to end for a question asked thousands of times"
+     },
+     {
+      "sitting": 2,
+      "key": "C",
+      "text": "A text file, read from disk each time",
+      "correct": false,
+      "misconception": "chose the slowest possible option for the most repeated operation"
+     },
+     {
+      "sitting": 3,
+      "key": "A",
+      "text": "A set — it can answer that almost instantly",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   },
+   {
+    "question_id": "cs_t2_q3",
+    "concept": "picking the right data structure",
+    "prompt": "You need to keep items in the order they arrived and take them out oldest first. Which fits?",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "A",
+      "text": "A set — it keeps things tidy",
+      "correct": false,
+      "misconception": "chose a structure that keeps no order at all"
+     },
+     {
+      "sitting": 2,
+      "key": "C",
+      "text": "A stack — it takes the newest out first",
+      "correct": false,
+      "misconception": "chose last-in-first-out where the question asked for oldest first"
+     },
+     {
+      "sitting": 3,
+      "key": "D",
+      "text": "A queue",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   },
+   {
+    "question_id": "cs_t2_q4",
+    "concept": "knowing when a loop or function stops",
+    "prompt": "`while count < 10:` — and nothing inside ever changes `count`. What happens?",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "D",
+      "text": "It runs once",
+      "correct": false,
+      "misconception": "expected the condition to be checked only at the start"
+     },
+     {
+      "sitting": 2,
+      "key": "C",
+      "text": "It never stops",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "sitting": 3,
+      "key": "C",
+      "text": "It never stops",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   },
+   {
+    "question_id": "cs_t3_q4",
+    "concept": "backing up a claim with evidence",
+    "prompt": "Your function works on the three examples you tried. Is it correct?",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "D",
+      "text": "Examples tell you nothing whatsoever",
+      "correct": false,
+      "misconception": "discarded real if limited evidence entirely"
+     },
+     {
+      "sitting": 2,
+      "key": "D",
+      "text": "Examples tell you nothing whatsoever",
+      "correct": false,
+      "misconception": "discarded real if limited evidence entirely"
+     },
+     {
+      "sitting": 3,
+      "key": "B",
+      "text": "Those three work — others might not",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   },
+   {
+    "question_id": "cs_t4_q1",
+    "concept": "understanding what a variable holds",
+    "prompt": "`a = [1, 2]` then `b = a` then `b.append(3)`. What is `a` now?",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "C",
+      "text": "Still [1, 2] — b was a copy",
+      "correct": false,
+      "misconception": "treated `b = a` as making a copy; both names point at the same list"
+     },
+     {
+      "sitting": 2,
+      "key": "D",
+      "text": "[1, 2, 3] — both names point at the same list",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "sitting": 3,
+      "key": "D",
+      "text": "[1, 2, 3] — both names point at the same list",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   },
+   {
+    "question_id": "cs_t4_q2",
+    "concept": "understanding what a variable holds",
+    "prompt": "To make a list you can change without affecting the original, you should:",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "C",
+      "text": "Make an actual copy of it",
+      "correct": true,
+      "misconception": null
+     },
+     {
+      "sitting": 2,
+      "key": "A",
+      "text": "Delete the original first",
+      "correct": false,
+      "misconception": "removed the data instead of duplicating it"
+     },
+     {
+      "sitting": 3,
+      "key": "C",
+      "text": "Make an actual copy of it",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   },
+   {
+    "question_id": "cs_t4_q4",
+    "concept": "picking the right data structure",
+    "prompt": "Why is looking something up in a dictionary usually faster than searching a list?",
+    "history": [
+     {
+      "sitting": 1,
+      "key": "B",
+      "text": "Dictionaries are sorted alphabetically",
+      "correct": false,
+      "misconception": "attributed the speed to ordering, which a dictionary does not maintain"
+     },
+     {
+      "sitting": 2,
+      "key": "B",
+      "text": "Dictionaries are sorted alphabetically",
+      "correct": false,
+      "misconception": "attributed the speed to ordering, which a dictionary does not maintain"
+     },
+     {
+      "sitting": 3,
+      "key": "A",
+      "text": "It can jump straight to the right place instead of checking each item",
+      "correct": true,
+      "misconception": null
+     }
+    ]
+   }
+  ]
+ }
+]
