@@ -222,7 +222,7 @@ function reportLater() {
     }));
   }
   for (const id of rows.changed) {
-    out.push(finding("changed", "Wrong twice, for different reasons", marks(id), {
+    out.push(finding("changed", "Wrong twice, different wrong answers", marks(id), {
       q: qById(id).prompt,
       text: "Both answers were wrong, but not the same wrong answer. Recall makes no claim of a pattern.",
       cite: `Sitting ${n - 1}: ${first[id]}. Sitting ${n}: ${second[id]}.`,
@@ -312,7 +312,7 @@ let FACTS = null;
 let SAVED = null;
 const LIVE_API = window.RECALL_LIVE_API || "";
 const LIVE_WAIT_MS = 20000;
-const TAGS = { recurring: "Recurring, same wrong answer twice", changed: "Wrong twice, for different reasons", first: "First signal", fixed: "Fixed" };
+const TAGS = { recurring: "Recurring, same wrong answer twice", changed: "Wrong twice, different wrong answers", first: "First signal", fixed: "Fixed" };
 
 function reportBody(entryData, facts, dept) {
   const r = entryData.report;
@@ -394,12 +394,12 @@ function renderSim(sim) {
     h("table", { class: "ruled headline-table" },
       h("tr", {}, h("th", {}, "At the third sitting, simulated"), h("th", {}, "Normal quiz report"), h("th", {}, "Recall's rule")),
       line("Slips wrongly called a weakness, per student", one(mid.quiz_report.false_alarms_per_student), one(mid.recall_rule.false_alarms_per_student)),
-      line("Held misunderstandings it finds", pct(mid.quiz_report.recall), pct(mid.recall_rule.recall)),
+      line("Lasting misunderstandings it finds", pct(mid.quiz_report.recall), pct(mid.recall_rule.recall)),
       line("Flags that are right", pct(mid.quiz_report.precision), pct(mid.recall_rule.precision))),
     h("div", {},
       h("p", {}, h("strong", {}, "No student has sat the quiz twice. "), `Sitting 1 is the real answers of ${sim.students} students. Sittings 2 and 3 are simulated, three weeks apart.`),
-      h("p", {}, h("strong", {}, "This is a best case, not proof. "), `A simulated held misunderstanding gives the same wrong answer again ${Math.round(sim.same_option_if_held * 100)}% of the time, which is close to the rule Recall uses.`),
-      h("p", { class: "note" }, `Numbers shown for the middle setting: ${pct(mid.hold)} of real wrong answers are held misunderstandings, ${pct(mid.repair)} are fixed between sittings. A normal report treats every wrong answer as a weak spot. Recall counts one only if an earlier, separate sitting has the same wrong answer.`))));
+      h("p", {}, h("strong", {}, "This is a best case, not proof. "), `A simulated lasting misunderstanding gives the same wrong answer again ${Math.round(sim.same_option_if_held * 100)}% of the time, which is close to the rule Recall uses.`),
+      h("p", { class: "note" }, `Numbers shown for the middle setting: ${pct(mid.hold)} of real wrong answers are lasting misunderstandings, ${pct(mid.repair)} are fixed between sittings. A normal report treats every wrong answer as a weak spot. Recall counts one only if an earlier, separate sitting has the same wrong answer.`))));
 
   if (sim.examples?.length) {
     root.append(h("h3", {}, "Four simulated timelines"),
@@ -414,7 +414,7 @@ function renderSim(sim) {
     });
   }
 
-  const heads = ["Held, of real wrong answers", "Fixed between sittings", "Quiz report: flags that are right", "Recall: flags that are right", "Recall: held mistakes found", "False flags per student, quiz vs Recall"];
+  const heads = ["Lasting, of real wrong answers", "Fixed between sittings", "Quiz report: flags that are right", "Recall: flags that are right", "Recall: lasting mistakes found", "False flags per student, quiz vs Recall"];
   const table = h("table", { class: "ruled settings stack" }, h("tr", { class: "cols" }, heads.map((t) => h("th", {}, t))));
   for (const r of sim.results) {
     const cells = [pct(r.hold), pct(r.repair), pct(r.quiz_report.precision), pct(r.recall_rule.precision), pct(r.recall_rule.recall),
@@ -422,7 +422,7 @@ function renderSim(sim) {
     table.append(h("tr", {}, cells.map((c, i) => h("td", { "data-label": heads[i] }, c))));
   }
   root.append(h("h3", {}, "Every setting we tried, simulated"), table,
-    h("p", { class: "note" }, `${sim.seeds} random runs per setting. Nobody knows the true share of held misunderstandings for these students, so we report a range.`),
+    h("p", { class: "note" }, `${sim.seeds} random runs per setting. Nobody knows the true share of lasting misunderstandings for these students, so we report a range.`),
     h("h3", {}, "What else the simulation assumes"),
     h("ul", { class: "assume" },
       h("li", {}, "Slips happen at random, at each student's own rate from their real sitting."),
@@ -443,7 +443,7 @@ function timeline(ex) {
       h("div", { class: "verdicts" },
         verdict("Quiz report", ex.quiz_flags.includes(id) ? "weak spot" : "not flagged"),
         verdict("Recall", flagged ? "recurring" : "not flagged", flagged),
-        verdict("Actually held, in the simulation", ex.held_at_end.includes(id) ? "yes" : "no")),
+        verdict("Lasting in the simulation", ex.held_at_end.includes(id) ? "yes" : "no")),
     ], "finding");
   });
   return h("div", { class: "timeline" },
@@ -452,7 +452,7 @@ function timeline(ex) {
     h("p", { class: "sum" },
       `At sitting 3 a quiz report flags ${ex.quiz_flags.length}. Recall flags ${flags.length} as recurring` +
       (flags.length ? ", each citing the earlier sitting with the same answer." : ".") +
-      ` Truly held at the end in this simulation: ${ex.held_at_end.length}.`));
+      ` Still lasting at the end in this simulation: ${ex.held_at_end.length}.`));
 }
 
 // ------------------------------------------------------------------ views
