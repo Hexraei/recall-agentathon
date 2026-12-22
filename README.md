@@ -1,198 +1,95 @@
 # Recall
 
-A diagnostic quiz that remembers. A student's mistakes are compared against
-their *own* earlier attempts — not a class average, not a rubric — and the
-system only claims a pattern recurred when it can cite the exact earlier
-answer that proves it. When a claim is consequential, it stops and asks a
-human instead of deciding alone.
+A quiz that remembers a student's earlier mistakes, so it can tell a one-off slip apart from a misunderstanding the student keeps making.
 
-**Team Mavericks** — Navin V, Barathkumar M P, Jasper (`404jaspernotfound`) ·
-CEG ASTRA Agent-a-thon, Sept 2026
+**Try it in your browser:** https://hexraei.github.io/recall-agentathon/ (no account, no API key).
 
-**Winner: 1st prize (₹1,00,000)**, CEG ASTRA Agent-a-thon 2026.
+Built for ConstructEd 2026 from Team Mavericks' entry to the CEG ASTRA Agent-a-thon 2026, where it won first prize.
 
----
+## The problem
 
-## What this actually is
+A quiz marks an answer wrong and then forgets it. Next week's quiz starts from nothing.
 
-A 20-question diagnostic (robotics or computer science), taken by real
-students at this event. Three things happen on top of the raw answers:
+That loses the one thing a teacher most wants to know. A student who got a question wrong once may have slipped. A student who gives the same wrong answer three weeks later probably holds a wrong idea, and needs a different kind of help. On a single quiz both get the same red mark.
 
-1. **A personal report**, generated once a student finishes — what they got
-   right, what they got wrong, whether the wrong answers share one cause, and
-   what to try next. One real model call, drafted, checked by code, and
-   redrafted if the check rejects it — not templated text.
-2. **A teacher dashboard**, per department — the same kind of report, over
-   the whole class, plus a per-student drill-down.
-3. **Persistent memory across sittings** — the feature the project is
-   actually about. See below.
+Teachers can spot the difference when they know a student well. With a class of sixty, or a course run by teaching assistants, nobody remembers who chose which wrong answer in week two.
 
-Everything runs through one FastAPI process (`webapp.py`), served for this
-event over an ngrok tunnel. `RUN.md` has the exact commands to bring it up on
-your own machine, including a working API key so nobody has to sign up for
-one mid-review.
+## What Recall does
 
-## The persistent-memory claim, and how to see it for yourself
+1. **Every wrong answer means something specific.** The 20 questions per subject (robotics and computer science, second-year level) each have three wrong options, and each wrong option is written up as the misunderstanding it shows. The diagnosis is fixed before any student answers, so a report can be checked against the question.
+2. **Every answer is kept.** Each sitting is stored as its own record and never edited, so a later sitting can read all the earlier ones.
+3. **A pattern needs two sittings.** One wrong answer is reported as a first signal, with no claim about the student. Only the same wrong answer in two separate sittings counts as recurring, and the report has to cite the earlier answer.
+4. **The teacher decides before the student is told.** A recurring claim pauses and waits for the teacher to confirm or reject it.
+5. **The full system writes the report with a language model, and code checks it.** Counts come from the database, never the model. A sentence that cites an answer the student didn't give is sent back for redrafting.
 
-The interesting failure mode a diagnostic quiz can catch is not "got this
-question wrong" — it's "keeps making the *same* mistake across separate
-attempts, weeks apart." A two-day event cannot produce that naturally, so the
-demo is built honestly around a real constraint: **every answer is real, only
-the calendar is fabricated.** Several real students' real answers are
-replayed as one identity's sequential sittings, spaced three weeks apart in
-the data. Full disclosure and the exact method: `docs/memory-demo.md`.
+## What is real and what is simulated
 
-Two ways to watch it happen, both live in the browser at `/teacher/memory`:
+- **Real:** 31 students sat the quiz once at the Agent-a-thon in September 2026. Their answers are counted on the demo page. Names are not stored in this repository.
+- **Not yet tested for real:** the main claim, that Recall can follow one student across several sittings. Nobody sat the quiz twice.
+- **Simulated, and labelled as such:** [`tools/simulate_sittings.py`](tools/simulate_sittings.py) takes each student's real first sitting and simulates sittings 2 and 3, three weeks apart. It then compares Recall's rule with a plain quiz report that flags every wrong answer. The assumptions are listed in the file and on the demo page. They favour Recall, so the results are a best case, not proof.
+- **AI reports on the simulated timelines:** one model call writes the wording; code sorts the answers, checks it and attaches the citations ([`server/`](server/)). Saved reports are in the page, and "Run it live" asks a small server for a new one.
+- **Earlier demo:** the September memory demo joined three or four different real students into one made-up student to show memory working. That method is described in [`docs/memory-demo.md`](docs/memory-demo.md). The ConstructEd simulation replaces it with one that keeps each student separate.
 
-- **`/teacher/memory/simple`** — the fast version. Pick a department and a
-  chain length (2, 3, or 4 sittings), hit **Run it live**, and watch a real
-  model call decide, in front of you, whether a real repeated mistake is
-  the same mistake again. Robotics chains are built from students who share
-  one exact, identical wrong answer — the system should converge cleanly on
-  "recurring." Computer science chains use students with genuinely different
-  mistakes — no single misconception dominates that department, so the
-  system should stay honestly uncertain rather than force a match. Showing
-  both back to back is the actual point: the system says "recurring" because
-  the data supports it, not because it was asked to find something.
-  When it does flag a recurrence as consequential, the page shows a real
-  **Confirm / Reject** decision — wired to the same human-in-the-loop
-  mechanism every review in this project goes through, not a cosmetic
-  button.
-- **`/teacher/memory`** — the full picture. Six built identities (four
-  hand-picked within a department, two chosen at the department level by
-  measuring the whole real cohort first — see
-  `docs/memory-demo-department-selection.md`), each with a full sitting-by-
-  sitting timeline and, per sitting, the exact answers the system cited.
+The next step is a class sitting the quiz two or three times over a term, with the teacher's own judgement as the answer key.
 
-Nothing on these pages is templated copy. `outcome`/`label` fields come
-straight from a stored model decision; free text is the model's own
-sentences, scrubbed only of internal question-ids so a reader sees a concept
-name instead of a database key.
+## Try it
 
-## Run it
+**Static demo (no key):** open `site/index.html` through any static server:
 
 ```bash
-.venv/bin/pip install -r requirements.txt
-.venv/bin/python webapp.py            # http://localhost:8000
+cd site && python -m http.server 8000
 ```
 
-No key, no network, architecture only:
+Take the quiz, take it again, and see which mistakes Recall calls recurring, each with the earlier answer cited and a teacher confirm button.
+
+**Rebuild the demo data** from an anonymised export of the event database (student S01 to S31, no names):
 
 ```bash
-.venv/bin/python demo.py              # the whole story on canned responses
-.venv/bin/python demo.py --replay     # plus every record, in order
+python tools/export_bank.py
+python tools/simulate_sittings.py path/to/responses_anon.csv
+node tools/build_examples.mjs
+node tools/save_reports.mjs      # needs GROQ_API_KEY in .env
 ```
 
-One real model call, end to end, terminal only:
+**Demo page with the live button, locally:** put `GROQ_API_KEY` in `.env`, then `node tools/dev_server.mjs` and open http://localhost:8123. Server tests: `cd server && node --test`.
+
+**Host the live server** (optional): deploy `server/` to Vercel, set `GROQ_API_KEY` in the project's environment variables, redeploy, and put the address ending in `/api/report` in `site/config.js`.
+
+**Full system with the language model:** see [`RUN.md`](RUN.md). You need your own free Groq key.
 
 ```bash
-.venv/bin/python live.py --full       # two encounters: nothing found, then found and suspended
+pip install -r requirements.txt
+python webapp.py            # http://localhost:8000
+python -m pytest -q
 ```
 
-Full instructions for every path (Windows included, and the working key for
-a fresh machine) are in **[`RUN.md`](RUN.md)** — that file, not this one, is
-the canonical "how do I start this" reference.
+## Engineering evidence
 
-```bash
-PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q   # 107 passed
-```
-
-## Why this is an agent, not a pipeline
-
-- **State survives the run.** Every submission is its own append-only run in
-  SQLite, enforced by database triggers — no `UPDATE`, no `DELETE`. A later
-  run for the same identity reads every earlier one. Kill the process
-  mid-run and nothing is lost.
-- **A step sends work backwards.** Two back-edges, routed by *why* a claim
-  failed: a citation problem returns to extraction; a claim-strength problem
-  returns to comparison. This isn't hypothetical — `docs/evidence/` has real
-  runs where it fired.
-- **A person is a state, not a blocking call.** `NEEDS_REVIEW` suspends the
-  run; the process can exit entirely, and a later invocation (or a click on
-  Confirm/Reject in the live demo) picks it back up.
-- **Two separate bounds, never sharing a counter.** A spend limit (tokens,
-  attempts) and a revision limit (findings redrafted). Composing bounded
-  limits into an unbounded one is a real bug this project found — see
-  evidence 02 below.
-- **Counts come from SQL, never the model.** Class size, how many chose an
-  option, a score out of 20 — computed in code and handed to the model as
-  fact. The model's job is to say what the numbers mean, never to produce
-  one that gets shown to a person or checked against.
-
-## Evidence — what we tested, what broke, why we fixed it that way
-
-[`docs/evidence/`](docs/evidence/README.md) is eight real, measured defects
-found on this project, plus one evaluation of a second model-based checker
-that was tried and shelved. Not planted for a writeup — each one names the
-measurement that surfaced it, the wrong first guess, and why the actual fix
-is the right one rather than the convenient one.
-
-| # | Defect | Found by |
-|---|---|---|
-| [01](docs/evidence/bug-01-report-truncation.md) | Report agent crashed on the lowest-scoring student | Running the full cohort, not one happy path |
-| [02](docs/evidence/bug-02-composing-timeouts.md) | Three correctly-set timeouts composed into a 39-minute hang | An accidental network outage mid-run |
-| [03](docs/evidence/bug-03-biased-compare-prompt.md) | The comparison step was wrong 9 times in 10 | Measuring a fixed input 10× instead of assuming model flakiness |
-| [04](docs/evidence/bug-04-empty-structured-fields.md) | 59% of real reports dropped a real strength or gap from the structured fields | Reviewing 22 real students' reports against the counts |
-| [05](docs/evidence/bug-05-checker-hallucinated-contradictions.md) | The checker rejected true sentences, citing the numbers that proved them | Reading every rejection reason across the cohort |
-| [06](docs/evidence/bug-06-evidence-that-said-nothing.md) | Two-thirds of reports repeated themselves; half the sentences said nothing | Measuring report *quality*, not just pass/fail |
-| [07](docs/evidence/bug-07-silent-degradation.md) | The fast provider was down for the day and nothing said so | Noticing a run took 411s when an earlier one took a fraction of that |
-| [08](docs/evidence/bug-08-mislabelled-negative-control.md) | The demo's "no pattern" control had a real pattern in it — twice | Reading the citation instead of trusting the label |
-
-Through-line, and what is explicitly **not yet tested**: see
-[`docs/evidence/README.md`](docs/evidence/README.md). A separate,
-evaluated-but-not-merged attempt at a model-based second judge (`typesafe/jev-1.13`)
-is documented in [`docs/jev/`](docs/jev/README.md) — real work, deliberately
-kept out of the judged path; `main`'s checks stay fully code-based.
+[`docs/evidence/`](docs/evidence/README.md) records eight real defects found while building Recall, each with the measurement that found it and why the fix is the right one. These show the system was tested hard as software. They are not evidence that students learn more with it.
 
 ## Layout
 
 ```
-webapp.py         the whole app - quiz, personal report, teacher dashboard,
-                  persistent-memory demo (browser + JSON API)
-app/
-  flow.py         the handlers, transitions, back-edges         ← the domain
-  report.py       the personal/class report agent (draft → check → redraft)
-  quiz.py         turns a raw answer into evidence, no model involved
-  roster.py       every count the model is handed - SQL, not opinion
-  memory_api.py   read-only JSON for the Flutter app's memory screens
-  report_api.py   read-only JSON for the Flutter app's report screen
-  simple_live_demo.py   the one-button live persistent-memory demo
-  bank.py         the 20-question bank per department, with misconceptions
-  prompts/        extract · compare · finding · check, per surface
-slice/            the starter kit's spine - durable store, budget, callback,
-                  runner. Copied from agentic-slice-kit; not ours, not edited.
-frontend_flutter/ the mobile app - same read-only APIs, same disclosure rules
-tools/            builds and runs the persistent-memory demo data
-docs/             everything that isn't code - see docs/evidence/ especially
-tests/            107 tests - the flow, the quiz app, the memory API, Jev
-corpus/           course notes evidence is checked against
+site/             the demo page (works without a server or key)
+server/           the small live-report server for the demo page
+tools/            simulation, data export, memory demo builders
+webapp.py         the full app: quiz, report, teacher dashboard, memory demo
+app/flow.py       the run's states and the rules, in code
+app/report.py     the report agent (draft, check, redraft)
+app/bank.py       the question bank, with the misunderstanding behind each wrong option
+slice/            the agent kit's durable store, budget and callback
+frontend_flutter/ the mobile app
+docs/             evidence, design notes, the original Agent-a-thon README
+tests/            the test suite
 ```
 
 ## What it deliberately does not do
 
-1. Make grading decisions, or prescribe an intervention without review.
-2. Diagnose a person or a fixed ability. Findings describe **work** — a
-   finding phrased as "doesn't understand X" is rejected by the checker, and
-   there's a test for it.
-3. Treat one mistake as a recurring pattern. Recurrence needs evidence from
-   more than one sitting, enforced in code, never asked of the model as a
-   favour.
-4. Invent evidence. A citation must appear verbatim in an answer the run
-   actually read. A claim that fails this is kept and marked, never silently
-   dropped.
-5. Claim a professor was consulted when they weren't. `not_asked`, `no_reply`,
-   and an actual decision are three different, distinguishable outcomes.
-6. Show a mobile-app or web-app viewer anything a real model call didn't
-   produce. The memory/report JSON APIs are read-only by design — see their
-   own docstrings.
+- Grade students or choose an intervention without a teacher.
+- Describe a person. Findings describe the work, and a finding phrased as "doesn't understand X" is rejected.
+- Treat one mistake as a pattern.
+- Invent evidence. Every citation must match an answer the student gave.
 
-## Known limits
+## Team
 
-- **Two departments.** Robotics and computer science, twenty questions each.
-  Whether this generalises to other subjects is untested, not just uncertain.
-- **The recurrence threshold (two sittings) is a domain opinion**, not a
-  proven constant — the number worth arguing with a real professor about.
-- **Degraded-network behaviour is undertested by design** — found by
-  accident once (evidence 02), not by systematic fault injection.
-- See `docs/evidence/README.md`'s own "what we have not tested" section for
-  the rest, stated as plainly as the wins.
+Team Mavericks: Navin V, Barathkumar M P and Jasper (GitHub: 404jaspernotfound). First prize, CEG ASTRA Agent-a-thon 2026. The original event README is in [`docs/agentathon-readme.md`](docs/agentathon-readme.md).

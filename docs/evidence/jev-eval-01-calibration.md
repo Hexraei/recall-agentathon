@@ -95,7 +95,7 @@ to be sensitive to different things.
 ## What this means, stated as plainly as the data supports
 
 - **Not proven:** that Jev is more accurate than `main`'s checker overall. Two
-  confirmed-good catches (Student A2, Sutharshan K, both flagged for real,
+  confirmed-good catches (Student A2, Student B6, both flagged for real,
   independently-verifiable issues) is evidence Jev can find something `main`
   misses — it is not evidence of a general accuracy advantage across 31 reports,
   most of which `main` also correctly called clean.

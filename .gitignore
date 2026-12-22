@@ -33,3 +33,8 @@ build/
 
 # Claude Code agent worktrees - never part of the repo's own history
 .claude/worktrees/
+
+# Real student answers stay on the laptop that ran the event; only aggregates
+# and simulation results go in site/data.
+responses_anon.csv
+*.responses.csv

@@ -1,0 +1,424 @@
+{
+ "label": "Simulation. Sitting 1 is real answers from 31 students who each sat the quiz once. Sittings 2 and 3 are simulated, 3 weeks apart.",
+ "students": 31,
+ "departments": {
+  "computer_science": 14,
+  "robotics": 17
+ },
+ "seeds": 200,
+ "same_option_if_held": 0.9,
+ "results": [
+  {
+   "hold": 0.25,
+   "repair": 0.0,
+   "quiz_report": {
+    "precision": 0.265,
+    "recall": 1.0,
+    "false_alarms_per_student": 2.94
+   },
+   "recall_rule": {
+    "precision": 0.641,
+    "recall": 0.905,
+    "false_alarms_per_student": 0.54
+   }
+  },
+  {
+   "hold": 0.25,
+   "repair": 0.3,
+   "quiz_report": {
+    "precision": 0.147,
+    "recall": 1.0,
+    "false_alarms_per_student": 3.09
+   },
+   "recall_rule": {
+    "precision": 0.447,
+    "recall": 0.901,
+    "false_alarms_per_student": 0.59
+   }
+  },
+  {
+   "hold": 0.5,
+   "repair": 0.0,
+   "quiz_report": {
+    "precision": 0.542,
+    "recall": 1.0,
+    "false_alarms_per_student": 1.82
+   },
+   "recall_rule": {
+    "precision": 0.881,
+    "recall": 0.904,
+    "false_alarms_per_student": 0.26
+   }
+  },
+  {
+   "hold": 0.5,
+   "repair": 0.3,
+   "quiz_report": {
+    "precision": 0.344,
+    "recall": 1.0,
+    "false_alarms_per_student": 1.99
+   },
+   "recall_rule": {
+    "precision": 0.744,
+    "recall": 0.907,
+    "false_alarms_per_student": 0.33
+   }
+  },
+  {
+   "hold": 0.75,
+   "repair": 0.0,
+   "quiz_report": {
+    "precision": 0.798,
+    "recall": 1.0,
+    "false_alarms_per_student": 0.81
+   },
+   "recall_rule": {
+    "precision": 0.974,
+    "recall": 0.91,
+    "false_alarms_per_student": 0.08
+   }
+  },
+  {
+   "hold": 0.75,
+   "repair": 0.3,
+   "quiz_report": {
+    "precision": 0.626,
+    "recall": 1.0,
+    "false_alarms_per_student": 0.94
+   },
+   "recall_rule": {
+    "precision": 0.918,
+    "recall": 0.905,
+    "false_alarms_per_student": 0.13
+   }
+  }
+ ],
+ "examples": [
+  {
+   "seeded_from": "S01",
+   "department": "robotics",
+   "sittings": [
+    {
+     "rb_t1_q1": "D",
+     "rb_t1_q2": "B",
+     "rb_t1_q3": "C",
+     "rb_t1_q4": "B",
+     "rb_t2_q1": "A",
+     "rb_t2_q2": "C",
+     "rb_t2_q3": "B",
+     "rb_t2_q4": "A",
+     "rb_t3_q1": "C",
+     "rb_t3_q2": "B",
+     "rb_t3_q3": "A",
+     "rb_t3_q4": "D",
+     "rb_t4_q1": "B",
+     "rb_t4_q2": "A",
+     "rb_t4_q3": "B",
+     "rb_t4_q4": "C",
+     "rb_t5_q1": "C",
+     "rb_t5_q2": "D",
+     "rb_t5_q3": "C",
+     "rb_t5_q4": "B"
+    },
+    {
+     "rb_t1_q1": "A",
+     "rb_t1_q2": "D",
+     "rb_t1_q3": "C",
+     "rb_t1_q4": "B",
+     "rb_t2_q1": "A",
+     "rb_t2_q2": "C",
+     "rb_t2_q3": "B",
+     "rb_t2_q4": "A",
+     "rb_t3_q1": "C",
+     "rb_t3_q2": "B",
+     "rb_t3_q3": "A",
+     "rb_t3_q4": "D",
+     "rb_t4_q1": "B",
+     "rb_t4_q2": "A",
+     "rb_t4_q3": "B",
+     "rb_t4_q4": "C",
+     "rb_t5_q1": "C",
+     "rb_t5_q2": "D",
+     "rb_t5_q3": "C",
+     "rb_t5_q4": "B"
+    },
+    {
+     "rb_t1_q1": "B",
+     "rb_t1_q2": "D",
+     "rb_t1_q3": "C",
+     "rb_t1_q4": "B",
+     "rb_t2_q1": "D",
+     "rb_t2_q2": "C",
+     "rb_t2_q3": "B",
+     "rb_t2_q4": "A",
+     "rb_t3_q1": "C",
+     "rb_t3_q2": "B",
+     "rb_t3_q3": "A",
+     "rb_t3_q4": "D",
+     "rb_t4_q1": "B",
+     "rb_t4_q2": "A",
+     "rb_t4_q3": "B",
+     "rb_t4_q4": "C",
+     "rb_t5_q1": "C",
+     "rb_t5_q2": "D",
+     "rb_t5_q3": "C",
+     "rb_t5_q4": "B"
+    }
+   ],
+   "held_at_end": [
+    "rb_t4_q3",
+    "rb_t5_q1"
+   ],
+   "recall_flags": {
+    "rb_t4_q3": 2,
+    "rb_t5_q1": 2
+   },
+   "quiz_flags": [
+    "rb_t1_q1",
+    "rb_t4_q3",
+    "rb_t5_q1"
+   ]
+  },
+  {
+   "seeded_from": "S08",
+   "department": "computer_science",
+   "sittings": [
+    {
+     "cs_t1_q1": "C",
+     "cs_t1_q2": "B",
+     "cs_t1_q3": "B",
+     "cs_t1_q4": "C",
+     "cs_t2_q1": "B",
+     "cs_t2_q2": "D",
+     "cs_t2_q3": "D",
+     "cs_t2_q4": "C",
+     "cs_t3_q1": "A",
+     "cs_t3_q2": "D",
+     "cs_t3_q3": "C",
+     "cs_t3_q4": "B",
+     "cs_t4_q1": "D",
+     "cs_t4_q2": "C",
+     "cs_t4_q3": "B",
+     "cs_t4_q4": "B",
+     "cs_t5_q1": "C",
+     "cs_t5_q2": "B",
+     "cs_t5_q3": "A",
+     "cs_t5_q4": "D"
+    },
+    {
+     "cs_t1_q1": "C",
+     "cs_t1_q2": "B",
+     "cs_t1_q3": "A",
+     "cs_t1_q4": "D",
+     "cs_t2_q1": "B",
+     "cs_t2_q2": "C",
+     "cs_t2_q3": "D",
+     "cs_t2_q4": "C",
+     "cs_t3_q1": "A",
+     "cs_t3_q2": "D",
+     "cs_t3_q3": "C",
+     "cs_t3_q4": "B",
+     "cs_t4_q1": "D",
+     "cs_t4_q2": "C",
+     "cs_t4_q3": "B",
+     "cs_t4_q4": "A",
+     "cs_t5_q1": "C",
+     "cs_t5_q2": "B",
+     "cs_t5_q3": "A",
+     "cs_t5_q4": "D"
+    },
+    {
+     "cs_t1_q1": "C",
+     "cs_t1_q2": "B",
+     "cs_t1_q3": "A",
+     "cs_t1_q4": "D",
+     "cs_t2_q1": "B",
+     "cs_t2_q2": "B",
+     "cs_t2_q3": "D",
+     "cs_t2_q4": "C",
+     "cs_t3_q1": "A",
+     "cs_t3_q2": "D",
+     "cs_t3_q3": "C",
+     "cs_t3_q4": "B",
+     "cs_t4_q1": "D",
+     "cs_t4_q2": "C",
+     "cs_t4_q3": "B",
+     "cs_t4_q4": "A",
+     "cs_t5_q1": "C",
+     "cs_t5_q2": "B",
+     "cs_t5_q3": "A",
+     "cs_t5_q4": "D"
+    }
+   ],
+   "held_at_end": [
+    "cs_t2_q2"
+   ],
+   "recall_flags": {},
+   "quiz_flags": [
+    "cs_t2_q2"
+   ]
+  },
+  {
+   "seeded_from": "S15",
+   "department": "robotics",
+   "sittings": [
+    {
+     "rb_t1_q1": "A",
+     "rb_t1_q2": "D",
+     "rb_t1_q3": "C",
+     "rb_t1_q4": "B",
+     "rb_t2_q1": "D",
+     "rb_t2_q2": "C",
+     "rb_t2_q3": "A",
+     "rb_t2_q4": "D",
+     "rb_t3_q1": "C",
+     "rb_t3_q2": "B",
+     "rb_t3_q3": "A",
+     "rb_t3_q4": "D",
+     "rb_t4_q1": "B",
+     "rb_t4_q2": "A",
+     "rb_t4_q3": "D",
+     "rb_t4_q4": "C",
+     "rb_t5_q1": "A",
+     "rb_t5_q2": "D",
+     "rb_t5_q3": "C",
+     "rb_t5_q4": "B"
+    },
+    {
+     "rb_t1_q1": "A",
+     "rb_t1_q2": "D",
+     "rb_t1_q3": "C",
+     "rb_t1_q4": "B",
+     "rb_t2_q1": "D",
+     "rb_t2_q2": "C",
+     "rb_t2_q3": "C",
+     "rb_t2_q4": "A",
+     "rb_t3_q1": "C",
+     "rb_t3_q2": "B",
+     "rb_t3_q3": "A",
+     "rb_t3_q4": "D",
+     "rb_t4_q1": "B",
+     "rb_t4_q2": "A",
+     "rb_t4_q3": "D",
+     "rb_t4_q4": "C",
+     "rb_t5_q1": "A",
+     "rb_t5_q2": "D",
+     "rb_t5_q3": "C",
+     "rb_t5_q4": "B"
+    },
+    {
+     "rb_t1_q1": "A",
+     "rb_t1_q2": "D",
+     "rb_t1_q3": "C",
+     "rb_t1_q4": "B",
+     "rb_t2_q1": "D",
+     "rb_t2_q2": "C",
+     "rb_t2_q3": "A",
+     "rb_t2_q4": "A",
+     "rb_t3_q1": "C",
+     "rb_t3_q2": "B",
+     "rb_t3_q3": "A",
+     "rb_t3_q4": "D",
+     "rb_t4_q1": "B",
+     "rb_t4_q2": "A",
+     "rb_t4_q3": "D",
+     "rb_t4_q4": "C",
+     "rb_t5_q1": "A",
+     "rb_t5_q2": "D",
+     "rb_t5_q3": "C",
+     "rb_t5_q4": "B"
+    }
+   ],
+   "held_at_end": [
+    "rb_t2_q3"
+   ],
+   "recall_flags": {
+    "rb_t2_q3": 1
+   },
+   "quiz_flags": [
+    "rb_t2_q3"
+   ]
+  },
+  {
+   "seeded_from": "S22",
+   "department": "computer_science",
+   "sittings": [
+    {
+     "cs_t1_q1": "B",
+     "cs_t1_q2": "B",
+     "cs_t1_q3": "A",
+     "cs_t1_q4": "D",
+     "cs_t2_q1": "B",
+     "cs_t2_q2": "D",
+     "cs_t2_q3": "A",
+     "cs_t2_q4": "D",
+     "cs_t3_q1": "A",
+     "cs_t3_q2": "D",
+     "cs_t3_q3": "C",
+     "cs_t3_q4": "D",
+     "cs_t4_q1": "C",
+     "cs_t4_q2": "C",
+     "cs_t4_q3": "B",
+     "cs_t4_q4": "B",
+     "cs_t5_q1": "C",
+     "cs_t5_q2": "B",
+     "cs_t5_q3": "A",
+     "cs_t5_q4": "D"
+    },
+    {
+     "cs_t1_q1": "B",
+     "cs_t1_q2": "B",
+     "cs_t1_q3": "A",
+     "cs_t1_q4": "D",
+     "cs_t2_q1": "B",
+     "cs_t2_q2": "C",
+     "cs_t2_q3": "C",
+     "cs_t2_q4": "C",
+     "cs_t3_q1": "A",
+     "cs_t3_q2": "D",
+     "cs_t3_q3": "C",
+     "cs_t3_q4": "D",
+     "cs_t4_q1": "D",
+     "cs_t4_q2": "A",
+     "cs_t4_q3": "B",
+     "cs_t4_q4": "B",
+     "cs_t5_q1": "C",
+     "cs_t5_q2": "B",
+     "cs_t5_q3": "A",
+     "cs_t5_q4": "D"
+    },
+    {
+     "cs_t1_q1": "D",
+     "cs_t1_q2": "A",
+     "cs_t1_q3": "D",
+     "cs_t1_q4": "D",
+     "cs_t2_q1": "B",
+     "cs_t2_q2": "A",
+     "cs_t2_q3": "D",
+     "cs_t2_q4": "C",
+     "cs_t3_q1": "A",
+     "cs_t3_q2": "D",
+     "cs_t3_q3": "C",
+     "cs_t3_q4": "B",
+     "cs_t4_q1": "D",
+     "cs_t4_q2": "C",
+     "cs_t4_q3": "B",
+     "cs_t4_q4": "A",
+     "cs_t5_q1": "C",
+     "cs_t5_q2": "B",
+     "cs_t5_q3": "A",
+     "cs_t5_q4": "D"
+    }
+   ],
+   "held_at_end": [
+    "cs_t1_q1"
+   ],
+   "recall_flags": {},
+   "quiz_flags": [
+    "cs_t1_q1",
+    "cs_t1_q2",
+    "cs_t1_q3"
+   ]
+  }
+ ]
+}

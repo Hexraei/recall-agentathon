@@ -1,0 +1,132 @@
+{
+ "simulated": true,
+ "generated": "2026-12-22",
+ "reports": [
+  {
+   "report": {
+    "headline": "Reviewing your robotics quiz progress",
+    "recurring": [
+     {
+      "question_id": "rb_t4_q3",
+      "text": "You chose 'Doubles' in all three sittings. The mistaken idea is applying the size change to only one dimension, when it affects both width and height."
+     },
+     {
+      "question_id": "rb_t5_q1",
+      "text": "You chose 'Time completely' in all three sittings. The mistaken idea is that geometry ignores time, when it actually handles positions over time but not the forces."
+     }
+    ],
+    "changed": [
+     {
+      "question_id": "rb_t1_q1",
+      "text": "You answered 'No' in the first sitting and 'Only if the arm has two joints' in the latest sitting. The latest answer imposes a limit on joint count that does not exist."
+     }
+    ],
+    "first": [],
+    "fixed": [
+     {
+      "question_id": "rb_t1_q2",
+      "text": "This is fixed. You now correctly identify that finding joint angles from a target position is harder because there can be several ways to reach the same spot."
+     },
+     {
+      "question_id": "rb_t2_q1",
+      "text": "This is fixed. You now correctly identify that a robot stopping short indicates a small leftover error the controller is not correcting."
+     }
+    ],
+    "next_step": "Draw a grid and count the squares when you halve the side length to see how the total changes.",
+    "uncertainty": "A short multiple-choice quiz cannot tell if you understand the underlying physics or just recognize the correct option."
+   },
+   "model": "qwen/qwen3.8-27b",
+   "drafts": 1
+  },
+  {
+   "report": {
+    "headline": "Reviewing data structure choices",
+    "recurring": [],
+    "changed": [
+     {
+      "question_id": "cs_t2_q2",
+      "text": "The answer changed across the three sittings. The latest choice was a single variable holding the last item."
+     }
+    ],
+    "first": [],
+    "fixed": [
+     {
+      "question_id": "cs_t1_q3",
+      "text": "This is fixed. You now correctly identify that a small test does not prove performance on a large list."
+     },
+     {
+      "question_id": "cs_t1_q4",
+      "text": "This is fixed. You now correctly understand that assigning a variable copies the value at that moment."
+     },
+     {
+      "question_id": "cs_t4_q4",
+      "text": "This is fixed. You now correctly explain that dictionaries allow direct lookup rather than sequential search."
+     }
+    ],
+    "next_step": "Practice choosing between lists, sets, and dictionaries for lookup tasks.",
+    "uncertainty": "A short multiple-choice quiz cannot reveal the specific reasoning process behind each selection."
+   },
+   "model": "qwen/qwen3.8-27b",
+   "drafts": 1
+  },
+  {
+   "report": {
+    "headline": "Reviewing your robotics quiz progress",
+    "recurring": [
+     {
+      "question_id": "rb_t2_q3",
+      "text": "You selected the same incorrect option in two separate sittings. The mistaken idea is that sensor delay makes control easier because the robot has more time to think."
+     }
+    ],
+    "changed": [],
+    "first": [],
+    "fixed": [
+     {
+      "question_id": "rb_t2_q4",
+      "text": "This question is fixed. You now correctly identify that measured overshoot and settling time are needed to back a tuning claim."
+     }
+    ],
+    "next_step": "Re-read the section on feedback loops and how latency affects correction timing.",
+    "uncertainty": "A short multiple-choice quiz cannot tell if you understand the underlying physics or just recognize the right answer."
+   },
+   "model": "qwen/qwen3.8-27b",
+   "drafts": 1
+  },
+  {
+   "report": {
+    "headline": "Review of recent quiz work",
+    "recurring": [],
+    "changed": [
+     {
+      "question_id": "cs_t1_q1",
+      "text": "The answer changed from saying the time stays the same to saying it grows faster than n. The earlier idea treated the loop as fixed work, but the new answer still misinterprets the loop as nested."
+     }
+    ],
+    "first": [
+     {
+      "question_id": "cs_t1_q3",
+      "text": "The answer now says the program will definitely still be fast. The earlier answer correctly noted that a small test does not reveal much."
+     }
+    ],
+    "fixed": [
+     {
+      "question_id": "cs_t2_q2",
+      "text": "The answer is now a set, which is correct."
+     },
+     {
+      "question_id": "cs_t2_q3",
+      "text": "The answer is now a queue, which is correct."
+     },
+     {
+      "question_id": "cs_t2_q4",
+      "text": "The answer is now that it never stops, which is correct."
+     }
+    ],
+    "next_step": "Review the concept of loop complexity and practice calculating steps for nested loops.",
+    "uncertainty": "A short quiz cannot show how the student applies these ideas to new, more complex problems."
+   },
+   "model": "openai/gpt-oss-20b",
+   "drafts": 1
+  }
+ ]
+}

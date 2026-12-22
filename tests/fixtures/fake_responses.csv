@@ -1,0 +1,161 @@
+student,department,question_id,topic,concept,chosen,correct,misconception
+F01,robotics,rb_t1_q1,How It Moves,working out where the robot ends up,A,1,
+F01,robotics,rb_t1_q2,How It Moves,working out where the robot ends up,A,0,treated a solvable problem as having no answer
+F01,robotics,rb_t1_q3,How It Moves,combining movements in the right order,A,0,restricted to one robot type a rule that applies generally
+F01,robotics,rb_t1_q4,How It Moves,combining movements in the right order,B,1,
+F01,robotics,rb_t2_q1,Keeping Steady,matching a fix to what went wrong,B,0,"named a power fault where the arm is moving, just not far enough"
+F01,robotics,rb_t2_q2,Keeping Steady,matching a fix to what went wrong,D,0,blamed the goal for a pattern caused by the response
+F01,robotics,rb_t2_q3,Keeping Steady,backing a claim with a measurement,B,1,
+F01,robotics,rb_t2_q4,Keeping Steady,backing a claim with a measurement,D,0,offered a single impression where a tuning claim needs numbers
+F01,robotics,rb_t3_q1,Knowing Where It Is,choosing a method for the job,A,0,discarded two imperfect but real measurements
+F01,robotics,rb_t3_q2,Knowing Where It Is,backing a claim with a measurement,B,1,
+F01,robotics,rb_t3_q3,Knowing Where It Is,working out where the robot ends up,A,1,
+F01,robotics,rb_t3_q4,Knowing Where It Is,backing a claim with a measurement,D,1,
+F01,robotics,rb_t4_q1,Finding a Path,choosing a method for the job,D,0,named ease of writing rather than what it promises
+F01,robotics,rb_t4_q2,Finding a Path,choosing a method for the job,B,0,"dismissed a method that does work, just without an optimality guarantee"
+F01,robotics,rb_t4_q3,Finding a Path,accounting for weight and force,B,0,"applied the factor once, though it applies along both width and height"
+F01,robotics,rb_t4_q4,Finding a Path,combining movements in the right order,B,0,dropped the information needed to know where to go next
+F01,robotics,rb_t5_q1,Weight and Force,accounting for weight and force,A,1,
+F01,robotics,rb_t5_q2,Weight and Force,matching a fix to what went wrong,D,1,
+F01,robotics,rb_t5_q3,Weight and Force,accounting for weight and force,C,1,
+F01,robotics,rb_t5_q4,Weight and Force,backing a claim with a measurement,B,1,
+F02,computer_science,cs_t1_q1,How Code Runs,working out how long code takes,B,0,treated the work as fixed; a loop that visits every item must do more work when there are more items
+F02,computer_science,cs_t1_q2,How Code Runs,working out how long code takes,B,1,
+F02,computer_science,cs_t1_q3,How Code Runs,backing up a claim with evidence,A,1,
+F02,computer_science,cs_t1_q4,How Code Runs,understanding what a variable holds,A,0,read assignment as accumulating rather than replacing
+F02,computer_science,cs_t2_q1,Lists and Loops,working out how long code takes,B,1,
+F02,computer_science,cs_t2_q2,Lists and Loops,picking the right data structure,A,1,
+F02,computer_science,cs_t2_q3,Lists and Loops,picking the right data structure,D,1,
+F02,computer_science,cs_t2_q4,Lists and Loops,knowing when a loop or function stops,C,1,
+F02,computer_science,cs_t3_q1,Functions and Repeats,knowing when a loop or function stops,A,1,
+F02,computer_science,cs_t3_q2,Functions and Repeats,knowing when a loop or function stops,D,1,
+F02,computer_science,cs_t3_q3,Functions and Repeats,understanding what a variable holds,C,1,
+F02,computer_science,cs_t3_q4,Functions and Repeats,backing up a claim with evidence,B,1,
+F02,computer_science,cs_t4_q1,Storing Things,understanding what a variable holds,D,1,
+F02,computer_science,cs_t4_q2,Storing Things,understanding what a variable holds,C,1,
+F02,computer_science,cs_t4_q3,Storing Things,picking the right data structure,B,1,
+F02,computer_science,cs_t4_q4,Storing Things,picking the right data structure,A,1,
+F02,computer_science,cs_t5_q1,Getting It Right,backing up a claim with evidence,C,1,
+F02,computer_science,cs_t5_q2,Getting It Right,backing up a claim with evidence,A,0,repeated the action without gathering anything new
+F02,computer_science,cs_t5_q3,Getting It Right,working out how long code takes,D,0,chose by convenience rather than by where the time is going
+F02,computer_science,cs_t5_q4,Getting It Right,knowing when a loop or function stops,C,0,blamed the data size; a loop that finds its item stops whatever the length
+F03,robotics,rb_t1_q1,How It Moves,working out where the robot ends up,D,0,treated a direct calculation as impossible; the angles and link lengths fully determine the position
+F03,robotics,rb_t1_q2,How It Moves,working out where the robot ends up,D,1,
+F03,robotics,rb_t1_q3,How It Moves,combining movements in the right order,C,1,
+F03,robotics,rb_t1_q4,How It Moves,combining movements in the right order,C,0,proposed an action unrelated to the coordinate question
+F03,robotics,rb_t2_q1,Keeping Steady,matching a fix to what went wrong,D,1,
+F03,robotics,rb_t2_q2,Keeping Steady,matching a fix to what went wrong,C,1,
+F03,robotics,rb_t2_q3,Keeping Steady,backing a claim with a measurement,B,1,
+F03,robotics,rb_t2_q4,Keeping Steady,backing a claim with a measurement,A,1,
+F03,robotics,rb_t3_q1,Knowing Where It Is,choosing a method for the job,A,0,discarded two imperfect but real measurements
+F03,robotics,rb_t3_q2,Knowing Where It Is,backing a claim with a measurement,B,1,
+F03,robotics,rb_t3_q3,Knowing Where It Is,working out where the robot ends up,A,1,
+F03,robotics,rb_t3_q4,Knowing Where It Is,backing a claim with a measurement,D,1,
+F03,robotics,rb_t4_q1,Finding a Path,choosing a method for the job,C,0,named an approach that gives no such guarantee
+F03,robotics,rb_t4_q2,Finding a Path,choosing a method for the job,A,1,
+F03,robotics,rb_t4_q3,Finding a Path,accounting for weight and force,D,1,
+F03,robotics,rb_t4_q4,Finding a Path,combining movements in the right order,C,1,
+F03,robotics,rb_t5_q1,Weight and Force,accounting for weight and force,D,0,named the very thing geometry is built from
+F03,robotics,rb_t5_q2,Weight and Force,matching a fix to what went wrong,D,1,
+F03,robotics,rb_t5_q3,Weight and Force,accounting for weight and force,C,1,
+F03,robotics,rb_t5_q4,Weight and Force,backing a claim with a measurement,B,1,
+F04,computer_science,cs_t1_q1,How Code Runs,working out how long code takes,C,1,
+F04,computer_science,cs_t1_q2,How Code Runs,working out how long code takes,B,1,
+F04,computer_science,cs_t1_q3,How Code Runs,backing up a claim with evidence,A,1,
+F04,computer_science,cs_t1_q4,How Code Runs,understanding what a variable holds,C,0,treated `y = x` as a permanent link; it copies the value at that moment and nothing after
+F04,computer_science,cs_t2_q1,Lists and Loops,working out how long code takes,B,1,
+F04,computer_science,cs_t2_q2,Lists and Loops,picking the right data structure,A,1,
+F04,computer_science,cs_t2_q3,Lists and Loops,picking the right data structure,D,1,
+F04,computer_science,cs_t2_q4,Lists and Loops,knowing when a loop or function stops,C,1,
+F04,computer_science,cs_t3_q1,Functions and Repeats,knowing when a loop or function stops,D,0,assumed it stops on its own; nothing in it checks whether to stop
+F04,computer_science,cs_t3_q2,Functions and Repeats,knowing when a loop or function stops,D,1,
+F04,computer_science,cs_t3_q3,Functions and Repeats,understanding what a variable holds,C,1,
+F04,computer_science,cs_t3_q4,Functions and Repeats,backing up a claim with evidence,B,1,
+F04,computer_science,cs_t4_q1,Storing Things,understanding what a variable holds,D,1,
+F04,computer_science,cs_t4_q2,Storing Things,understanding what a variable holds,D,0,changed what the data is called rather than making a second one
+F04,computer_science,cs_t4_q3,Storing Things,picking the right data structure,B,1,
+F04,computer_science,cs_t4_q4,Storing Things,picking the right data structure,A,1,
+F04,computer_science,cs_t5_q1,Getting It Right,backing up a claim with evidence,C,1,
+F04,computer_science,cs_t5_q2,Getting It Right,backing up a claim with evidence,A,0,repeated the action without gathering anything new
+F04,computer_science,cs_t5_q3,Getting It Right,working out how long code takes,B,0,"chose by position in the file, which says nothing about cost"
+F04,computer_science,cs_t5_q4,Getting It Right,knowing when a loop or function stops,D,1,
+F05,robotics,rb_t1_q1,How It Moves,working out where the robot ends up,B,0,imposed a limit on joint count that does not exist
+F05,robotics,rb_t1_q2,How It Moves,working out where the robot ends up,A,0,treated a solvable problem as having no answer
+F05,robotics,rb_t1_q3,How It Moves,combining movements in the right order,C,1,
+F05,robotics,rb_t1_q4,How It Moves,combining movements in the right order,B,1,
+F05,robotics,rb_t2_q1,Keeping Steady,matching a fix to what went wrong,D,1,
+F05,robotics,rb_t2_q2,Keeping Steady,matching a fix to what went wrong,A,0,treated good measurement as a cause of wobble
+F05,robotics,rb_t2_q3,Keeping Steady,backing a claim with a measurement,B,1,
+F05,robotics,rb_t2_q4,Keeping Steady,backing a claim with a measurement,A,1,
+F05,robotics,rb_t3_q1,Knowing Where It Is,choosing a method for the job,C,1,
+F05,robotics,rb_t3_q2,Knowing Where It Is,backing a claim with a measurement,B,1,
+F05,robotics,rb_t3_q3,Knowing Where It Is,working out where the robot ends up,A,1,
+F05,robotics,rb_t3_q4,Knowing Where It Is,backing a claim with a measurement,D,1,
+F05,robotics,rb_t4_q1,Finding a Path,choosing a method for the job,B,1,
+F05,robotics,rb_t4_q2,Finding a Path,choosing a method for the job,A,1,
+F05,robotics,rb_t4_q3,Finding a Path,accounting for weight and force,D,1,
+F05,robotics,rb_t4_q4,Finding a Path,combining movements in the right order,B,0,dropped the information needed to know where to go next
+F05,robotics,rb_t5_q1,Weight and Force,accounting for weight and force,A,1,
+F05,robotics,rb_t5_q2,Weight and Force,matching a fix to what went wrong,A,0,described a fault rather than the effect of speed on the force needed
+F05,robotics,rb_t5_q3,Weight and Force,accounting for weight and force,B,0,assumed a held position is free; gravity pulls on it continuously
+F05,robotics,rb_t5_q4,Weight and Force,backing a claim with a measurement,B,1,
+F06,computer_science,cs_t1_q1,How Code Runs,working out how long code takes,C,1,
+F06,computer_science,cs_t1_q2,How Code Runs,working out how long code takes,B,1,
+F06,computer_science,cs_t1_q3,How Code Runs,backing up a claim with evidence,B,0,"drew the opposite conclusion, equally unsupported by one small test"
+F06,computer_science,cs_t1_q4,How Code Runs,understanding what a variable holds,D,1,
+F06,computer_science,cs_t2_q1,Lists and Loops,working out how long code takes,C,0,"gave the average rather than the worst case, which the question asked for"
+F06,computer_science,cs_t2_q2,Lists and Loops,picking the right data structure,A,1,
+F06,computer_science,cs_t2_q3,Lists and Loops,picking the right data structure,D,1,
+F06,computer_science,cs_t2_q4,Lists and Loops,knowing when a loop or function stops,C,1,
+F06,computer_science,cs_t3_q1,Functions and Repeats,knowing when a loop or function stops,D,0,assumed it stops on its own; nothing in it checks whether to stop
+F06,computer_science,cs_t3_q2,Functions and Repeats,knowing when a loop or function stops,D,1,
+F06,computer_science,cs_t3_q3,Functions and Repeats,understanding what a variable holds,C,1,
+F06,computer_science,cs_t3_q4,Functions and Repeats,backing up a claim with evidence,B,1,
+F06,computer_science,cs_t4_q1,Storing Things,understanding what a variable holds,A,0,assumed a restriction that does not exist
+F06,computer_science,cs_t4_q2,Storing Things,understanding what a variable holds,C,1,
+F06,computer_science,cs_t4_q3,Storing Things,picking the right data structure,B,1,
+F06,computer_science,cs_t4_q4,Storing Things,picking the right data structure,A,1,
+F06,computer_science,cs_t5_q1,Getting It Right,backing up a claim with evidence,C,1,
+F06,computer_science,cs_t5_q2,Getting It Right,backing up a claim with evidence,B,1,
+F06,computer_science,cs_t5_q3,Getting It Right,working out how long code takes,C,0,looked at text the computer never runs
+F06,computer_science,cs_t5_q4,Getting It Right,knowing when a loop or function stops,A,0,attributed a logic problem to hardware
+F07,robotics,rb_t1_q1,How It Moves,working out where the robot ends up,A,1,
+F07,robotics,rb_t1_q2,How It Moves,working out where the robot ends up,A,0,treated a solvable problem as having no answer
+F07,robotics,rb_t1_q3,How It Moves,combining movements in the right order,C,1,
+F07,robotics,rb_t1_q4,How It Moves,combining movements in the right order,C,0,proposed an action unrelated to the coordinate question
+F07,robotics,rb_t2_q1,Keeping Steady,matching a fix to what went wrong,D,1,
+F07,robotics,rb_t2_q2,Keeping Steady,matching a fix to what went wrong,C,1,
+F07,robotics,rb_t2_q3,Keeping Steady,backing a claim with a measurement,C,0,assumed timing does not matter to a feedback loop
+F07,robotics,rb_t2_q4,Keeping Steady,backing a claim with a measurement,A,1,
+F07,robotics,rb_t3_q1,Knowing Where It Is,choosing a method for the job,C,1,
+F07,robotics,rb_t3_q2,Knowing Where It Is,backing a claim with a measurement,B,1,
+F07,robotics,rb_t3_q3,Knowing Where It Is,working out where the robot ends up,A,1,
+F07,robotics,rb_t3_q4,Knowing Where It Is,backing a claim with a measurement,B,0,named a property of the map rather than of the estimate
+F07,robotics,rb_t4_q1,Finding a Path,choosing a method for the job,B,1,
+F07,robotics,rb_t4_q2,Finding a Path,choosing a method for the job,A,1,
+F07,robotics,rb_t4_q3,Finding a Path,accounting for weight and force,D,1,
+F07,robotics,rb_t4_q4,Finding a Path,combining movements in the right order,C,1,
+F07,robotics,rb_t5_q1,Weight and Force,accounting for weight and force,A,1,
+F07,robotics,rb_t5_q2,Weight and Force,matching a fix to what went wrong,D,1,
+F07,robotics,rb_t5_q3,Weight and Force,accounting for weight and force,C,1,
+F07,robotics,rb_t5_q4,Weight and Force,backing a claim with a measurement,C,0,discarded the measurement that revealed the gap
+F08,computer_science,cs_t1_q1,How Code Runs,working out how long code takes,C,1,
+F08,computer_science,cs_t1_q2,How Code Runs,working out how long code takes,B,1,
+F08,computer_science,cs_t1_q3,How Code Runs,backing up a claim with evidence,A,1,
+F08,computer_science,cs_t1_q4,How Code Runs,understanding what a variable holds,D,1,
+F08,computer_science,cs_t2_q1,Lists and Loops,working out how long code takes,B,1,
+F08,computer_science,cs_t2_q2,Lists and Loops,picking the right data structure,B,0,kept only the most recent item for a question about everything seen so far
+F08,computer_science,cs_t2_q3,Lists and Loops,picking the right data structure,D,1,
+F08,computer_science,cs_t2_q4,Lists and Loops,knowing when a loop or function stops,C,1,
+F08,computer_science,cs_t3_q1,Functions and Repeats,knowing when a loop or function stops,A,1,
+F08,computer_science,cs_t3_q2,Functions and Repeats,knowing when a loop or function stops,D,1,
+F08,computer_science,cs_t3_q3,Functions and Repeats,understanding what a variable holds,C,1,
+F08,computer_science,cs_t3_q4,Functions and Repeats,backing up a claim with evidence,C,0,read passing tests as evidence of failure
+F08,computer_science,cs_t4_q1,Storing Things,understanding what a variable holds,D,1,
+F08,computer_science,cs_t4_q2,Storing Things,understanding what a variable holds,A,0,removed the data instead of duplicating it
+F08,computer_science,cs_t4_q3,Storing Things,picking the right data structure,B,1,
+F08,computer_science,cs_t4_q4,Storing Things,picking the right data structure,A,1,
+F08,computer_science,cs_t5_q1,Getting It Right,backing up a claim with evidence,C,1,
+F08,computer_science,cs_t5_q2,Getting It Right,backing up a claim with evidence,B,1,
+F08,computer_science,cs_t5_q3,Getting It Right,working out how long code takes,C,0,looked at text the computer never runs
+F08,computer_science,cs_t5_q4,Getting It Right,knowing when a loop or function stops,D,1,
