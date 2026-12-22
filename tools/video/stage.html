@@ -1,173 +1,365 @@
 <!doctype html><meta charset="utf-8">
 <style>
-:root{--bg:#0d1517;--ink:#1f2a2e;--paper:#f6f5f0;--teal:#2fb59e;--red:#e5604a;--amber:#f0b43c;--muted:#8fa3a8}
+/* A teacher's mark book: white paper, black ink, grey rules, sharp corners.
+   Yellow means one thing only: a mistake that came back. */
+:root{--ink:#111;--soft:#555;--rule:#c4c4c4;--mark:#ffdb12}
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:#fff;font-family:"Segoe UI Variable Display","Segoe UI",sans-serif}
-.glow{position:absolute;width:1400px;height:1400px;border-radius:50%;filter:blur(40px)}
-.scene{position:absolute;inset:0;opacity:0}
-.abs{position:absolute}
-.center{position:absolute;left:0;right:0;text-align:center}
-.h1{font-size:104px;font-weight:700;letter-spacing:-2px;line-height:1.08}
-.h2{font-size:62px;font-weight:700;letter-spacing:-1px}
-.sub{font-size:36px;color:var(--muted)}
-.card{position:absolute;background:var(--paper);color:var(--ink);border-radius:28px;box-shadow:0 40px 100px #0008;padding:44px}
-.opt{height:74px;border:3px solid #d9e0dd;border-radius:14px;margin-top:18px;background:#fff;position:relative}
-.opt i{position:absolute;left:26px;top:27px;height:16px;border-radius:8px;background:#d5dcda}
-.opt.bad{border-color:var(--red);background:#fdeae6}
-.x{position:absolute;right:20px;top:2px;font-size:52px;color:var(--red);font-weight:800}
-.win{position:absolute;left:264px;top:206px;width:1392px;height:906px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 50px 120px #000a}
-.bar{height:36px;background:#e4e8e6;display:flex;gap:9px;align-items:center;padding-left:18px}
-.bar b{width:12px;height:12px;border-radius:50%;background:#b9c3c0}
-.view{position:relative;width:1392px;height:870px;overflow:hidden;background:#f1f4f1}
+body{width:1920px;height:1080px;overflow:hidden;background:#fff;color:var(--ink);font-family:"Atkinson Next";font-variant-numeric:tabular-nums}
+.scene{position:absolute;inset:0;display:none;transform-origin:50% 45%}
+.a{position:absolute;white-space:nowrap}
+.hd{position:absolute;left:96px;top:128px;font-size:92px;font-weight:800;letter-spacing:-1.8px;line-height:1.06;white-space:nowrap}
+.hd .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 0 12px;margin:0 .24em -12px 0}
+.hd .w i{display:inline-block;font-style:normal}
+.top{position:absolute;left:96px;right:96px;top:40px;height:64px;border-bottom:3px solid var(--ink)}
+.top b{position:absolute;left:0;top:2px;font-size:38px;font-weight:800}
+.tag{position:absolute;right:0;top:-4px;border:3px solid var(--ink);font-size:34px;font-weight:800;line-height:1;padding:11px 18px 9px;white-space:nowrap;background:#fff}
+.tag.solid{background:var(--ink);color:#fff}
+.line{position:absolute;background:var(--rule)}
+.line.ink{background:var(--ink)}
+.cell{position:absolute}
+.fill{position:absolute;inset:3px 3px;background:var(--mark);transform-origin:0 50%}
+.letter{position:absolute;left:0;right:0;text-align:center;font-weight:800;line-height:1}
+.word{position:absolute;left:0;right:0;text-align:center;font-weight:800;line-height:1}
+.note{font-size:40px;color:var(--soft)}
+.view{position:absolute;overflow:hidden;background:#fff;border:3px solid var(--ink)}
 .cam{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0}
 .cam img{position:absolute;left:0;top:0;width:1280px;height:800px}
-.hl{position:absolute;border:3px solid var(--amber);border-radius:10px;box-shadow:0 0 0 2000px #0d151733}
-.cursor{position:absolute;width:30px;height:42px;filter:drop-shadow(0 3px 5px #0006)}
-.ripple{position:absolute;border:4px solid var(--teal);border-radius:50%}
-.title{position:absolute;left:0;right:0;top:54px;text-align:center;font-size:56px;font-weight:700;letter-spacing:-1px}
-.tag{position:absolute;right:48px;top:150px;background:var(--amber);color:#2b1d00;font-weight:800;font-size:24px;padding:8px 20px;border-radius:99px;letter-spacing:1px;z-index:9}
-.foot{position:absolute;left:48px;bottom:30px;font-size:24px;color:#fff;background:#0d1517cc;padding:6px 16px;border-radius:8px;z-index:9}
-.dot{display:inline-block;width:28px;height:28px;border-radius:50%;background:#32454a;margin:0 4px 10px}
-.spin{width:54px;height:54px;border:6px solid #cfe6e0;border-top-color:var(--teal);border-radius:50%;margin:0 auto 20px}
-.stat{position:absolute;top:330px;width:540px;height:520px;border-radius:28px;background:#162326;text-align:center;padding:40px 30px}
-.big{font-size:118px;font-weight:800;letter-spacing:-4px}
+.ring{position:absolute;border-style:solid;border-color:var(--ink);opacity:0}
+.cursor{position:absolute;width:34px;height:48px;z-index:5}
+.press{position:absolute;border-style:solid;border-color:var(--ink);border-radius:50%;opacity:0}
 </style>
 <body>
-<div class="glow" id="g1" style="background:radial-gradient(circle,#2fb59e33,transparent 65%)"></div>
-<div class="glow" id="g2" style="background:radial-gradient(circle,#3b6ea533,transparent 65%)"></div>
 <div id="root"></div>
 <script>
-const cfg = window.CFG;   // {scenes:[{id,start,dur,vo}], meta, shots}
+const cfg = window.CFG;   // {scenes:[{id,start,dur,vo}], phr:{id:[phrase starts]}, meta, shots}
+const M = cfg.meta, S = Object.fromEntries(cfg.scenes.map(s => [s.id, s]));
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
-const out=x=>1-Math.pow(1-clamp(x),3);
-const pop=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const lerp=(a,b,p)=>a+(b-a)*p;
+const out=x=>1-Math.pow(1-clamp(x),3);
+const io=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
 const root=document.getElementById('root');
-const el=(html,parent=root)=>{const d=document.createElement('div');d.innerHTML=html;const e=d.firstElementChild;parent.append(e);return e};
-const rise=(e,t,at,dy=40,d=.6)=>{const p=out((t-at)/d);e.style.opacity=p;e.style.translate=`0 ${(1-p)*dy}px`};
-const img=n=>`${cfg.shots}/${n}.png`;
-const scenes={};
-const CURSOR='<svg class="cursor" viewBox="0 0 20 28"><path d="M1 1v22l6-5 4 9 4-2-4-8h8z" fill="#111" stroke="#fff" stroke-width="1.6"/></svg>';
+const el=(cls,css='',html='',parent=root)=>{const d=document.createElement('div');d.className=cls;d.style.cssText=css;d.innerHTML=html;parent.append(d);return d};
+const show=(e,on)=>e.style.visibility=on?'':'hidden';
+window.CUES=[];
+const cue=(id,t,kind)=>window.CUES.push([id,t,kind]);
+// scene time of the n-th spoken phrase
+const P=(id,n=0)=>S[id].vo+(cfg.phr[id][n]??cfg.phr[id].at(-1));
 
-// ---------- brand scenes
-function quizCard(x,y,w,label){const c=el(`<div class="card" style="left:${x}px;top:${y}px;width:${w}px">
- <div style="font-size:30px;font-weight:700;color:#5b6b70">${label}</div>
- ${[62,78,48,68].map((n,i)=>`<div class="opt"><i style="width:${n*(w/900)*.8}%"></i></div>`).join('')}</div>`,scenes.cur);
- return c}
+// ---------- pieces
+function topbar(s,label,solid){const t=el('top','','<b>Recall</b>',s);const g=el('tag'+(solid?' solid':''),'',label,t);
+ return {t,set:(x)=>{if(g.innerHTML!==x)g.innerHTML=x},brand:on=>show(t.firstElementChild,on)}}
+// headline whose words rise out of the line
+function head(s,text,at,until=1e9,css=''){
+ const h=el('hd',css,text.split(' ').map(w=>`<span class="w"><i>${w.replace(/_/g,' ')}</i></span>`).join(''),s);
+ const ws=[...h.querySelectorAll('i')];
+ return t=>{show(h,t>=at&&t<until);ws.forEach((w,i)=>w.style.translate=`0 ${(1-out((t-at-i*.06)/.32))*108}%`)}}
+function hline(s,x,y,w,ink,th=2){return el('line'+(ink?' ink':''),`left:${x}px;top:${y}px;width:${w}px;height:${th}px`,'',s)}
+function vline(s,x,y,h,ink,th=2){return el('line'+(ink?' ink':''),`left:${x}px;top:${y}px;height:${h}px;width:${th}px`,'',s)}
+const draw=(e,p,vert)=>{e.style.transformOrigin='0 0';e.style.scale=vert?`1 ${out(p)}`:`${out(p)} 1`};
+// a mark in the book: letter, boxed by the pen when wrong, with the word under it
+function mark(s,x,y,w,h,letter,right){
+ const c=el('cell',`left:${x}px;top:${y}px;width:${w}px;height:${h}px`,'',s);
+ const fill=el('fill','','',c);fill.style.scale='0 1';
+ const L=el('letter',`top:${h*.5-76}px;font-size:96px`,letter,c);
+ const bx=w/2-58,by=h*.5-88,len=4*116;
+ const svg=el('a',`left:0;top:0`,`<svg width="${w}" height="${h}" style="display:block"><rect x="${bx}" y="${by}" width="116" height="116" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="${len}" stroke-dashoffset="${len}"/></svg>`,c);
+ const rect=svg.querySelector('rect');
+ const W=el('word',`top:${h*.5+44}px;font-size:38px;font-weight:${right?800:400}`,right?'✓ Right':'Wrong',c);
+ return {c,set(t,at,hl=0){const p=t-at;show(c,p>=0);L.style.scale=lerp(1.5,1,out(p/.18));
+   rect.style.strokeDashoffset=right?len:len*(1-out((p-.1)/.3));rect.style.opacity=right?0:1;
+   W.style.opacity=clamp((p-.25)/.15);fill.style.scale=`${out(hl)} 1`}}}
 
-scenes.build={
- hook(s){
-  const c=quizCard(560,170,800,'Question 2 of 8'); const bad=c.querySelectorAll('.opt')[1];
-  const x=el('<div class="x">✕</div>',bad);
-  const w=el('<div class="center h1" style="top:790px">Wrong.</div>',s);
-  const f=el('<div class="center h1" style="top:915px;color:#8fa3a8">Then forgotten.</div>',s);
-  return t=>{rise(c,t,0);bad.classList.toggle('bad',t>.8);x.style.scale=pop((t-.8)/.35);x.style.opacity=t>.8?1:0;
-   rise(w,t,.85);rise(f,t,2.0);const k=ease((t-2.1)/1.1);c.style.opacity*=1-.85*k;c.style.filter=`blur(${k*14}px)`;c.style.scale=1-.06*k;x.style.filter=`blur(${k*6}px)`}},
- two(s){
-  const h=el('<div class="center h2" style="top:80px">Two very different students</div>',s);
-  const a=quizCard(200,210,700,'One slipped'), b=quizCard(1020,210,700,'One truly believes it');
-  const xs=[a,b].map(c=>{const o=c.querySelectorAll('.opt')[1];return [o,el('<div class="x">✕</div>',o)]});
-  const r=el('<div class="center h1" style="top:850px">Same red mark. <span style="color:#e5604a">Same advice.</span></div>',s);
-  return t=>{rise(h,t,0);rise(a,t,.2);rise(b,t,.9);xs.forEach(([o,x])=>{o.classList.toggle('bad',t>2.6);x.style.opacity=t>2.6?1:0;x.style.scale=pop((t-2.6)/.35)});rise(r,t,3.6)}},
- reveal(s){
-  const ring=el('<svg class="abs" style="left:660px;top:120px" width="600" height="600" viewBox="0 0 600 600"><circle cx="300" cy="300" r="270" fill="none" stroke="#2fb59e" stroke-width="10" stroke-linecap="round" transform="rotate(-90 300 300)"/></svg>',s);
-  const n=el('<div class="center h1" style="top:320px;font-size:170px">Recall</div>',s);
-  const g=el('<div class="center h2" style="top:790px">The quiz that remembers your last mistake.</div>',s);
-  const c=ring.querySelector('circle'),len=2*Math.PI*270;
-  return t=>{const p=ease(t/1.5);c.style.strokeDasharray=`${len*p*.86} ${len}`;n.style.opacity=out((t-.25)/.6);n.style.scale=lerp(.85,1,out((t-.25)/1.2));rise(g,t,1.3)}},
- again(s){
-  const tag=el('<div class="tag">DEMO: TIME IS SIMULATED</div>',s);
-  const w=[1,2,3,4].map(i=>el(`<div class="card" style="left:${250+(i-1)*370}px;top:330px;width:310px;height:330px;text-align:center"><div style="font-size:30px;color:#5b6b70;font-weight:700">WEEK</div><div style="font-size:170px;font-weight:800">${i}</div></div>`,s));
-  const h=el('<div class="center h1" style="top:770px">Three weeks later</div>',s);
-  return t=>{w.forEach((c,i)=>{rise(c,t,i*.28);const on=(i===0&&t<1.15)||(i===3&&t>=1.15);c.style.boxShadow=on?'0 0 0 8px #2fb59e,0 40px 100px #0008':'0 40px 100px #0008';c.style.filter=on?'none':'brightness(.6)'});rise(h,t,.9)}},
- checks(s){
-  const h=el('<div class="center h2" style="top:80px">The model writes. <span style="color:#2fb59e">Code checks.</span></div>',s);
-  const note=el('<div class="center sub" style="top:175px">An overclaim we caught in testing. The middle sitting had a different answer.</div>',s);
-  const a=el('<div class="card" style="left:260px;top:280px;width:1400px"><div style="font-size:26px;font-weight:700;color:#5b6b70">MODEL DRAFT</div><div style="font-size:42px;margin-top:14px">“You <mark style="background:none;color:inherit">consistently</mark> view sensor delay as giving the robot more time to think.”</div></div>',s);
-  const stamp=el('<div class="abs" style="left:1150px;top:445px;border:8px solid #e5604a;color:#e5604a;background:#fff;font-size:54px;font-weight:800;padding:6px 30px;border-radius:14px;rotate:-6deg">SENT BACK</div>',s);
-  const b=el('<div class="card" style="left:260px;top:620px;width:1400px;border-left:16px solid #2fb59e"><div style="font-size:26px;font-weight:700;color:#1f7a6b">ACCEPTED ✓</div><div style="font-size:42px;margin-top:14px">“You selected the same incorrect option in two separate sittings.”</div></div>',s);
-  const m=a.querySelector('mark');
-  return t=>{rise(h,t,0);rise(note,t,.3);rise(a,t,.6);m.style.background=t>1.8?'#fbd3cb':'none';stamp.style.opacity=t>2.4?1:0;stamp.style.scale=lerp(2.2,1,out((t-2.4)/.25));rise(b,t,3.5)}},
- real(s){
-  const tag=el('<div class="tag" style="background:#2fb59e;color:#052a23">REAL ANSWERS</div>',s);
-  const h=el('<div class="center h1" style="top:80px">31 real students</div>',s);
-  const sub=el('<div class="center sub" style="top:215px">Each sat the quiz once</div>',s);
-  const cards=[[200,'Robotics',7,17,'“The same calculation, run backwards”'],[1000,'Computer science',6,14,'“b = a makes a copy of a list”']].map(([x,d,n,of,q])=>{
-   const c=el(`<div class="abs" style="left:${x}px;top:330px;width:720px;height:640px;background:#162326;border-radius:28px;padding:44px;text-align:center"><div class="sub">${d}</div><div class="big" style="color:#e5604a">${n} of ${of}</div><div style="width:600px;margin:10px auto 30px">${Array.from({length:of},()=>'<span class="dot"></span>').join('')}</div><div style="font-size:38px;font-weight:600">${q}</div><div class="sub" style="font-size:28px;margin-top:14px">the same wrong idea</div></div>`,s);
-   return [c,n,c.querySelectorAll('.dot')]});
-  return t=>{rise(h,t,0);rise(sub,t,.3);cards.forEach(([c,n,d],i)=>{rise(c,t,.8+i*2.6);d.forEach((e,j)=>e.style.background=j<n&&t>1.4+i*2.6+j*.12?'#e5604a':'#32454a')})}},
- sim(s){
-  const tag=el('<div class="tag" style="top:40px;right:40px;font-size:34px">SIMULATION</div>',s);
-  const h=el('<div class="center h2" style="top:100px">Simulated later sittings</div>',s);
-  const sub=el('<div class="center sub" style="top:200px">Sitting 1 real · sittings 2 and 3 simulated · third sitting shown</div>',s);
-  const mk=(x,title,a,b,max,fmt)=>{const c=el(`<div class="stat" style="left:${x}px"><div style="font-size:30px;height:90px">${title}</div><svg width="480" height="330"></svg></div>`,s);
-   const svg=c.querySelector('svg');return p=>{svg.innerHTML=[[60,a,'#6d8389','Quiz report'],[270,b,'#2fb59e','Recall']].map(([bx,v,col,l])=>{const hh=190*v/max*p;return `<rect x="${bx}" y="${270-hh}" width="150" height="${hh}" rx="10" fill="${col}"/><text x="${bx+75}" y="${255-hh}" fill="#fff" font-size="44" font-weight="800" text-anchor="middle">${fmt(v*p)}</text><text x="${bx+75}" y="312" fill="#8fa3a8" font-size="26" text-anchor="middle">${l}</text>`}).join('')}};
-  const cards=[mk(105,'Slips wrongly flagged,<br>per student',2.0,0.3,2.0,v=>v.toFixed(1)),mk(690,'Flags that were<br>still-held mistakes',34,74,100,v=>Math.round(v)+'%'),mk(1275,'Still-held mistakes<br>found',100,91,100,v=>Math.round(v)+'%')];
-  const boxes=s.querySelectorAll('.stat');
-  const f=el('<div class="center" style="top:900px;font-size:32px">Half of real wrong answers treated as held, 30% fixed between sittings.<br><b style="color:#f0b43c">A best case that favours Recall. Not proof.</b></div>',s);
-  return t=>{rise(h,t,0);rise(sub,t,.2);cards.forEach((c,i)=>{const at=[1.6,3.4,4.2][i];rise(boxes[i],t,at-.8);c(out((t-at)/1.1))});rise(f,t,5.4)}},
- cta(s){
-  const n=el('<div class="center h1" style="top:130px;font-size:150px">Recall</div>',s);
-  const g=el('<div class="center h2" style="top:345px">No account. No key.</div>',s);
-  const u=el('<div class="center" style="top:480px"><span style="display:inline-block;background:#2fb59e;color:#052a23;font-size:52px;font-weight:700;padding:18px 48px;border-radius:99px">hexraei.github.io/recall-agentathon</span></div>',s);
-  const nx=el('<div class="center sub" style="top:640px">Next: a real class, over a real term, judged against their teacher.</div>',s);
-  const tm=el('<div class="center" style="top:790px;font-size:34px;line-height:1.7">Team Mavericks · Navin V · Barathkumar M P · Jasper<br><span style="color:#8fa3a8">First prize, CEG ASTRA Agent-a-thon 2026 · ConstructEd 2026</span></div>',s);
-  return t=>{rise(n,t,0);rise(nx,t,.5);rise(g,t,2.2);rise(u,t,2.6);rise(tm,t,3.2)}},
-};
+const groups=[];
+const group=(ids,build)=>{const s=el('scene');const f=build(s);groups.push({s,f,start:S[ids[0]].start,end:S[ids.at(-1)].start+S[ids.at(-1)].dur})};
 
-// ---------- product scenes: real screenshots in a window with a camera
-function product(s,title,shots,opts={}){
- const h=el(`<div class="title">${title}</div>`,s);
- if(opts.tag) el(`<div class="tag">${opts.tag}</div>`,s);
- if(opts.foot) el(`<div class="foot">${opts.foot}</div>`,s);
- const w=el('<div class="win"><div class="bar"><b></b><b></b><b></b></div><div class="view"><div class="cam"></div></div></div>',s);
- const cam=w.querySelector('.cam');
- const ims=shots.map(n=>el(`<div><img src="${img(n)}"></div>`,cam).firstElementChild);
- const hl=el('<div class="hl" style="opacity:0"></div>',cam), rip=el('<div class="ripple" style="opacity:0"></div>',cam), cur=el('<div>'+CURSOR+'</div>',cam);
- return {h,w,cam,ims,hl,rip,cur}}
-// camera keyframes [t, centre x, centre y, zoom] in screenshot coordinates
-function camera(P,t,keys){let a=keys[0],b=keys[0];for(const k of keys){if(k[0]<=t)a=b=k;else{b=k;break}}
- const p=a===b?0:ease((t-a[0])/(b[0]-a[0]));const z=lerp(a[3],b[3],p)*1.0875;let x=696-lerp(a[1],b[1],p)*z,y=435-lerp(a[2],b[2],p)*z;
- x=clamp(x,1392-1280*z,0);y=clamp(y,870-800*z,0);P.cam.style.transform=`translate(${x}px,${y}px) scale(${z})`}
-const mid=r=>[r.x+r.width/2,r.y+r.height/2];
-function show(P,i){P.ims.forEach((m,j)=>m.style.opacity=j<=i?1:0)}
-function pointer(P,t,from,to,t0,t1,click){const p=ease((t-t0)/(t1-t0));const c=P.cur.firstElementChild;c.style.left=lerp(from[0],to[0],p)+'px';c.style.top=lerp(from[1],to[1],p)+'px';c.style.opacity=t>=t0-.1&&t<click+.8?1:0;
- const q=(t-click)/.5;const r=12+50*q;Object.assign(P.rip.style,{opacity:q>0&&q<1?1-q:0,left:to[0]-r+'px',top:to[1]-r+'px',width:2*r+'px',height:2*r+'px'})}
-function box(P,r,a,pad=8){Object.assign(P.hl.style,{left:r.x-pad+'px',top:r.y-pad+'px',width:r.width+2*pad+'px',height:r.height+2*pad+'px',opacity:a})}
-const M=cfg.meta;
+// ================= 1. two students, one red mark, then forgotten
+group(['hook','two','problem'],s=>{
+ const two=S.two.start-S.hook.start, pr=S.problem.start-S.hook.start;
+ const T=(id,n)=>S[id].start-S.hook.start+P(id,n);
+ const bar=topbar(s,'Illustration');bar.brand(false);
+ const heads=[head(s,'Two students. Same wrong answer.',0,two),
+  head(s,'One slipped. One believes it.',two,pr),
+  head(s,'A quiz can’t tell them apart.',pr,T('problem',1)),
+  head(s,'Both get the same mark.',T('problem',1),T('problem',2)),
+  head(s,'Both are told to revise.',T('problem',2),T('problem',3)),
+  head(s,'Next week, the quiz has forgotten.',T('problem',3))];
+ const X=96,Y=330,W=1728,RH=280,c1=420,c2=360;
+ const rules=[hline(s,X,Y,W,true,4),hline(s,X,Y+90,W,true),hline(s,X,Y+90+RH,W),hline(s,X,Y+90+2*RH,W,true)];
+ const vs=[vline(s,X+c1,Y,90+2*RH),vline(s,X+c1+c2,Y,90+2*RH,true)];
+ el('a',`left:${X}px;top:${Y+24}px;font-size:38px;font-weight:800`,'Student',s);
+ el('a',`left:${X+c1}px;width:${c2}px;text-align:center;top:${Y+24}px;font-size:38px;font-weight:800`,'This week',s);
+ const colName=el('a',`left:${X+c1+c2+44}px;top:${Y+24}px;font-size:38px;font-weight:800`,'',s);
+ const rows=[0,1].map(i=>{const y=Y+90+i*RH;
+  el('a',`left:${X}px;top:${y+RH/2-40}px;font-size:58px;font-weight:700`,`Student ${i+1}`,s);
+  return {m:mark(s,X+c1,y,c2,RH,'B',false),
+   why:el('a',`left:${X+c1+c2+44}px;top:${y+RH/2-70}px;font-size:56px;line-height:1.25`,i?'<b>Believes B is right.</b><br><span class="note" style="font-size:46px">Will pick it again.</span>':'<b>Slipped.</b><br><span class="note" style="font-size:46px">Knows the right answer.</span>',s),
+   fb:el('a',`left:${X+c1+c2+44}px;top:${y+RH/2-42}px;font-size:66px;font-weight:700`,'',s),
+   wipe:el('a',`left:${X+c1+3}px;top:${y+3}px;height:${RH-5}px;background:#fff;width:0`,'',s)}});
+ cue('hook',.55,'pen');cue('hook',1.0,'pen');cue('two',P('two',0),'tick');cue('two',P('two',1),'tick');
+ cue('problem',P('problem',1),'thud');cue('problem',P('problem',2),'thud');cue('problem',P('problem',3),'wipe');
+ return t=>{
+  heads.forEach(h=>h(t));rules.forEach((r,i)=>draw(r,(t-i*.06)/.45));vs.forEach(v=>draw(v,(t-.15)/.45,true));
+  const gone=out((t-T('problem',3)-.25)/.9);
+  colName.textContent=t<two?'':t<T('problem',1)-0?(t<pr?'What happened':'The quiz sees'):t<T('problem',3)?'The quiz says':'The quiz remembers';
+  rows.forEach((r,i)=>{r.m.set(t,.55+i*.45);
+   const at=T('two',i);show(r.why,t>=at&&t<pr);r.why.style.translate=`${(1-out((t-at)/.3))*60}px 0`;
+   let say='';if(t>=pr)say=t<T('problem',1)?'One wrong answer.':t<T('problem',2)?'✕  Wrong':t<T('problem',3)?'Revise this topic.':gone>.9?'Nothing.':'';
+   r.fb.textContent=say;show(r.fb,!!say);r.fb.style.color=say==='Nothing.'?'#777':'#111';
+   r.wipe.style.width=(c2-4)*gone+'px'})}
+});
 
-scenes.build.first=s=>{const P=product(s,'One sitting is only a <span style="color:#f0b43c">first signal</span>',['q_one','q_one_picked','report1']);
- const o=mid(M.q_one.opt), tgt=[o[0]-190,o[1]];
- return t=>{rise(P.h,t,0);rise(P.w,t,0,60);show(P,t<2.4?0:t<3.3?1:2);
-  camera(P,t,[[0,640,300,1],[1.2,640,300,1.06],[2.4,560,260,1.25],[3.3,560,260,1.25],[3.31,640,330,1.0],[5,640,330,1.02],[6.5,640,262,1.48],[10,640,262,1.54]]);
-  pointer(P,t,[1000,620],tgt,.8,2.2,2.4);box(P,M.report1.finding,out((t-6)/.6)*(t>3.3))}};
-scenes.build.recur=s=>{const P=product(s,'Same wrong answer, twice. <span style="color:#e5604a">With the proof.</span>',['q_two','q_two_picked','report2'],{tag:'DEMO: “3 WEEKS LATER”'});
- const o=mid(M.q_two.opt), tgt=[o[0]-190,o[1]];
- return t=>{rise(P.h,t,0);show(P,t<1.3?0:t<1.9?1:2);P.w.style.opacity=1;
-  camera(P,t,[[0,560,260,1.2],[1.9,560,260,1.25],[1.91,640,330,1.0],[2.6,640,330,1.02],[3.8,640,272,1.5],[8,640,272,1.56]]);
-  pointer(P,t,[900,520],tgt,.2,1.1,1.3);box(P,t<4.6?M.report2.finding:M.report2.cite,t>1.9?out((t-3.4)/.5):0,6)}};
-scenes.build.teacher=s=>{const P=product(s,'The <span style="color:#2fb59e">teacher decides</span> before the student is told',['report2','confirmed']);
- const c=mid(M.report2.confirm);
- return t=>{P.h.style.opacity=out(t/.5);show(P,t<1.7?0:1);camera(P,t,[[0,640,272,1.56],[.8,560,300,1.6],[5,590,300,1.68]]);
-  pointer(P,t,[760,420],c,.3,1.5,1.7);box(P,M.confirmed.status,out((t-2)/.5),6)}};
-scenes.build.live=s=>{const P=product(s,'A language model writes the report, <span style="color:#2fb59e">live</span>',['live_before','live_after'],{tag:'SIMULATED TIMELINE',foot:'A real model call, captured from the demo. Waiting time trimmed.'});
- const c=mid(M.live_before.btn);
- const wait=el('<div class="abs" style="left:440px;top:300px;width:400px;background:#fff;color:#1f2a2e;border-radius:18px;padding:30px;text-align:center;box-shadow:0 30px 70px #0007;font-size:24px"><div class="spin"></div>Asking the live model…</div>',P.cam);
- return t=>{rise(P.h,t,0);const L=3.0;show(P,t<L?0:1);
-  camera(P,t,[[0,420,c[1],1.2],[1.4,c[0]+180,c[1],1.5],[L-.01,c[0]+180,c[1],1.5],[L,640,300,1.0],[4.2,640,300,1.04],[5.6,640,250,1.45],[12,640,330,1.45]]);
-  pointer(P,t,[700,c[1]-200],c,.3,1.4,1.6);wait.style.opacity=t>1.75&&t<L?1:0;wait.querySelector('.spin').style.rotate=t*400+'deg';
-  box(P,M.live_after.source,t>L?out((t-5.4)/.5)*(t<8):0,6)}};
+// ================= 2. Recall: the same two students, with a memory
+group(['reveal'],s=>{
+ const bar=topbar(s,'Illustration');bar.brand(false);
+ const name=head(s,'Recall',0,P('reveal',1),'top:330px;font-size:330px;letter-spacing:-9px');
+ const sub=head(s,'A quiz with a memory.',.55,P('reveal',1),'top:720px;font-size:120px');
+ const h2=head(s,'It keeps every answer.',P('reveal',1),P('reveal',2));
+ const h3=head(s,'And watches for it coming back.',P('reveal',2));
+ const sweep=el('a','left:96px;top:700px;height:10px;background:#111','',s);
+ const book=el('a','left:0;top:0','',s);
+ const X=96,Y=330,c1=420,c2=330,RH=280,W=1728;
+ [[Y,true,4],[Y+90,true,2],[Y+90+RH,false,2],[Y+90+2*RH,true,2]].forEach(a=>hline(book,X,a[0],W,a[1],a[2]));
+ vline(book,X+c1,Y,90+2*RH);vline(book,X+c1+c2,Y,90+2*RH);vline(book,X+c1+2*c2,Y,90+2*RH,true);
+ [['Student',X,'left'],['Attempt 1',X+c1,'center'],['Attempt 2',X+c1+c2,'center'],['Recall says',X+c1+2*c2+44,'left']].forEach(([a,x,al])=>
+  el('a',`left:${x}px;width:${al==='center'?c2:420}px;text-align:${al};top:${Y+24}px;font-size:38px;font-weight:800`,a,book));
+ const rows=[0,1].map(i=>{const y=Y+90+i*RH;
+  el('a',`left:${X}px;top:${y+RH/2-40}px;font-size:58px;font-weight:700`,`Student ${i+1}`,book);
+  return {a:mark(book,X+c1,y,c2,RH,'B',false),b:mark(book,X+c1+c2,y,c2,RH,i?'B':'D',!i),
+   say:el('a',`left:${X+c1+2*c2+44}px;top:${y+RH/2-64}px;font-size:54px;line-height:1.2;font-weight:800`,i?'Same mistake<br>again':'Fixed.<br><span style="font-weight:400">Left alone.</span>',book)}});
+ const k=P('reveal',1),w=P('reveal',2);
+ cue('reveal',0,'thud');cue('reveal',k+.1,'pen');cue('reveal',k+.55,'pen');cue('reveal',w+.3,'hl');
+ return t=>{name(t);sub(t);h2(t);h3(t);
+  show(sweep,t<k);sweep.style.width=1728*io((t-.7)/.8)+'px';sweep.style.top='900px';
+  show(book,t>=k);
+  rows.forEach((r,i)=>{r.a.set(t,k+.1+i*.15,i?(t-w-.3)/.35:0);r.b.set(t,k+.6+i*.15,i?(t-w-.6)/.35:0);
+   const at=i?w+.9:w+1.3;show(r.say,t>=at);r.say.style.translate=`${(1-out((t-at)/.3))*50}px 0`})}
+});
 
-const built={};
-for(const sc of cfg.scenes){const s=el('<div class="scene"></div>');scenes.cur=s;built[sc.id]={s,f:scenes.build[sc.id](s),...sc}}
+// ---------- the real app: screenshots under a camera
+function app(s,box,names){
+ const v=el('view',`left:${box[0]}px;top:${box[1]}px;width:${box[2]}px;height:${box[3]}px`,'',s);
+ const cam=el('cam','','',v);
+ const ims=names.map(n=>{const i=document.createElement('img');i.src=`${cfg.shots}/${n}.png`;cam.append(i);return i});
+ const rings=[];
+ const cur=el('cursor','','<svg width="34" height="48" viewBox="0 0 20 28"><path d="M1 1v22l6-5 4 9 4-2-4-8h8z" fill="#111" stroke="#fff" stroke-width="1.6"/></svg>',s);
+ const press=el('press','','',s);
+ show(cur,false);
+ const A={z:1,x:0,y:0,
+  image(i){ims.forEach((m,j)=>m.style.opacity=j===i?1:0)},
+  // keys [t, centre x, centre y, zoom] in screenshot pixels; a repeated t is a cut
+  camera(t,keys){let a=keys[0],b=keys[0];for(const k of keys){if(k[0]<=t)a=b=k;else{b=k;break}}
+   const p=a===b?0:io((t-a[0])/(b[0]-a[0]));const z=lerp(a[3],b[3],p),W=box[2]-6,H=box[3]-6;
+   A.z=z;A.x=clamp(W/2-lerp(a[1],b[1],p)*z,Math.min(0,W-1280*z),0);A.y=clamp(H/2-lerp(a[2],b[2],p)*z,H-800*z,0);
+   cam.style.transform=`translate(${A.x}px,${A.y}px) scale(${z})`},
+  screen:(x,y)=>[box[0]+3+A.x+x*A.z,box[1]+3+A.y+y*A.z],
+  ring(i,r,p,pad=6,th=6,dashed=false){const e=rings[i]||(rings[i]=el('ring','','',cam));
+   Object.assign(e.style,{left:r.x-pad+'px',top:r.y-pad+'px',width:r.width+2*pad+'px',height:r.height+2*pad+'px',opacity:p>0?1:0,borderWidth:th/A.z+'px',borderStyle:dashed?'dashed':'solid',
+    clipPath:`inset(-20px ${(1-out(p))*100}% -20px -20px)`})},
+  // pointer travels (in screenshot pixels) and clicks at time c
+  click(t,from,to,t0,c){const p=io((t-t0)/(c-t0-.12));const [x,y]=A.screen(lerp(from[0],to[0],p),lerp(from[1],to[1],p));
+   show(cur,t>=t0&&t<c+.35);cur.style.left=x+'px';cur.style.top=y+'px';
+   const q=(t-c)/.35,r=14+56*out(q),[tx,ty]=A.screen(...to);
+   Object.assign(press.style,{opacity:q>0&&q<1?1-q:0,left:tx-r+'px',top:ty-r+'px',width:2*r+'px',height:2*r+'px',borderWidth:'6px'})}};
+ return A}
+const at=(r,fx=.5,fy=.5)=>[r.x+r.width*fx,r.y+r.height*fy];
+const foot=(s,html,css='')=>el('a','left:96px;top:1008px;font-size:38px;color:#444;'+css,html,s);
+
+// ================= 3. what a wrong option means
+group(['question'],s=>{
+ topbar(s,'Screen from the demo');
+ const h1=head(s,'One robotics question.',0,P('question',1));
+ const h2=head(s,'Each wrong option means something.',P('question',1));
+ const A=app(s,[96,300,1240,744],['q_one']);
+ const o=M.q_one.opt, k=P('question',1);
+ const notes=[['A','Thinks there is no answer'],['B','Thinks you just run the maths backwards'],['C','Thinks this direction is the easier one'],['D','✓ The right answer']].map(([l,x],i)=>{
+  const ln=hline(s,1336,0,44,true,3);const n=el('a',`left:1400px;width:424px;white-space:normal;font-size:40px;line-height:1.12;font-weight:${i<3?700:800}`,x,s);return {ln,n,i}});
+ notes.forEach((_,i)=>cue('question',k+.15+i*.45,'tick'));
+ return t=>{h1(t);h2(t);A.image(0);
+  A.camera(t,[[0,333,320,2.0],[k-.3,333,322,2.0],[9,335,326,2.02]]);
+  notes.forEach(({ln,n,i})=>{const a=k+.15+i*.45,y=A.screen(0,o.y+30+(i-1)*o.height)[1];
+   show(n,t>=a);show(ln,t>=a);n.style.top=y-n.offsetHeight/2+'px';ln.style.top=y-1+'px';draw(ln,(t-a)/.25);
+   n.style.translate=`${(1-out((t-a)/.3))*40}px 0`})}
+});
+
+// ================= 4. once is not a claim
+group(['once'],s=>{
+ const bar=topbar(s,'Screen from the demo');
+ const h1=head(s,'Choose it once…',0,P('once',1));
+ const h2=head(s,'No claim. It could be a slip.',P('once',1));
+ const A=app(s,[96,300,1728,744],['q_one','q_one_picked','report1']);
+ const o=M.q_one.opt,cl=.95,cut=1.55,f=M.report1.finding;
+ cue('once',cl,'click');
+ return t=>{h1(t);h2(t);A.image(t<cl?0:t<cut?1:2);
+  A.camera(t,[[0,420,425,2.14],[cut,421,425,2.15],[cut,424,426,2.22],[9,424,426,2.25]]);
+  A.click(t,[640,460],at(o,.55),.15,cl);
+  A.ring(0,{x:f.x+92,y:f.y+32,width:300,height:36},t<cut?0:(t-P('once',1))/.4,4)}
+});
+
+// ================= 5. three weeks later
+group(['again'],s=>{
+ topbar(s,'Simulated: the demo skips the time');
+ const h=head(s,'Three weeks later.',0,1e9,'font-size:150px;top:136px;letter-spacing:-4px');
+ const strip=el('a','left:0;top:0','',s);
+ const X=96,Y=390,cw=432;
+ hline(strip,X,Y,1728,true,4);hline(strip,X,Y+100,1728,true);hline(strip,X,Y+500,1728,true);
+ const weeks=[0,1,2,3].map(i=>{vline(strip,X+i*cw,Y,500);el('a',`left:${X+i*cw}px;width:${cw}px;text-align:center;top:${Y+22}px;font-size:46px;font-weight:800`,`Week ${i+1}`,strip);
+  return el('a',`left:${X+i*cw+3}px;top:${Y+103}px;height:396px;background:#111;width:${cw-5}px;transform-origin:0 0`,'',strip)});
+ vline(strip,X+4*cw-2,Y,500);
+ const m1=mark(strip,X,Y+100,cw,400,'B',false);
+ const q=el('letter',`left:${X+3*cw}px;width:${cw}px;right:auto;top:${Y+220}px;font-size:150px`,'?',strip);
+ const cut=Math.max(1.6,P('again',1)+.45);
+ const A=app(s,[96,330,1728,714],['q_two','q_two_picked']);
+ const o=M.q_two.opt,cl=cut+.75,view=s.querySelector('.view');
+ [0,1,2].forEach(i=>cue('again',.3+i*.3,'tick'));cue('again',cl,'click');
+ return t=>{h(t);show(strip,t<cut);show(view,t>=cut);
+  m1.set(t,0);if(t>=cut)show(m1.c,false);
+  weeks.forEach((w,i)=>{const p=i===1||i===2;w.style.background=p?'#e9e9e9':'none';w.style.scale=`${p?out((t-.3-(i-1)*.3)/.25):0} 1`});
+  show(q,t>.95&&t<cut);q.style.scale=lerp(1.5,1,out((t-.95)/.2));
+  if(t<cut){A.image(0);A.camera(0,[[0,420,390,2]]);A.click(-1,[0,0],[0,0],0,.5);return}
+  A.image(t<cl?0:1);A.camera(t,[[cut,420,463,2.04],[9,421,463,2.05]]);A.click(t,[650,490],at(o,.55),cut+.05,cl)}
+});
+
+// ================= 6. it came back
+group(['recur'],s=>{
+ topbar(s,'Demo answers · time simulated');
+ const a=P('recur',1),b=P('recur',2);
+ const h1=head(s,'Same wrong answer.',0,a);
+ const h2=head(s,'Flagged, with both attempts as proof.',a,b);
+ const h3=head(s,'A fixed mistake is left alone.',b);
+ const A=app(s,[96,300,1728,744],['report2']);
+ const c=M.report2.cite,x=M.report2.fixed,view=s.querySelector('.view');
+ const big=el('a','left:0;top:0','',s);
+ [[330,true,4],[430,true,2],[930,true,2]].forEach(r=>hline(big,96,r[0],1728,r[1],r[2]));
+ [96,960,1822].forEach(v=>vline(big,v,330,600,v===960));
+ ['Week 1','Week 4'].forEach((w,i)=>el('a',`left:${96+i*864}px;width:864px;text-align:center;top:352px;font-size:46px;font-weight:800`,w,big));
+ const m1=mark(big,98,432,862,496,'B',false),m2=mark(big,962,432,860,496,'B',false);
+ cue('recur',.1,'pen');cue('recur',.5,'hl');cue('recur',a+1.1,'pen');cue('recur',b+.5,'pen');
+ return t=>{h1(t);h2(t);h3(t);A.image(0);show(big,t<a);show(view,t>=a);m1.set(t,0,(t-.5)/.35);m2.set(t,.1,(t-.75)/.35);
+  A.camera(t,[[0,512,484,1.66],[12,512,484,1.675]]);
+  A.ring(0,c,t<b?(t-a-1.1)/.5:0,6);
+  A.ring(1,{x:x.x+2,y:x.y+3,width:930,height:x.height-6},(t-b-.55)/.5,0)}
+});
+
+// ================= 7. the teacher
+group(['teacher'],s=>{
+ topbar(s,'Demo · time simulated');
+ const h1=head(s,'A teacher decides first.',0);
+ const A=app(s,[96,300,1728,744],['report2','confirmed']);
+ const c=M.report2.confirm,st=M.confirmed.status,cl=Math.max(1.35,P('teacher',1)-.15);
+ cue('teacher',cl,'click');cue('teacher',cl+.15,'thud');
+ return t=>{h1(t);A.image(t<cl+.12?0:1);
+  A.camera(t,[[0,475,454,1.94],[cl+.12,475,454,1.95],[cl+.12,472,446,2.02],[9,472,446,2.03]]);
+  A.click(t,[640,540],at(c),.3,cl);
+  A.ring(0,{x:st.x-4,y:st.y-1,width:330,height:st.height+2},(t-cl-.45)/.4,3)}
+});
+
+// ================= 8. the model writes, code checks
+group(['ai'],s=>{
+ const bar=topbar(s,'Simulated student',true);
+ const b=P('ai',1);
+ const h1=head(s,'An AI writes the report.',0,b);
+ const h2=head(s,'Code checks it against the answers.',b);
+ const A=app(s,[96,290,1728,648],['live_before','live_after']);
+ const btn=M.live_before.btn,cl=.8,cut=1.65,src=M.live_after.source,cm=M.live_after.claim,ci=M.live_after.cite;
+ const wait=el('a','left:610px;top:590px;width:700px;text-align:center;background:#111;color:#fff;font-size:44px;font-weight:700;padding:26px 0 8px','Waiting for the model…<div style="height:10px;background:#fff;margin:22px 40px 14px;transform-origin:0 0"></div>',s);
+ const key=el('a','left:96px;top:950px;font-size:38px;font-weight:700','<span style="display:inline-block;width:70px;height:30px;border:6px solid #111;margin-right:16px"></span>Written by the AI<span style="display:inline-block;width:70px;height:30px;border:5px dashed #111;margin:0 16px 0 70px"></span>Added by code, from the stored answers',s);
+ foot(s,'A real model call, captured from the demo. Waiting time trimmed.');
+ cue('ai',cl,'click');cue('ai',cut,'tick');cue('ai',b+.35,'pen');cue('ai',b+.95,'pen');
+ return t=>{h1(t);h2(t);A.image(t<cut?0:1);
+  A.camera(t,[[0,494,200,1.9],[cut,494,200,1.9],[b-.55,494,205,1.9],[b+.05,638,522,1.73],[12,638,522,1.735]]);
+  A.click(t,[360,240],at(btn),.1,cl);
+  show(wait,t>cl+.15&&t<cut);wait.lastElementChild.style.scale=`${clamp((t-cl)/(cut-cl))} 1`;
+  A.ring(0,{x:src.x,y:src.y,width:538,height:src.height},t>=cut&&t<b-.55?(t-cut-.2)/.45:0,4,5);
+  A.ring(1,cm,t>b?(t-b-.3)/.5:0,6,6);A.ring(2,{x:ci.x,y:ci.y+1,width:405,height:ci.height},t>b?(t-b-.9)/.45:0,4,5,true);
+  show(key,t>b+.5)}
+});
+
+// ================= 9. real answers
+group(['real'],s=>{
+ topbar(s,'Real answers',true);
+ const a=P('real',1),b=P('real',2);
+ const h1=head(s,'31 students have taken the quiz once.',0,a);
+ const h2=head(s,'In robotics, 17 of them.',a,b);
+ const h3=head(s,'7 of 17 picked the same wrong idea.',b);
+ // 17 robotics answers to the question shown earlier, then 14 computer science students
+ const letters=['B','D','D','B','D','B','D','C','D','B','D','B','D','B','D','B','D'];
+ const q=el('a','left:96px;top:300px;font-size:44px;line-height:1.3','“Finding joint angles for a hand position is usually:”',s);
+ const cells=[...letters,...Array(14).fill('')].map((l,i)=>{const rob=i<17,k=rob?i:i-17;
+  const x=96+(k%9)*192,y=rob?390+Math.floor(k/9)*190:850+Math.floor(k/9)*108;
+  const c=el('cell',`left:${x}px;top:${y}px;width:194px;height:${rob?192:110}px;border:2px solid #111`,'',s);
+  const L=el('letter','top:28px;font-size:100px','',c),W=el('word','top:138px;font-size:32px','',c);return {c,L,W,l,i,rob}});
+ const lab=[el('a','left:96px;top:318px;font-size:44px;font-weight:700','Robotics: 17',s),el('a','left:96px;top:788px;font-size:44px;font-weight:700','Computer science: 14',s)];
+ const say=el('a','left:96px;top:800px;font-size:66px;font-weight:800;line-height:1.2','B: “The same calculation, run backwards”<br><span style="font-weight:400;font-size:46px;color:#444">Real, but one attempt each: we can’t yet tell who would repeat it.</span>',s);
+ for(let i=0;i<8;i++)cue('real',.15+i*.14,'tick');cue('real',a,'wipe');cue('real',b+.35,'thud');
+ return t=>{h1(t);h2(t);h3(t);show(q,t>=a);
+  const move=io((t-a)/.4);
+  cells.forEach(({c,L,W,l,i,rob})=>{show(c,t>=.1+i*.035&&(rob||t<a+.12));
+   c.style.translate=`0 ${rob?0:move*40}px`;
+   const open=rob&&t>=a+.25+i*.025;L.textContent=open?l:'';W.textContent=open&&l==='D'?'✓ Right':'';
+   const hit=open&&l==='B'&&t>=b+.35+[0,3,5,9,11,13,15].indexOf(i)*.09;
+   c.style.background=hit?'#111':'#fff';c.style.color=hit?'#fff':open&&l!=='B'&&t>=b+.35?'#888':'#111'});
+  show(lab[0],t<a+.12);show(lab[1],t<a+.12);
+  show(say,t>=b+.9);say.style.translate=`0 ${(1-out((t-b-.9)/.3))*30}px`}
+});
+
+// ================= 10. the simulation
+group(['sim'],s=>{
+ topbar(s,'SIMULATION, not real students',true);
+ const a=P('sim',1),m=P('sim',3),n=P('sim',4),n2=P('sim',5),n3=P('sim',6);
+ const h1=head(s,'We simulated their later attempts.',0,a);
+ const h2=head(s,'Far fewer slips wrongly flagged.',a,m);
+ const h3=head(s,'But it missed about 1 in 10.',m,n);
+ const words=[['A simulation.',n,96],['A best case.',n2,0],['Not proof.',n3,0]].map(([x,at,l])=>head(s,x.replace(/ /g,'_'),at));
+ const hs=[...s.querySelectorAll('.hd')].slice(-3);
+ const X=96,Y=300,c1=720,c2=504;
+ [[Y,true,4],[Y+84,true,2],[Y+374,false,2],[Y+664,true,2]].forEach(r=>hline(s,X,r[0],1728,r[1],r[2]));
+ vline(s,X+c1,Y,664,true);vline(s,X+c1+c2,Y,664);
+ el('a',`left:${X+c1+36}px;top:${Y+18}px;font-size:40px;font-weight:800`,'Normal quiz',s);
+ el('a',`left:${X+c1+c2+36}px;top:${Y+18}px;font-size:40px;font-weight:800`,'Recall',s);
+ el('a',`left:${X}px;top:${Y+18}px;font-size:40px;color:#555`,'Third attempt',s);
+ const r1=el('a',`left:${X}px;top:${Y+160}px;font-size:54px;font-weight:700;line-height:1.2`,'Slips wrongly flagged,<br>per student',s);
+ const r2=el('a',`left:${X}px;top:${Y+450}px;font-size:54px;font-weight:700;line-height:1.2`,'Real misunderstandings<br>found',s);
+ // tally strokes: one stroke per wrongly flagged slip
+ const tally=(x,v,at)=>{const strokes=[];for(let i=0;i<Math.ceil(v);i++){const h=v<1?v:1;strokes.push(el('a',`left:${x+36+i*64}px;top:${Y+128+130*(1-h)}px;width:22px;height:${130*h}px;background:#111;transform-origin:0 100%`,'',s))}
+  const num=el('a',`left:${x+36+Math.ceil(v)*64+24}px;top:${Y+142}px;font-size:100px;font-weight:800;line-height:1`,v.toFixed(1),s);
+  return t=>{strokes.forEach((e,i)=>{show(e,t>=at+i*.25);e.style.scale=`1 ${out((t-at-i*.25)/.25)}`});show(num,t>=at+.2)}};
+ const boxes=(x,full,label,at)=>{const bs=[...Array(10)].map((_,i)=>el('a',`left:${x+36+(i%5)*66}px;top:${Y+404+Math.floor(i/5)*66}px;width:54px;height:54px;border:4px solid #111`,'',s));
+  const num=el('a',`left:${x+36}px;top:${Y+544}px;font-size:84px;font-weight:800;line-height:1`,label,s);
+  return t=>{bs.forEach((e,i)=>{show(e,t>=at);e.style.background=i<full&&t>=at+.15+i*.06?'#111':'#fff';if(i>=full)e.style.borderStyle=t>at+.9?'dashed':'solid'});show(num,t>=at+.6)}};
+ const q1=tally(X+c1,2.0,a+.9),k1=tally(X+c1+c2,0.3,P('sim',2));
+ const q2=boxes(X+c1,10,'100%',m+.3),k2=boxes(X+c1+c2,9,'91%',m+.8);
+ foot(s,'First attempt real (31 students). Later attempts simulated. Middle setting.');
+ cue('sim',a+.9,'pen');cue('sim',a+1.15,'pen');cue('sim',P('sim',2),'pen');cue('sim',m+.3,'tick');cue('sim',m+.8,'tick');
+ [n,n2,n3].forEach(x=>cue('sim',x,'thud'));
+ return t=>{h1(t);h2(t);h3(t);words.forEach(w=>w(t));
+  let x=96;hs.forEach((h,i)=>{h.style.left=x+'px';x+=(h.offsetWidth||[590,540,460][i])+26});
+  show(r1,t>=.5);show(r2,t>=.7);q1(t);k1(t);q2(t);k2(t)}
+});
+
+// ================= 11. close
+group(['close'],s=>{
+ const bar=topbar(s,'Illustration');bar.brand(false);
+ const a=P('close',1),b=P('close',2);
+ const h1=head(s,'Don’t just mark it wrong.',0,b,'top:170px;font-size:124px;letter-spacing:-3px');
+ const h2=head(s,'Remember it.',a,b,'top:340px;font-size:200px;letter-spacing:-6px');
+ const row=el('a','left:0;top:0','',s);
+ hline(row,96,640,1728,true,4);hline(row,96,940,1728,true);
+ ['Attempt 1','Attempt 2'].forEach((x,i)=>{vline(row,96+i*440,640,300);el('a',`left:${96+i*440}px;width:440px;text-align:center;top:654px;font-size:38px;font-weight:800`,x,row)});
+ vline(row,976,640,300,true);
+ const m1=mark(row,98,716,438,222,'B',false),m2=mark(row,538,716,438,222,'B',false);
+ const said=el('a','left:1030px;top:760px;font-size:80px;font-weight:800','Same mistake again',row);
+ const name=head(s,'Recall',b,1e9,'top:250px;font-size:340px;letter-spacing:-10px');
+ const sub=head(s,'A quiz with a memory.',b+.35,1e9,'top:650px;font-size:110px');
+ const by=el('a','left:96px;top:880px;width:1728px;border-top:4px solid #111;padding-top:30px;font-size:60px;font-weight:700','Built for ConstructEd 2026',s);
+ cue('close',.2,'pen');cue('close',a,'pen');cue('close',a+.35,'hl');cue('close',b,'thud');
+ return t=>{h1(t);h2(t);name(t);sub(t);show(row,t<b);show(bar.t,t<b);
+  if(t<b){m1.set(t,.2,(t-a-.35)/.3);m2.set(t,a,(t-a-.55)/.3);show(said,t>=a+.8)}else{m1.set(-1,0);m2.set(-1,0)}
+  show(by,t>=b+.8)}
+});
+
 window.render=T=>{
- document.getElementById('g1').style.transform=`translate(${-500+260*Math.sin(T/9)}px,${-650+160*Math.cos(T/7)}px)`;
- document.getElementById('g2').style.transform=`translate(${1100+220*Math.cos(T/11)}px,${250+180*Math.sin(T/8)}px)`;
- cfg.scenes.forEach((sc,i)=>{const b=built[sc.id],t=T-sc.start,on=t>=0&&t<sc.dur;
-  if(!on){b.s.style.opacity=0;b.s.style.visibility='hidden';return}
-  b.s.style.visibility='visible';const last=i===cfg.scenes.length-1;
-  b.s.style.opacity=Math.min(i===0?1:clamp(t/.25),last?1:clamp((sc.dur-t)/.22));
-  b.s.style.scale=lerp(1,1.015,t/sc.dur);b.f(t)});
+ for(const g of groups){const t=T-g.start,on=T>=g.start-1e-6&&T<g.end-1e-6;
+  g.s.style.display=on?'block':'none';if(!on)continue;
+  g.s.style.scale=1+.012*clamp(t/(g.end-g.start));g.f(t)}
 };
 </script>
