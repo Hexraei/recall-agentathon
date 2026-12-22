@@ -4,7 +4,7 @@ ConstructEd 2026 project write-up. Tracks: App/Software Development, Machine Lea
 
 Demo: https://hexraei.github.io/recall-agentathon/ (no account, no API key)
 Code: https://github.com/Hexraei/recall-agentathon
-Video: {{VIDEO_LINK}}
+Video: https://hexraei.github.io/recall-agentathon/media/recall-launch-take2.mp4
 
 ## The problem
 
