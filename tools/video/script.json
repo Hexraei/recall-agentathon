@@ -1,7 +1,7 @@
 [
  {"id":"hook",    "say":"Two students get the same question wrong."},
  {"id":"two",     "say":"One just slipped. The other really believes the wrong answer."},
- {"id":"problem", "say":"A quiz can't tell them apart. Both get a red mark. Both are told to revise. And by next week, the quiz has forgotten."},
+ {"id":"problem", "say":"A quiz can't tell them apart. Both get the same mark. Both are told to revise. And by next week, the quiz has forgotten."},
  {"id":"reveal",  "say":"Recall is a quiz with a memory. It keeps every answer, and watches for the same wrong answer coming back."},
  {"id":"question","say":"Take this robotics question. Each wrong option is written to reveal one particular misunderstanding."},
  {"id":"once",    "say":"Choose it once, and Recall makes no claim. It could easily be a slip."},
