@@ -11,7 +11,7 @@ const h = (tag, attrs = {}, ...kids) => {
     else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
     else if (v !== false && v != null) el.setAttribute(k, v);
   }
-  for (const kid of kids.flat()) if (kid != null) el.append(kid.nodeType ? kid : document.createTextNode(kid));
+  for (const kid of kids.flat(Infinity)) if (kid != null) el.append(kid.nodeType ? kid : document.createTextNode(kid));
   return el;
 };
 const one = (x) => Number(x).toFixed(1);
@@ -35,30 +35,83 @@ const correctKey = (q) => q.options.find((o) => o.correct).key;
 const optionOf = (q, k) => q.options.find((o) => o.key === k);
 const qById = (id) => BANK[state.dept].questions.find((q) => q.id === id);
 
-// ------------------------------------------------------------------ quiz app
-function renderQuiz() {
-  const root = $("#quiz-app");
-  root.innerHTML = "";
-  if (!state.dept) return root.append(chooseDept());
-  if (state.current) return root.append(askQuestion());
-  if (state.sittings.length === 1) return root.append(reportOne(), againButton());
-  if (state.sittings.length >= 2) return root.append(reportTwo());
-  root.append(chooseDept());
+// ------------------------------------------------------------------ the register
+// A mark is one answer in the book: the letter, and in words whether it was right.
+function mark(q, key, repeat = false) {
+  if (!key) return h("span", { class: "mark kept" }, "none");
+  const right = key === correctKey(q);
+  return h("span", { class: "mark " + (repeat ? "repeat" : right ? "right" : "wrong") },
+    h("b", {}, key), h("small", {}, right ? "right" : "wrong"));
+}
+const entry = (marks, body, cls = "") =>
+  h("div", { class: `entry ${cls}` }, h("div", { class: "marks" }, marks), h("div", { class: "body" }, body));
+const headRow = (cols, what) => entry(cols.map(([a, b]) => h("span", {}, a, b ? h("small", {}, b) : null)), what, "head");
+function register(cols, what, rows) {
+  const el = h("div", { class: "register" }, headRow(cols, what), rows);
+  el.style.setProperty("--n", cols.length);
+  return el;
+}
+const sentence = (s) => "You " + s.replace(/\.$/, "") + ".";
+
+function finding(kind, tag, marks, { q, text, cite, review }) {
+  return entry(marks, [
+    q ? h("p", { class: "q" }, q) : null,
+    h("div", { class: "tag" }, h("span", {}, tag)),
+    h("p", { class: "claim" }, text),
+    cite ? h("div", { class: "cite" }, cite) : null,
+    review || null,
+  ], `finding ${kind}`);
 }
 
-function chooseDept() {
+function reviewRow() {
+  const status = h("span", { class: "note", role: "status" }, "Waiting for the teacher. The student does not see this claim until it is confirmed.");
+  return h("div", { class: "review" },
+    h("span", { class: "who" }, "Teacher's step (demo)"),
+    h("button", { class: "btn small", onclick: () => { status.textContent = "Confirmed by the teacher. The student now sees this as a pattern."; } }, "Teacher: confirm"),
+    h("button", { class: "btn small", onclick: () => { status.textContent = "Rejected by the teacher. Recall drops the claim."; } }, "Teacher: reject"),
+    status);
+}
+
+// ------------------------------------------------------------------ quiz app
+const sittingCols = (n) => Array.from({ length: n }, (_, i) =>
+  [`Sitting ${i + 1}`, i ? "3 weeks on, simulated" : null]);
+
+function renderQuiz(moved = false) {
+  const root = $("#quiz-app");
+  root.replaceChildren();
+  const asking = state.dept && state.current;
+  const done = state.dept && !state.current && state.sittings.length;
+  $("#try").classList.toggle("start", !asking && !done);
+  if (asking) root.append(askQuestion());
+  else if (done && state.sittings.length === 1) root.append(reportOne());
+  else if (done) root.append(reportLater());
+  else root.append(chooser());
+  // after an answer, keep keyboard and screen reader users where the new content is
+  if (moved) {
+    const target = $("[data-focus]", root);
+    if (target) target.focus({ preventScroll: true });
+    if (done || (asking && root.getBoundingClientRect().top < 0)) scrollTo(0, 0);
+  }
+}
+
+function chooser() {
   const pick = (dept) => () => {
-    Object.assign(state, { dept, sittings: [], current: newSitting(dept) });
-    save(); renderQuiz();
+    Object.assign(state, { dept, sittings: [], current: null });
+    state.current = newSitting(dept);
+    save(); renderQuiz(true);
   };
-  return h("div", {},
-    h("p", {}, "Pick a subject. The questions are the ones the real students answered."),
-    h("div", { class: "tabs" },
-      h("button", { class: "btn" + (state.size === "short" ? " on" : ""), onclick: () => { state.size = "short"; save(); renderQuiz(); } }, "Short: 8 questions"),
-      h("button", { class: "btn" + (state.size === "full" ? " on" : ""), onclick: () => { state.size = "full"; save(); renderQuiz(); } }, "Full: 20 questions")),
-    h("div", { class: "cta" },
+  const size = (value, label) => h("button", {
+    class: "btn small", "aria-pressed": String(state.size === value),
+    onclick: () => { state.size = value; save(); renderQuiz(); $(`#quiz-app [aria-pressed="true"]`).focus(); },
+  }, label);
+  return h("div", { class: "chooser" },
+    h("h3", {}, "Try it as a student"),
+    h("p", {}, "Answer the quiz, then answer it again as if three weeks had passed. Get a few wrong on purpose, and repeat some of them."),
+    h("div", { class: "actions sizes", role: "group", "aria-label": "Quiz length" }, size("short", "Short: 8 questions"), size("full", "Full: 20 questions")),
+    h("div", { class: "actions" },
       h("button", { class: "btn primary", onclick: pick("robotics") }, "Robotics"),
-      h("button", { class: "btn primary", onclick: pick("computer_science") }, "Computer science")));
+      h("button", { class: "btn primary", onclick: pick("computer_science") }, "Computer science")),
+    h("p", { class: "note" }, "No account. Your answers stay in this browser."));
 }
 
 function newSitting(dept) {
@@ -68,15 +121,33 @@ function newSitting(dept) {
   return { order: qs, answers: {}, i: 0 };
 }
 
+const sitAgain = () => { state.current = newSitting(state.dept); save(); renderQuiz(true); };
+function resetButton(small = false) {
+  return h("button", { class: "btn" + (small ? " small" : ""), onclick: () => { forget(); Object.assign(state, { dept: null, sittings: [], current: null }); renderQuiz(); scrollTo(0, 0); } }, "Start over");
+}
+
+// the student's own page of the book, filling in as they answer
+function page(cur) {
+  const n = state.sittings.length + 1;
+  const ids = BANK[state.dept].questions.map((q) => q.id).filter((id) => cur.order.includes(id));
+  const table = h("table", {}, h("tr", {}, h("th", {}, "Question"),
+    Array.from({ length: n }, (_, i) => h("th", { class: "col" }, `Sit ${i + 1}`))));
+  for (const id of ids) {
+    const at = id === cur.order[cur.i];
+    table.append(h("tr", { class: at ? "now" : "", "aria-current": at ? "true" : null },
+      h("td", { title: qById(id).prompt }, qById(id).prompt),
+      state.sittings.map(() => h("td", { class: "kept" }, "kept")),
+      h("td", { class: "answer" }, cur.answers[id] || "")));
+  }
+  return h("aside", { class: "page", "aria-label": "Your answers so far" },
+    h("h3", {}, "Your page in the mark book"), table,
+    n > 1 ? h("p", { class: "note" }, "Earlier answers are kept, and hidden while you answer.") : null);
+}
+
 function askQuestion() {
   const cur = state.current;
   const q = qById(cur.order[cur.i]);
   const n = state.sittings.length + 1;
-  const box = h("div", {},
-    h("span", { class: "pill" }, `Sitting ${n}${n > 1 ? " (pretend it is three weeks later)" : ""}`),
-    h("span", { class: "pill" }, `Question ${cur.i + 1} of ${cur.order.length}`),
-    h("div", { class: "progress" }, h("div", { style: `width:${(cur.i / cur.order.length) * 100}%` })),
-    h("p", { class: "q-prompt" }, q.prompt));
   const opts = h("div", { class: "opts" });
   for (const o of q.options) {
     opts.append(h("button", {
@@ -85,53 +156,49 @@ function askQuestion() {
         cur.answers[q.id] = o.key;
         cur.i += 1;
         if (cur.i >= cur.order.length) { state.sittings.push(cur.answers); state.current = null; }
-        save(); renderQuiz();
+        save(); renderQuiz(true);
       },
-    }, h("span", { class: "k" }, o.key), o.text));
+    }, h("span", { class: "k" }, o.key), h("span", {}, o.text)));
   }
-  box.append(opts, h("p", { class: "note" }, "No feedback until the end."));
-  return box;
+  return h("div", { class: "ask" },
+    h("div", {},
+      h("div", { class: "where" },
+        h("strong", {}, `Sitting ${n}${n > 1 ? ", three weeks later (simulated)" : ""}`),
+        h("span", {}, `${BANK[state.dept].label}, question ${cur.i + 1} of ${cur.order.length}`)),
+      h("p", { class: "q-prompt", tabindex: "-1", "data-focus": "" }, q.prompt),
+      opts,
+      h("p", { class: "note" }, "No right or wrong is shown until the end of the sitting."),
+      h("div", { class: "actions" }, resetButton(true))),
+    page(cur));
 }
 
-function againButton() {
-  return h("div", { class: "cta" },
-    h("button", { class: "btn primary", onclick: () => { state.current = newSitting(state.dept); save(); renderQuiz(); } }, "Sit it again, three weeks later"),
-    resetButton());
-}
-function resetButton() {
-  return h("button", { class: "btn", onclick: () => { forget(); Object.assign(state, { dept: null, sittings: [], current: null }); renderQuiz(); } }, "Start over");
-}
-
-function finding(kind, tag, text, cite, review) {
-  return h("div", { class: `finding ${kind}` }, h("div", { class: "tag" }, tag), h("div", {}, text), cite ? h("div", { class: "cite" }, cite) : null, review || null);
-}
-
-function reviewRow() {
-  const status = h("span", { class: "note" }, "Waiting for the teacher. The student does not see this claim until it is confirmed.");
-  return h("div", { class: "review" },
-    h("button", { class: "btn small", onclick: () => { status.textContent = "Confirmed by the teacher. The student now sees this as a pattern."; } }, "Teacher: confirm"),
-    h("button", { class: "btn small", onclick: () => { status.textContent = "Rejected by the teacher. Recall drops the claim."; } }, "Teacher: reject"),
-    status);
+function rightRows(ids, sittings) {
+  return ids.map((id) => entry(sittings.map((s) => mark(qById(id), s[id])), qById(id).prompt, "quiet"));
 }
 
 function reportOne() {
   const answers = state.sittings[0];
   const ids = Object.keys(answers);
   const wrong = ids.filter((id) => answers[id] !== correctKey(qById(id)));
-  const box = h("div", {}, h("h3", {}, `Sitting 1: ${ids.length - wrong.length} of ${ids.length} right`));
-  if (!wrong.length) box.append(h("p", {}, "Nothing to diagnose. Get one or two wrong on purpose next time to see what Recall does with them."));
-  else {
-    box.append(h("p", {}, "Each wrong answer below is a first signal. With one sitting, Recall can't tell a slip from a misunderstanding, so it makes no claim yet."));
-    for (const id of wrong) {
-      const q = qById(id), o = optionOf(q, answers[id]);
-      box.append(finding("first", "First signal", `On "${q.concept}", you ${o.misconception}.`, `Question: ${q.prompt} You chose ${o.key}: ${o.text}`));
-    }
-  }
-  return box;
+  const rows = wrong.map((id) => {
+    const q = qById(id), o = optionOf(q, answers[id]);
+    return finding("first", "First signal", [mark(q, o.key)], { q: q.prompt, text: sentence(o.misconception), cite: `You chose ${o.key}: ${o.text}` });
+  });
+  return h("div", {},
+    h("div", { class: "summary" },
+      h("h2", { tabindex: "-1", "data-focus": "" }, `Sitting 1: ${ids.length - wrong.length} of ${ids.length} right`),
+      h("p", {}, wrong.length
+        ? "Each wrong answer is a first signal. With one sitting Recall can't tell a slip from a misunderstanding, so it makes no claim yet."
+        : "Nothing to diagnose. Start over and get one or two wrong on purpose to see what Recall does with them."),
+      h("div", { class: "actions" },
+        h("button", { class: "btn primary", onclick: sitAgain }, "Sit it again, three weeks later"),
+        resetButton())),
+    register(sittingCols(1), "Question and what Recall says", [rows, rightRows(ids.filter((id) => !wrong.includes(id)), [answers])]));
 }
 
-function reportTwo() {
+function reportLater() {
   const [first, second] = state.sittings.slice(-2);
+  const n = state.sittings.length;
   const ids = Object.keys(second);
   const rows = { recurring: [], changed: [], first: [], fixed: [] };
   for (const id of ids) {
@@ -143,58 +210,100 @@ function reportTwo() {
     else if (a !== right) rows.fixed.push(id);
   }
   const score = ids.filter((id) => second[id] === correctKey(qById(id))).length;
-  const box = h("div", {}, h("h3", {}, `Sitting 2: ${score} of ${ids.length} right`));
-  box.append(h("p", {}, `A normal quiz report would list ${ids.length - score} weak spot${ids.length - score === 1 ? "" : "s"}. Recall sorts them by what your earlier answers show.`));
-
+  const marks = (id, repeat) => state.sittings.map((s, i) => mark(qById(id), s[id], repeat && i >= n - 2));
+  const out = [];
   for (const id of rows.recurring) {
     const q = qById(id), o = optionOf(q, second[id]);
-    const review = reviewRow();
-    box.append(finding("recurring", "Recurring, same wrong answer twice",
-      `On "${q.concept}", you ${o.misconception}. You did the same three weeks ago.`,
-      `Evidence: sitting 1 and sitting 2, question "${q.prompt}", both times answer ${o.key}: ${o.text}`, review));
+    out.push(finding("recurring", "Recurring, same wrong answer twice", marks(id, true), {
+      q: q.prompt,
+      text: `${sentence(o.misconception)} You did the same three weeks ago.`,
+      cite: `Evidence: sitting ${n - 1} and sitting ${n}, both times answer ${o.key}: ${o.text}`,
+      review: reviewRow(),
+    }));
   }
   for (const id of rows.changed) {
-    const q = qById(id);
-    box.append(finding("changed", "Wrong twice, for different reasons",
-      `On "${q.concept}", both answers were wrong but not the same wrong answer. Recall makes no claim of a pattern.`,
-      `Sitting 1: ${first[id]}. Sitting 2: ${second[id]}.`));
+    out.push(finding("changed", "Wrong twice, for different reasons", marks(id), {
+      q: qById(id).prompt,
+      text: "Both answers were wrong, but not the same wrong answer. Recall makes no claim of a pattern.",
+      cite: `Sitting ${n - 1}: ${first[id]}. Sitting ${n}: ${second[id]}.`,
+    }));
   }
   for (const id of rows.first) {
     const q = qById(id), o = optionOf(q, second[id]);
-    box.append(finding("first", "First signal", `On "${q.concept}", you ${o.misconception}. You got this right three weeks ago, so this may be a slip.`));
+    out.push(finding("first", "First signal", marks(id), {
+      q: q.prompt, text: `${sentence(o.misconception)} You got this right three weeks ago, so this may be a slip.`,
+    }));
   }
   for (const id of rows.fixed) {
-    const q = qById(id);
-    box.append(finding("fixed", "Fixed", `On "${q.concept}", you were wrong three weeks ago and right now. Recall does not hold the old mistake against you.`));
+    out.push(finding("fixed", "Fixed", marks(id), {
+      q: qById(id).prompt, text: "You were wrong three weeks ago and right now. Recall does not hold the old mistake against you.",
+    }));
   }
-  box.append(h("div", { class: "cta" },
-    h("button", { class: "btn", onclick: () => { state.current = newSitting(state.dept); save(); renderQuiz(); } }, "Sit it a third time"),
-    resetButton()));
-  return box;
+  const flagged = Object.values(rows).flat();
+  const wrongNow = ids.length - score;
+  return h("div", {},
+    h("div", { class: "summary" },
+      h("h2", { tabindex: "-1", "data-focus": "" }, `Sitting ${n}: ${score} of ${ids.length} right`),
+      h("p", {}, `A normal quiz report would list ${wrongNow} weak spot${wrongNow === 1 ? "" : "s"}. Recall sorts your answers by what the earlier ones show.`)),
+    register(sittingCols(n), "Question and what Recall says", [out, rightRows(ids.filter((id) => !flagged.includes(id)), state.sittings)]),
+    h("div", { class: "actions" },
+      n === 2 ? h("button", { class: "btn", onclick: sitAgain }, "Sit it a third time")
+        : h("button", { class: "btn", onclick: sitAgain }, "Sit it again"),
+      resetButton()));
+}
+
+// ---------------------------------------------------- the first-screen example
+function renderExample(facts) {
+  const rec = facts?.[0]?.recurring?.[0], fix = facts?.[0]?.fixed?.[0];
+  if (!rec || !fix) return;
+  const qOf = (item) => BANK.robotics.questions.find((q) => q.id === item.question_id);
+  const row = (item, repeat, tag, text, kind) => finding(kind, tag,
+    item.history.slice(0, 2).map((a) => mark(qOf(item), a.key, repeat)),
+    { q: item.prompt, text });
+  const [r1] = rec.history, [f1, f2] = fix.history;
+  $("#example").append(
+    h("h3", {}, "One student, two wrong answers on the first day"),
+    h("p", { class: "note" }, "Robotics. Sitting 1 is a real student's answers. Sitting 2 is simulated."),
+    register([["Sitting 1", "real"], ["Sitting 2", "simulated"]], "Question and what Recall says", [
+      row(rec, true, "Recurring", `“${r1.text}” both times. Recall cites sitting 1 and asks the teacher before telling the student.`, "recurring"),
+      row(fix, false, "Fixed", `First “${f1.text}”, then “${f2.text}”, which is right. The old mistake is dropped.`, "fixed"),
+    ]),
+    h("p", { class: "after" }, "A normal quiz sees only the first column: two wrong marks, treated the same. After one sitting Recall calls both a first signal and claims nothing."));
 }
 
 // ------------------------------------------------------------- class view
+const DEPTS = ["robotics", "computer_science"];
 function renderClass(data) {
   const root = $("#class-view");
   if (!data) { root.append(h("p", { class: "note" }, "The class data file is not loaded.")); return; }
   const total = Object.values(data).reduce((n, d) => n + d.students, 0);
   document.querySelectorAll("[data-students]").forEach((el) => (el.textContent = total));
-  for (const [dept, block] of Object.entries(data)) {
-    const qs = BANK[dept].questions;
-    const wrongs = [];
-    for (const q of qs) {
+  root.append(h("div", { class: "switch" }, DEPTS.map((d) =>
+    h("a", { href: `#class/${d}`, "data-dept-tab": d }, `${BANK[d].label} (${data[d].students} students)`))));
+  for (const dept of DEPTS) {
+    const block = data[dept];
+    const lines = BANK[dept].questions.map((q) => {
       const counts = block.answers[q.id] || {};
-      for (const o of q.options) if (!o.correct && counts[o.key]) wrongs.push({ q, o, n: counts[o.key] });
-    }
-    wrongs.sort((a, b) => b.n - a.n);
-    const table = h("table", {}, h("tr", {}, h("th", {}, "Students"), h("th", {}, "Wrong answer and what it shows"), h("th", {}, "Idea")));
-    for (const w of wrongs.slice(0, 6)) {
+      const top = q.options.filter((o) => !o.correct && counts[o.key]).sort((a, b) => counts[b.key] - counts[a.key])[0];
+      return { q, counts, top, n: top ? counts[top.key] : 0 };
+    }).sort((a, b) => b.n - a.n);
+    const table = h("table", { class: "ruled tally stack" }, h("tr", { class: "cols" },
+      h("th", {}, "Question, most shared mistake first"),
+      ["A", "B", "C", "D"].map((k) => h("th", { class: "opt-col" }, k)),
+      h("th", {}, "What the commonest wrong answer shows")));
+    for (const { q, counts, top, n } of lines) {
       table.append(h("tr", {},
-        h("td", { class: "num" }, h("span", { class: "bar", style: `width:${(w.n / block.students) * 80}px` }), ` ${w.n} of ${block.students}`),
-        h("td", {}, `"${w.o.text}": ${w.o.misconception}`),
-        h("td", {}, w.q.concept)));
+        h("td", { class: "qcol" }, q.prompt),
+        ["A", "B", "C", "D"].map((k) => {
+          const o = optionOf(q, k), c = counts[k] || 0;
+          const cls = o.correct ? "" : o === top ? " top-wrong" : c ? " wrong" : " none";
+          return h("td", { class: "count" + cls, "data-label": k }, String(c), o.correct ? h("small", {}, "right") : null);
+        }),
+        h("td", { class: "means" }, top
+          ? `${n} of ${block.students} chose “${top.text}”: ${top.misconception}.`
+          : "No one chose a wrong answer.")));
     }
-    root.append(h("h3", {}, `${BANK[dept].label}: ${block.students} students, most common wrong answers`), table);
+    root.append(h("div", { "data-dept": dept }, table));
   }
 }
 
@@ -205,41 +314,47 @@ const LIVE_API = window.RECALL_LIVE_API || "";
 const LIVE_WAIT_MS = 20000;
 const TAGS = { recurring: "Recurring, same wrong answer twice", changed: "Wrong twice, for different reasons", first: "First signal", fixed: "Fixed" };
 
-function reportBody(entry, facts) {
-  const r = entry.report;
-  const box = h("div", {}, h("h4", {}, r.headline));
+function reportBody(entryData, facts, dept) {
+  const r = entryData.report;
+  const rows = [];
   for (const kind of Object.keys(TAGS)) {
     for (const row of r[kind] || []) {
       const item = facts[kind].find((x) => x.question_id === row.question_id);
       if (!item) continue;
       // the citation comes from the stored answers, never from the model
       const trail = item.history.map((a) => `sitting ${a.sitting}: ${a.key}${a.correct ? " (right)" : ""}`).join(", ");
-      box.append(finding(kind, TAGS[kind], row.text, `"${item.prompt}" Simulated timeline, ${trail}.`, kind === "recurring" ? reviewRow() : null));
+      const q = BANK[dept].questions.find((x) => x.id === item.question_id);
+      const cited = item.cites || [];
+      rows.push(finding(kind, TAGS[kind],
+        item.history.map((a) => mark(q, a.key, kind === "recurring" && (cited.includes(a.sitting) || a.sitting === item.history.length))),
+        { text: row.text, cite: `"${item.prompt}" Simulated timeline, ${trail}.`, review: kind === "recurring" ? reviewRow() : null }));
     }
   }
-  box.append(h("p", {}, h("strong", {}, "Next step: "), r.next_step),
+  return h("div", {}, h("h4", {}, r.headline),
+    register([["Sit 1", "real"], ["Sit 2", "simulated"], ["Sit 3", "simulated"]], "What the model wrote, with the citation added by code", rows),
+    h("p", { class: "after" }, h("strong", {}, "Next step: "), r.next_step),
     h("p", { class: "note" }, `What this can't tell: ${r.uncertainty}`));
-  return box;
 }
 
-function aiReport(i) {
+function aiReport(i, dept) {
   const facts = FACTS?.[i];
   const saved = SAVED?.reports?.[i];
   if (!facts || (!saved && !LIVE_API)) return null;
   const source = h("p", { class: "ai-source" });
   const body = h("div", { "aria-live": "polite" });
-  const show = (entry, label) => {
-    source.textContent = `${label} Model: ${entry.model}. Written about a simulated timeline; checked by code.`;
-    body.innerHTML = "";
-    body.append(reportBody(entry, facts));
+  const show = (data, label) => {
+    source.textContent = `${label} Model: ${data.model}. Written about a simulated timeline; checked by code.`;
+    body.replaceChildren(reportBody(data, facts, dept));
   };
-  if (saved) show(saved, `Saved AI report, made ${SAVED.generated}.`);
+  const showSaved = () => show(saved, `Saved AI report, made ${SAVED.generated}.`);
+  if (saved) showSaved();
 
-  const box = h("div", { class: "ai-report" }, h("div", {}, h("span", { class: "pill sim" }, "Simulated"), h("strong", {}, "AI report on this timeline")), source, body);
+  const head = h("div", { class: "ai-head" }, h("h3", {}, h("span", { class: "tag-sim" }, "Simulated"), "AI report on this timeline"));
+  const box = h("div", { class: "ai-report" }, head);
   if (LIVE_API) {
-    const note = h("span", { class: "note" });
+    const note = h("p", { class: "ai-note", role: "status" });
     const button = h("button", {
-      class: "btn small primary",
+      class: "btn primary",
       onclick: async () => {
         button.disabled = true;
         note.textContent = "Asking the live model...";
@@ -251,17 +366,21 @@ function aiReport(i) {
             signal: AbortSignal.timeout(LIVE_WAIT_MS),
           });
           if (!res.ok) throw new Error(res.status === 429 ? "limit" : "down");
-          show(await res.json(), "Live AI report, made just now.");
+          const when = new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "medium" });
+          show(await res.json(), `Live AI report, made just now, ${when}.`);
           note.textContent = "";
         } catch (e) {
           const why = e.message === "limit" ? "The live button has reached its limit for now." : "The live server is asleep or unavailable.";
+          if (saved) showSaved();
           note.textContent = saved ? `${why} The saved report is shown instead.` : `${why} Try again later.`;
         }
         button.disabled = false;
       },
     }, "Run it live");
-    box.append(h("div", { class: "review" }, button, note));
+    head.append(button);
+    box.append(note);
   }
+  box.append(source, body);
   return box;
 }
 
@@ -270,84 +389,110 @@ function renderSim(sim) {
   const root = $("#sim-view");
   if (!sim) { root.append(h("p", { class: "note" }, "The simulation results file is not loaded.")); return; }
   const mid = sim.results.find((r) => r.hold === 0.5 && r.repair === 0.3) || sim.results[0];
-  root.append(
-    h("p", {}, sim.label),
-    h("h3", {}, "The question"),
-    h("p", {}, "When a student gets something wrong, is it a slip or a misunderstanding they hold? One sitting can't tell. We compare two ways of reporting at the third sitting:"),
-    h("ul", {},
-      h("li", {}, h("strong", {}, "Normal quiz report: "), "every wrong answer is a weak spot."),
-      h("li", {}, h("strong", {}, "Recall's rule: "), "only the same wrong answer in an earlier, separate sitting counts, with the earlier answer cited.")),
-    h("h3", {}, "Result when half the real wrong answers are held misunderstandings"),
-    h("p", {}, `A normal quiz report wrongly calls ${one(mid.quiz_report.false_alarms_per_student)} slips per student a weakness. Recall's rule wrongly flags ${one(mid.recall_rule.false_alarms_per_student)}, and still finds ${pct(mid.recall_rule.recall)} of the misunderstandings students actually hold.`));
-
-  const table = h("table", {}, h("tr", {},
-    h("th", {}, "Share of real wrong answers that are held"),
-    h("th", {}, "Fixed between sittings"),
-    h("th", {}, "Quiz report: right when it flags"),
-    h("th", {}, "Recall: right when it flags"),
-    h("th", {}, "Recall: held mistakes found"),
-    h("th", {}, "False flags per student, quiz vs Recall")));
-  for (const r of sim.results) {
-    table.append(h("tr", {},
-      h("td", { class: "num" }, pct(r.hold)),
-      h("td", { class: "num" }, pct(r.repair)),
-      h("td", { class: "num" }, pct(r.quiz_report.precision)),
-      h("td", { class: "num" }, pct(r.recall_rule.precision)),
-      h("td", { class: "num" }, pct(r.recall_rule.recall)),
-      h("td", { class: "num" }, `${one(r.quiz_report.false_alarms_per_student)} vs ${one(r.recall_rule.false_alarms_per_student)}`)));
-  }
-  root.append(h("h3", {}, "Every setting we tried"), table,
-    h("p", { class: "note" }, `${sim.students} real students, ${sim.seeds} random runs per setting. Nobody knows the true share of held misunderstandings for these students, so we report a range instead of one number.`));
-
-  root.append(h("h3", {}, "What the simulation assumes, and why it is not proof"),
-    h("ul", {},
-      h("li", {}, `A held misunderstanding gives the same wrong answer again ${Math.round(sim.same_option_if_held * 100)}% of the time. That is close to the rule Recall uses, so these numbers are a best case for Recall, not an independent test.`),
-      h("li", {}, "Slips happen at random, at each student's own rate from their real sitting."),
-      h("li", {}, "Students don't pick up new misunderstandings between sittings, and they see the same questions again."),
-      h("li", {}, "The real test is a class sitting the quiz two or three times over a term, with the teacher's own judgement as the answer key. That is the next step.")));
+  const line = (label, a, b) => h("tr", {}, h("td", {}, label), h("td", { class: "big quiz" }, a), h("td", { class: "big" }, b));
+  root.append(h("div", { class: "sim-lead" },
+    h("table", { class: "ruled headline-table" },
+      h("tr", {}, h("th", {}, "At the third sitting, simulated"), h("th", {}, "Normal quiz report"), h("th", {}, "Recall's rule")),
+      line("Slips wrongly called a weakness, per student", one(mid.quiz_report.false_alarms_per_student), one(mid.recall_rule.false_alarms_per_student)),
+      line("Held misunderstandings it finds", pct(mid.quiz_report.recall), pct(mid.recall_rule.recall)),
+      line("Flags that are right", pct(mid.quiz_report.precision), pct(mid.recall_rule.precision))),
+    h("div", {},
+      h("p", {}, h("strong", {}, "No student has sat the quiz twice. "), `Sitting 1 is the real answers of ${sim.students} students. Sittings 2 and 3 are simulated, three weeks apart.`),
+      h("p", {}, h("strong", {}, "This is a best case, not proof. "), `A simulated held misunderstanding gives the same wrong answer again ${Math.round(sim.same_option_if_held * 100)}% of the time, which is close to the rule Recall uses.`),
+      h("p", { class: "note" }, `Numbers shown for the middle setting: ${pct(mid.hold)} of real wrong answers are held misunderstandings, ${pct(mid.repair)} are fixed between sittings. A normal report treats every wrong answer as a weak spot. Recall counts one only if an earlier, separate sitting has the same wrong answer.`))));
 
   if (sim.examples?.length) {
-    root.append(h("h3", {}, "Example simulated timelines"),
-      h("p", { class: "note" }, "Each one starts from one anonymous real student's answers. Sittings 2 and 3 are simulated. Red cells are wrong answers."));
+    root.append(h("h3", {}, "Four simulated timelines"),
+      h("div", { class: "switch" }, sim.examples.map((ex, i) =>
+        h("a", { href: `#sim/${i + 1}`, "data-line-tab": String(i + 1) }, `${i + 1}. ${BANK[ex.department].label}`))));
     sim.examples.forEach((ex, i) => {
-      const card = timeline(ex);
-      const report = aiReport(i);
-      if (report) card.append(report);
-      root.append(card);
+      const box = timeline(ex);
+      const report = aiReport(i, ex.department);
+      if (report) box.append(report);
+      box.setAttribute("data-line", i + 1);
+      root.append(box);
     });
   }
+
+  const heads = ["Held, of real wrong answers", "Fixed between sittings", "Quiz report: flags that are right", "Recall: flags that are right", "Recall: held mistakes found", "False flags per student, quiz vs Recall"];
+  const table = h("table", { class: "ruled settings stack" }, h("tr", { class: "cols" }, heads.map((t) => h("th", {}, t))));
+  for (const r of sim.results) {
+    const cells = [pct(r.hold), pct(r.repair), pct(r.quiz_report.precision), pct(r.recall_rule.precision), pct(r.recall_rule.recall),
+      `${one(r.quiz_report.false_alarms_per_student)} vs ${one(r.recall_rule.false_alarms_per_student)}`];
+    table.append(h("tr", {}, cells.map((c, i) => h("td", { "data-label": heads[i] }, c))));
+  }
+  root.append(h("h3", {}, "Every setting we tried, simulated"), table,
+    h("p", { class: "note" }, `${sim.seeds} random runs per setting. Nobody knows the true share of held misunderstandings for these students, so we report a range.`),
+    h("h3", {}, "What else the simulation assumes"),
+    h("ul", { class: "assume" },
+      h("li", {}, "Slips happen at random, at each student's own rate from their real sitting."),
+      h("li", {}, "Students don't pick up new misunderstandings between sittings, and they see the same questions again."),
+      h("li", {}, "The next step is the real test: a class sitting the quiz two or three times over a term, with the teacher's own judgement as the answer key.")));
 }
 
 function timeline(ex) {
   const qs = BANK[ex.department].questions;
   const wrongIds = qs.filter((q) => ex.sittings.some((s) => s[q.id] && s[q.id] !== correctKey(q))).map((q) => q.id);
-  const box = h("div", { class: "card", style: "margin:12px 0" },
-    h("div", {}, h("span", { class: "pill" }, BANK[ex.department].label), h("span", { class: "pill" }, `Seeded from student ${ex.seeded_from}`)));
-  const grid = h("div", { class: "timeline" },
-    h("div", { class: "cell" }, h("strong", {}, "Sitting 1 (real)")),
-    h("div", { class: "cell" }, h("strong", {}, "Sitting 2 (simulated)")),
-    h("div", { class: "cell" }, h("strong", {}, "Sitting 3 (simulated)")));
-  for (const id of wrongIds) {
-    const q = qs.find((x) => x.id === id);
-    for (const s of ex.sittings) {
-      const k = s[id], bad = k && k !== correctKey(q);
-      grid.append(h("div", { class: "cell" + (bad ? " wrong" : "") }, `${q.concept}: ${k}${bad ? "" : " (right)"}`));
-    }
-  }
   const flags = Object.keys(ex.recall_flags || {});
-  box.append(grid, h("p", { class: "note" },
-    `At sitting 3 a quiz report flags ${ex.quiz_flags.length}. Recall flags ${flags.length} as recurring` +
-    (flags.length ? `, each citing the earlier sitting with the same answer.` : ".") +
-    ` Truly held at the end in this simulation: ${ex.held_at_end.length}.`));
-  return box;
+  const verdict = (label, text, flag) => h("span", {}, h("b", {}, label), h("span", { class: flag ? "flag" : "" }, text));
+  const rows = wrongIds.map((id) => {
+    const q = qs.find((x) => x.id === id);
+    const flagged = flags.includes(id), last = ex.sittings.at(-1)[id];
+    return entry(ex.sittings.map((s) => mark(q, s[id], flagged && s[id] === last)), [
+      h("p", { class: "q" }, q.prompt),
+      h("div", { class: "verdicts" },
+        verdict("Quiz report", ex.quiz_flags.includes(id) ? "weak spot" : "not flagged"),
+        verdict("Recall", flagged ? "recurring" : "not flagged", flagged),
+        verdict("Actually held, in the simulation", ex.held_at_end.includes(id) ? "yes" : "no")),
+    ], "finding");
+  });
+  return h("div", { class: "timeline" },
+    h("p", { class: "say" }, `Every question this student got wrong at least once. Seeded from anonymous student ${ex.seeded_from}.`),
+    register([["Sitting 1", "real"], ["Sitting 2", "simulated"], ["Sitting 3", "simulated"]], "Question, and the verdicts at sitting 3", rows),
+    h("p", { class: "sum" },
+      `At sitting 3 a quiz report flags ${ex.quiz_flags.length}. Recall flags ${flags.length} as recurring` +
+      (flags.length ? ", each citing the earlier sitting with the same answer." : ".") +
+      ` Truly held at the end in this simulation: ${ex.held_at_end.length}.`));
 }
+
+// ------------------------------------------------------------------ views
+const VIEWS = ["try", "class", "sim", "how"];
+function route() {
+  const [name, sub] = location.hash.slice(1).split("/");
+  const view = VIEWS.includes(name) ? name : "try";
+  document.querySelectorAll("[data-view]").forEach((el) => (el.hidden = el.dataset.view !== view));
+  const current = (sel, attr, value) => document.querySelectorAll(sel).forEach((el) => {
+    if (el.getAttribute(attr) === value) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
+  });
+  current("[data-tab]", "data-tab", view);
+  const dept = view === "class" && DEPTS.includes(sub) ? sub : DEPTS[0];
+  document.querySelectorAll("[data-dept]").forEach((el) => (el.hidden = el.dataset.dept !== dept));
+  current("[data-dept-tab]", "data-dept-tab", dept);
+  const lines = document.querySelectorAll("[data-line]");
+  const n = view === "sim" && Number(sub) >= 1 && Number(sub) <= lines.length ? String(Number(sub)) : "1";
+  lines.forEach((el) => (el.hidden = el.dataset.line !== n));
+  current("[data-line-tab]", "data-line-tab", n);
+}
+let lastView = "";
+addEventListener("hashchange", () => {
+  route();
+  const view = location.hash.slice(1).split("/")[0];
+  if (view !== lastView) scrollTo(0, 0);
+  lastView = view;
+});
 
 // ------------------------------------------------------------------ start
 (async function start() {
+  lastView = location.hash.slice(1).split("/")[0];
+  route();
   BANK = await getJSON("data/bank.json");
   if (!BANK) { $("#quiz-app").textContent = "Could not load the questions."; return; }
   renderQuiz();
   renderClass(await getJSON("data/class.json"));
+  route();
   [FACTS, SAVED] = await Promise.all([getJSON("data/examples.json"), getJSON("data/reports.json")]);
+  renderExample(FACTS);
   renderSim(await getJSON("data/sim.json"));
+  route();
 })();

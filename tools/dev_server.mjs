@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const env = join(root, ".env");
 if (!process.env.GROQ_API_KEY && existsSync(env)) process.loadEnvFile(env);
 const port = Number(process.argv[2] || 8123);
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".woff2": "font/woff2" };
 const site = join(root, "site");
 
 createServer(async (req, res) => {
